@@ -1,6 +1,6 @@
 # Lider Contracts
 
-> Send a voice note on WhatsApp and get a contract, estimate or invoice back in English, branded with your company. Built for service pros in the United States.
+> Send a voice note on WhatsApp and get the contract, estimate and invoice back in English in one minute, branded with your company. For service pros in the US.
 
 Contracts, estimates and invoices in English, generated from a voice note on WhatsApp, for service professionals working in the United States. Available in English, Spanish and Portuguese.
 
