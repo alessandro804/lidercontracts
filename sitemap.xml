@@ -21,4 +21,67 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/"/>
   </url>
+  <url>
+    <loc>https://lidercontracts.com/contrato-em-ingles/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/contrato-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/contract-in-english/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/contrato-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/contract-in-english/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/contrato-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/contract-in-english/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/contrato-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/contrato-en-ingles/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/contrato-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/contract-in-english/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/contrato-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/invoice-em-ingles/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/invoice-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/invoice-in-english/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/invoice-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/invoice-in-english/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/invoice-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/invoice-in-english/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/invoice-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/invoice-en-ingles/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/invoice-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/invoice-in-english/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/invoice-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/orcamento-em-ingles/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/orcamento-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/estimate-in-english/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/presupuesto-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/estimate-in-english/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/orcamento-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/estimate-in-english/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/presupuesto-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/presupuesto-en-ingles/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/orcamento-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/estimate-in-english/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/presupuesto-en-ingles/"/>
+  </url>
 </urlset>
