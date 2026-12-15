@@ -294,4 +294,46 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/estimate-generator/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-presupuesto/"/>
   </url>
+  <url>
+    <loc>https://lidercontracts.com/calculadora-preco-por-hora/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-por-hora/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/hourly-rate-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-por-hora/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/hourly-rate-calculator/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-por-hora/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/hourly-rate-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-por-hora/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/calculadora-precio-por-hora/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-por-hora/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/hourly-rate-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-por-hora/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/calculadora-preco-limpeza/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-limpeza/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/house-cleaning-price-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-limpieza/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/house-cleaning-price-calculator/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-limpeza/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/house-cleaning-price-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-limpieza/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/calculadora-precio-limpieza/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-limpeza/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/house-cleaning-price-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-limpieza/"/>
+  </url>
 </urlset>
