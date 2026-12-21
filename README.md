@@ -18,11 +18,12 @@ para cá inteira.
 index.html      português
 en/index.html   inglês
 es/index.html   espanhol
+ferramentas-gratis/  a página do menu com as 15 ferramentas (e os pares)
 gerador-*/      os cinco geradores de PDF (e os pares em en/ e es/)
 calculadora-*/  as dez calculadoras (e os pares em en/ e es/)
 assets/         estilo, scripts, marca e favicon
 CNAME           o domínio, para o GitHub Pages
-sitemap.xml     as 84 páginas, cada uma declarada com as traduções dela
+sitemap.xml     as 87 páginas, cada uma declarada com as traduções dela
 robots.txt      barra os robôs que raspam para treinar
 llms.txt        a apresentação do produto para as IAs de busca
 404.html        manda a pessoa para a língua dela

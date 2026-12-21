@@ -15,7 +15,7 @@ Contracts, estimates and invoices in English, generated from a voice note on Wha
 - Pro: $18 /month ($216 a year, billed once). Unlimited documents
 
 ## Free tools
-No signup and no install. They run in the browser and nothing the person types is sent anywhere. Each one is also available in Spanish and Portuguese.
+No signup and no install. They run in the browser and nothing the person types is sent anywhere. Each one is also available in Spanish and Portuguese. All of them on one page: https://lidercontracts.com/en/free-tools/
 - [Free estimate generator](https://lidercontracts.com/en/estimate-generator/): Fill it in and download a detailed estimate with labor, materials and total, ready to send to your client. No signup, nothing to install.
 - [Free invoice generator](https://lidercontracts.com/en/invoice-generator/): Bill your client today, with the due date, the deposit already paid and how to pay written on the page.
 - [Free receipt generator](https://lidercontracts.com/en/receipt-generator/): The proof of payment your client asks for when paying by cash, check or Zelle, with the amount written in words.
