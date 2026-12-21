@@ -18,9 +18,11 @@ para cá inteira.
 index.html      português
 en/index.html   inglês
 es/index.html   espanhol
+gerador-*/      os cinco geradores de PDF (e os pares em en/ e es/)
+calculadora-*/  as dez calculadoras (e os pares em en/ e es/)
 assets/         estilo, scripts, marca e favicon
 CNAME           o domínio, para o GitHub Pages
-sitemap.xml     as três páginas, declaradas como traduções uma da outra
+sitemap.xml     as 84 páginas, cada uma declarada com as traduções dela
 robots.txt      barra os robôs que raspam para treinar
 llms.txt        a apresentação do produto para as IAs de busca
 404.html        manda a pessoa para a língua dela
