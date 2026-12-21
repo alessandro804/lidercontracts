@@ -295,6 +295,90 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-presupuesto/"/>
   </url>
   <url>
+    <loc>https://lidercontracts.com/gerador-de-invoice/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/invoice-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-invoice/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/invoice-generator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/invoice-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-invoice/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/generador-de-invoice/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/invoice-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-invoice/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/gerador-de-recibo/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-recibo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/receipt-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-recibo/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/receipt-generator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-recibo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/receipt-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-recibo/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/generador-de-recibo/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-recibo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/receipt-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-recibo/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/gerador-de-contrato/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-contrato/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/service-agreement-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-contrato/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/service-agreement-generator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-contrato/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/service-agreement-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-contrato/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/generador-de-contrato/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-contrato/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/service-agreement-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-contrato/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/gerador-de-ordem-de-servico/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-ordem-de-servico/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/work-order-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-orden-de-trabajo/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/work-order-generator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-ordem-de-servico/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/work-order-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-orden-de-trabajo/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/generador-de-orden-de-trabajo/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/gerador-de-ordem-de-servico/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/work-order-generator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/generador-de-orden-de-trabajo/"/>
+  </url>
+  <url>
     <loc>https://lidercontracts.com/calculadora-preco-por-hora/</loc>
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-por-hora/"/>
@@ -314,6 +398,27 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-por-hora/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/hourly-rate-calculator/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-por-hora/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/calculadora-margem-de-lucro/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-margem-de-lucro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/profit-margin-markup-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-margen-de-ganancia/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/profit-margin-markup-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-margem-de-lucro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/profit-margin-markup-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-margen-de-ganancia/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/calculadora-margen-de-ganancia/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-margem-de-lucro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/profit-margin-markup-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-margen-de-ganancia/"/>
   </url>
   <url>
     <loc>https://lidercontracts.com/calculadora-preco-limpeza/</loc>
@@ -337,6 +442,27 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-limpieza/"/>
   </url>
   <url>
+    <loc>https://lidercontracts.com/calculadora-limpeza-comercial/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-limpeza-comercial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/commercial-cleaning-price-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-limpieza-comercial/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/commercial-cleaning-price-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-limpeza-comercial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/commercial-cleaning-price-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-limpieza-comercial/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/calculadora-limpieza-comercial/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-limpeza-comercial/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/commercial-cleaning-price-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-limpieza-comercial/"/>
+  </url>
+  <url>
     <loc>https://lidercontracts.com/calculadora-preco-pintura/</loc>
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-pintura/"/>
@@ -356,6 +482,48 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-pintura/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/house-painting-price-calculator/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-pintura/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/calculadora-preco-drywall/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-drywall/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/drywall-installation-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-drywall/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/drywall-installation-cost-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-drywall/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/drywall-installation-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-drywall/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/calculadora-precio-drywall/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-drywall/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/drywall-installation-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-drywall/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/calculadora-preco-piso/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-piso/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/flooring-installation-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-piso/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/flooring-installation-cost-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-piso/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/flooring-installation-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-piso/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/calculadora-precio-piso/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-piso/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/flooring-installation-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-piso/"/>
   </url>
   <url>
     <loc>https://lidercontracts.com/calculadora-preco-jardinagem/</loc>
@@ -379,24 +547,45 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-corte-grama/"/>
   </url>
   <url>
-    <loc>https://lidercontracts.com/calculadora-preco-drywall/</loc>
+    <loc>https://lidercontracts.com/calculadora-de-materiais/</loc>
     <lastmod>2026-12-21</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-drywall/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/drywall-installation-cost-calculator/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-drywall/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-de-materiais/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/construction-materials-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-de-materiales/"/>
   </url>
   <url>
-    <loc>https://lidercontracts.com/en/drywall-installation-cost-calculator/</loc>
+    <loc>https://lidercontracts.com/en/construction-materials-calculator/</loc>
     <lastmod>2026-12-21</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-drywall/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/drywall-installation-cost-calculator/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-drywall/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-de-materiais/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/construction-materials-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-de-materiales/"/>
   </url>
   <url>
-    <loc>https://lidercontracts.com/es/calculadora-precio-drywall/</loc>
+    <loc>https://lidercontracts.com/es/calculadora-de-materiales/</loc>
     <lastmod>2026-12-21</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-preco-drywall/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/drywall-installation-cost-calculator/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-precio-drywall/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-de-materiais/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/construction-materials-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-de-materiales/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/calculadora-milhas-e-combustivel/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-milhas-e-combustivel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/mileage-fuel-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-millas-y-gasolina/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/mileage-fuel-cost-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-milhas-e-combustivel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/mileage-fuel-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-millas-y-gasolina/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/calculadora-millas-y-gasolina/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/calculadora-milhas-e-combustivel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/mileage-fuel-cost-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-millas-y-gasolina/"/>
   </url>
 </urlset>

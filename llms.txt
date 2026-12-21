@@ -14,6 +14,24 @@ Contracts, estimates and invoices in English, generated from a voice note on Wha
 - Plus: $4 /month ($48 a year, billed once). 120 documents a year
 - Pro: $18 /month ($216 a year, billed once). Unlimited documents
 
+## Free tools
+No signup and no install. They run in the browser and nothing the person types is sent anywhere. Each one is also available in Spanish and Portuguese.
+- [Free estimate generator](https://lidercontracts.com/en/estimate-generator/): Fill it in and download a detailed estimate with labor, materials and total, ready to send to your client. No signup, nothing to install.
+- [Free invoice generator](https://lidercontracts.com/en/invoice-generator/): Bill your client today, with the due date, the deposit already paid and how to pay written on the page.
+- [Free receipt generator](https://lidercontracts.com/en/receipt-generator/): The proof of payment your client asks for when paying by cash, check or Zelle, with the amount written in words.
+- [Service agreement generator](https://lidercontracts.com/en/service-agreement-generator/): A starting template in English or Spanish, built from your answers. Every clause is explained in plain words before it goes in.
+- [Work order generator](https://lidercontracts.com/en/work-order-generator/): The page your crew takes to the client's home: address, tasks to check off, materials and instructions, in the language of whoever does the work.
+- [How much to charge per hour](https://lidercontracts.com/en/hourly-rate-calculator/): The number every contractor needs before quoting any job.
+- [How much you keep on each job: profit, margin and markup](https://lidercontracts.com/en/profit-margin-markup-calculator/): Charging 1,500 and spending 750 is not a 750 profit. Put your own days into the math and see what is really left.
+- [How much to charge for a cleaning](https://lidercontracts.com/en/house-cleaning-price-calculator/): The price comes from your own numbers, not from a table that has never seen your city.
+- [How much to charge for commercial cleaning](https://lidercontracts.com/en/commercial-cleaning-price-calculator/): Offices, stores and clinics are priced by the month. See what the contract has to be worth for each visit to pay off.
+- [How much to charge for a painting job](https://lidercontracts.com/en/house-painting-price-calculator/): The math comes from the area, the coats and your time, and it tells you how many gallons to buy.
+- [How much to charge for drywall work](https://lidercontracts.com/en/drywall-installation-cost-calculator/): The math comes from the area and your time, and it tells you how many sheets the job needs.
+- [How much to charge for flooring installation](https://lidercontracts.com/en/flooring-installation-cost-calculator/): The math comes from the area, the floor type and your time, and it tells you how many boxes to buy, waste included.
+- [How much to charge for lawn mowing](https://lidercontracts.com/en/lawn-care-price-calculator/): In lawn care the money is in the route, not the visit. See what each stop has to bring in.
+- [How much material to buy for the job](https://lidercontracts.com/en/construction-materials-calculator/): Paint, drywall, flooring, tile, sod, mulch and concrete, with the waste added and in the unit the store sells.
+- [What the drive to the job really costs](https://lidercontracts.com/en/mileage-fuel-cost-calculator/): Gas is the cheap part. See the full cost of the trip, with the vehicle and your time in it.
+
 ## How it works
 1. Talk Client, job and price, in one voice note.
 2. Check Read the summary and tap Generate PDF.
