@@ -412,6 +412,8 @@ ${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a class="elo" hr
     mostrarPapel(r);
     folha.scrollTop = 0;
   }
+  // ── o antes e o depois do servico. A que ja foi num papel fica com ele ─────
+  const asFotos = (r) => (!r.fotos || !r.fotos.length ? '' : `<section class="fotos"><h3>${h(t.papel.fotos)}</h3><ul>${r.fotos.map((f) => { const nome = h(t.papel.momento[f.momento]), u = h(f.url || API + '/central/fotos/' + f.id + '.jpg'); return `<li><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${nome}" width="${f.l}" height="${f.a}" loading="lazy"></a><span>${nome}</span>${f.no_papel ? '' : `<button type="button" class="elo" data-tirar-foto="${f.id}">${h(t.papel.tirar)}</button>`}</li>`; }).join('')}</ul></section>`);
   // ★★★ na invoice aberta, o que mais se faz e anotar que o dinheiro entrou, ou cobrar. Na paga, e
   //   mandar o recibo, que e o mesmo link
   function mostrarPapel(r) {
@@ -421,7 +423,7 @@ ${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a class="elo" hr
     folha.setAttribute('aria-labelledby', 'papel-nome');
     encher(`<div class="dentro"><button type="button" class="fechar" data-fechar aria-label="${h(p.fechar)}">${icone('fechar')}</button>${r.link ? `<a class="capa" href="${h(r.link)}?minha=${lingua}" target="_blank" rel="noopener" aria-label="${h(p.ver)}">${foto(r)}</a>` : ''}
 <div class="quem"><h2 id="papel-nome" tabindex="-1" autofocus>${h(r.cliente)}</h2><p class="valor">${dolares(r.valor_centavos)}${r.por ? '<small>' + h(t.por[r.por]) + '</small>' : ''}</p><p class="sub">${qual(r)}${r.versao > 1 ? ', ' + por(t.documentos.versao, { n: r.versao }) : ''}<br>${h(r.titulo)}</p></div>
-<ol class="passos" aria-label="${h(p.o_que)}">${passosDe(r)}</ol><div class="acoes">${cobra ? `<button type="button" class="botao" data-faz="recebi">${icone('certo')}${h(p.recebi)}</button>` : ''}${mandar}<button type="button" class="botao${mandar || cobra ? ' leve' : ''}" data-baixar>${icone('baixar')}<span>${h(p.baixar)}</span></button>${r.link ? `<button type="button" class="botao leve" data-copiar>${icone('copiar')}${h(p.copiar)}</button>` : ''}</div>${pg && pg.recebidos.length ? `<p class="nota"><button type="button" class="elo" data-faz="desfazer-recebido">${h(p.desfazer)}</button></p>` : ajuste ? '<p class="nota">' + ajuste + '</p>' : ''}</div>`);
+<ol class="passos" aria-label="${h(p.o_que)}">${passosDe(r)}</ol><div class="acoes">${cobra ? `<button type="button" class="botao" data-faz="recebi">${icone('certo')}${h(p.recebi)}</button>` : ''}${mandar}<button type="button" class="botao${mandar || cobra ? ' leve' : ''}" data-baixar>${icone('baixar')}<span>${h(p.baixar)}</span></button>${r.link ? `<button type="button" class="botao leve" data-copiar>${icone('copiar')}${h(p.copiar)}</button>` : ''}</div>${asFotos(r)}${pg && pg.recebidos.length ? `<p class="nota"><button type="button" class="elo" data-faz="desfazer-recebido">${h(p.desfazer)}</button></p>` : ajuste ? '<p class="nota">' + ajuste + '</p>' : ''}</div>`);
     if (!folha.open) folha.showModal();
   }
   // ── "ja recebi" ────────────────────────────────────────────────────────────
@@ -684,6 +686,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     if (d.ver) { ev.preventDefault(); Object.assign(lista, { tipo: d.ver, busca: '', itens: [] }); irPara('documentos'); return; }
     if (d.aba) { ev.preventDefault(); if (tela !== d.aba) irPara(d.aba); else scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (d.pegar) { ocupar(a, () => pegar(d.pegar)); return; }
+    if (d.tirarFoto) { pedir('fotos/' + d.tirarFoto + '/tirar', {}).then(async (r) => { if (!r.ok) return falhou(r); await abrirPapel(papelAberto.id); return recado(t.papel.tirada); }); return; }
     if ('confirmar' in d) { if (!confirmar()) ev.preventDefault(); return; }
     if (d.criaCiclo) { cria.ciclo = d.criaCiclo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); el('opcoes').innerHTML = opcoes(); el('renova').innerHTML = aRenovar(); return; }
     if (d.ciclo) { ciclo = d.ciclo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); el('planos').innerHTML = cartoes(dele); return; }

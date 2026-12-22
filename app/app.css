@@ -203,6 +203,13 @@ small.sit.atraso{color:var(--ambar)}
 .passos li.atraso::before{background:var(--ambar)}
 .passos li:last-child{padding-bottom:0}
 .passos small{display:block;color:var(--apoio)}
+/* ── o antes e o depois, numa fila que anda para o lado ── */
+.fotos h3{font-size:16px;margin-bottom:10px}
+.fotos ul{list-style:none;display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+.fotos li{flex:none;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:baseline;font-size:14px;color:var(--apoio)}
+.fotos li a{grid-column:1/3;display:block}
+.fotos img{height:118px;width:auto;border-radius:10px;background:var(--lado)}
+.fotos .elo{font-size:14px;color:var(--tinta)}
 .acoes{display:grid;gap:10px}
 .nota{color:var(--apoio);font-size:14.5px}
 .formas{border:0;display:flex;flex-wrap:wrap;gap:8px}
