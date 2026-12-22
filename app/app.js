@@ -199,7 +199,7 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
   //   barrado dentro do Instagram e do Facebook, que e de onde muita gente chega.
   const [planoPedido, cicloPedido] = String(pede.get('criar') || '').split('-');
   const cria = { codigo: null, nome: '', empresa: '', final: '', plano: ['plus', 'pro'].includes(planoPedido) ? planoPedido : 'gratis', ciclo: cicloPedido === 'mensal' ? 'mensal' : 'anual', escolhendo: !planoPedido };
-  const noPc = () => matchMedia('(hover:hover) and (pointer:fine)').matches, comMensagem = () => zap(cria.whatsapp, cria.mensagens[lingua]);
+  const noPc = () => matchMedia('(hover:hover) and (pointer:fine)').matches, comMensagem = () => (noPc() ? cria.curtos[lingua] : zap(cria.whatsapp, cria.mensagens[lingua]));
   const girando = (texto) => `<div class="vazio"><p class="girando" role="status">${h(texto)}</p></div>`;
   async function criarConta() {
     if (!cria.codigo) {
@@ -242,9 +242,9 @@ ${!cria.ligado ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhi
   }
   function telaDeEnviar() {
     const c = t.criar, pc = noPc();
-    tela = 'enviar'; aberto = () => telaDeEnviar();
+    tela = 'enviar'; aberto = () => telaDeEnviar(); cria.desde = cria.desde || Date.now();
     moldura(`<div class="passo"><h1 tabindex="-1">${h(c.envie)}</h1><p class="sub">${h(pc ? c.quadro : c.envie_sub)}</p>${pc ? `<img class="quadro" src="${API}/central/criar/${cria.codigo}/quadro.svg?lang=${lingua}" alt="${h(c.quadro_nome)}" width="232" height="232">` : ''}
-<a class="${pc ? 'elo' : 'botao largo'}" href="${h(comMensagem())}" target="_blank" rel="noopener">${pc ? '' : icone('zap')}${h(pc ? c.neste : c.abrir)}</a><p class="girando" id="esperando" role="status">${h(c.esperando)}</p><button type="button" class="elo" data-faz="mudar-dados">${h(c.mudar)}</button></div>`, [c.ja_tem, location.pathname, t.entrar.entrar]);
+<a class="botao largo" href="${h(comMensagem())}" target="_blank" rel="noopener">${icone('zap')}${h(pc ? c.neste : c.abrir)}</a><p class="girando" id="esperando" role="status">${h(c.esperando)}</p><p class="dica" id="demorou"${cria.demorou ? '' : ' hidden'}>${h(c.demorou)} <a class="elo" href="${h(zap(cria.whatsapp, cria.a_mostra[lingua]))}" target="_blank" rel="noopener">${h(c.a_mostra)}</a></p><button type="button" class="elo" data-faz="mudar-dados">${h(c.mudar)}</button></div>`, [c.ja_tem, location.pathname, t.entrar.entrar]);
     espreitar();
   }
   // ★★★ no celular a pagina fica parada atras do WhatsApp: volta a perguntar assim que reaparece
@@ -255,6 +255,8 @@ ${!cria.ligado ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhi
     const r = await pedir('criar/' + cria.codigo);
     if (!el('esperando')) return;
     if (r.ok && r.chegou) { cria.final = r.final; telaDoCodigoDoSite(); return; }
+    // ★★★ enviou e nada chegou: o aparelho pode ter perdido o codigo escondido, e aqui ele vai a mostra
+    if (Date.now() - cria.desde > 40000) { cria.demorou = true; el('demorou').hidden = false; }
     clearTimeout(espreita); espreita = setTimeout(espreitar, 2500);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) espreitar(); });
