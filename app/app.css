@@ -125,18 +125,29 @@ h1+.sub{margin-top:6px}
 .ultimo:hover img{transform:translateY(-3px)}
 .ultimo b{display:block;font-weight:600;letter-spacing:-.01em}
 .ultimo small{display:block;color:var(--apoio);line-height:1.4}
-.uso{display:grid;border:1px solid var(--linha);border-radius:18px;background:var(--branco)}
+/* a linha entre as casas e o proprio fundo aparecendo na fresta */
+.uso{display:grid;gap:1px;border:1px solid var(--linha);border-radius:18px;background:var(--linha);overflow:hidden}
 .so-uso .uso{grid-template-columns:1fr 1fr}
-.uso>div{padding:18px 22px}
-.uso>div+div{border-top:1px solid var(--linha)}
-.so-uso .uso>div+div{border-top:0;border-left:1px solid var(--linha)}
+.uso>div{padding:15px 22px;background:var(--branco)}
 .uso dt{color:var(--apoio);font-size:15px}
-.uso>.receber{grid-column:1/-1}
-.uso>.receber.receber~div{border-top:1px solid var(--linha)}
-.uso>.receber.receber+div{border-left:0}
 .receber dd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .uso dd small{font:500 14.5px/1.4 Inter,sans-serif;letter-spacing:0}
 .uso dd{font-family:Display,Inter,sans-serif;font-weight:600;font-size:25px;line-height:1.25;letter-spacing:-.025em;overflow-wrap:normal}
+/* ── do orcamento ao dinheiro ── */
+.numeros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--linha);border-radius:18px;background:var(--linha);overflow:hidden}
+.numeros.so-um{grid-template-columns:minmax(0,1fr)}
+.numeros>div{padding:22px;background:var(--branco)}
+.numeros h3{font-size:17px;letter-spacing:-.015em}.numeros h3+p{color:var(--texto);font-size:15px;margin-top:4px}
+.medidas{list-style:none;display:grid;gap:15px;margin-top:18px}
+.medidas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline;font-size:15px;color:var(--texto)}
+.medidas b{font-weight:600;color:var(--tinta);font-variant-numeric:tabular-nums}
+.medidas progress{grid-column:1/-1;height:8px;margin:0;border-radius:0 4px 4px 0}
+.medidas progress::-webkit-progress-bar{background:var(--linha-2);border-radius:0 4px 4px 0}
+.medidas progress::-webkit-progress-value{background:#c4c4be;border-radius:0 4px 4px 0}.medidas progress::-moz-progress-bar{background:#c4c4be;border-radius:0 4px 4px 0}
+.medidas .forte::-webkit-progress-value{background:var(--deles)}.medidas .forte::-moz-progress-bar{background:var(--deles)}
+.do-ano.do-ano{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap}
+.do-ano p{font-size:15px;color:var(--texto);max-width:44ch}.do-ano b{display:block;font-size:16px;font-weight:600;color:var(--tinta)}
+.do-ano>div,.do-ano>div>div:last-child{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .convite{margin-top:14px;padding:18px 22px;border-radius:18px;background:var(--lado);font-size:15px;color:var(--texto);display:grid;gap:12px;justify-items:start}
 .convite b{display:block;font-weight:600;font-size:16px;color:var(--tinta)}
 .secao{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:40px 0 10px}
@@ -313,8 +324,9 @@ progress::-webkit-progress-bar{background:var(--linha-2)}progress::-webkit-progr
   .miolo{padding:26px 20px calc(120px + env(safe-area-inset-bottom))}
   h1{font-size:28px}.porta h1{font-size:30px}
   .topo{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:20px}
-  .uso{grid-template-columns:1fr 1fr}.uso>div{padding:14px 18px}.uso>div+div{border-top:0;border-left:1px solid var(--linha)}.uso dd{font-size:19px}
+  .uso{grid-template-columns:1fr 1fr}.uso>div{padding:14px 18px}.uso dd{font-size:19px}
   .secao{margin-top:32px}
+  .numeros{grid-template-columns:minmax(0,1fr)}.numeros>div{padding:20px 18px}
   .papel{gap:14px;padding:14px 0}.papel:hover{background:none}.papel em{display:block}
   .parte{grid-template-columns:1fr;padding:28px 0}
   .guardar{left:0;bottom:calc(65px + env(safe-area-inset-bottom));padding:10px 20px}
@@ -324,7 +336,6 @@ progress::-webkit-progress-bar{background:var(--linha-2)}progress::-webkit-progr
   .dentro{padding:10px 20px calc(26px + env(safe-area-inset-bottom))}
 }
 @keyframes sobe-folha{from{transform:translateY(60px);opacity:0}}
-@media (max-width:640px){.uso .receber dd{font-size:26px}}
 @media (max-width:350px){.uso>div{padding:14px}.uso dd{font-size:18px}}
 @media (max-width:430px){.campos>.terco,.campos>.meio{grid-column:span 6}.campos>.terco.curto{grid-column:span 3}.guardar span{display:none}.guardar .botao{flex:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}

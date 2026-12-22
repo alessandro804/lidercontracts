@@ -33,10 +33,15 @@ window.LC_TEXTOS = {
       criar: 'Crie uma senha', criar_sub: 'Nas próximas vezes você entra direto com ela, sem esperar o código.', nova: 'Senha nova', atual: 'Senha atual', ver: 'Mostrar', esconder: 'Esconder', minimo: 'Pelo menos 6 letras ou números.', guardar: 'Guardar senha', depois: 'Agora não', trocar: 'Trocar a senha', guardada: 'Senha guardada',
     },
     inicio: {
-      ola: 'Olá, {nome}', ola_sem: 'Olá', ativo: 'Ativo', plano: 'Plano', planos: { gratis: 'Grátis', plus: 'Plus', pro: 'Pro' }, neste_mes: 'Neste mês', neste_periodo: 'Neste período', de_teto: '{usados} de {teto} documentos', documentos: ['1 documento', '{n} documentos'], a_receber: 'A receber', vencidas: ['1 vencida', '{n} vencidas'], recentes: 'Documentos recentes', todos: 'Ver todos',
+      ola: 'Olá, {nome}', ola_sem: 'Olá', ativo: 'Ativo', plano: 'Plano', planos: { gratis: 'Grátis', plus: 'Plus', pro: 'Pro' }, neste_mes: 'Neste mês', neste_periodo: 'Neste período', de_teto: '{usados} de {teto} documentos', documentos: ['1 documento', '{n} documentos'], a_receber: 'A receber', recebido: 'Recebido no mês', vencidas: ['1 vencida', '{n} vencidas'], recentes: 'Documentos recentes', todos: 'Ver todos',
       vazio: 'O primeiro documento começa no WhatsApp', vazio_sub: 'Mande um áudio com o cliente, o serviço e o valor. O documento volta pronto em inglês, e fica guardado aqui.', abrir: 'Abrir o WhatsApp',
       falta: { nome: ['Falta o nome da sua empresa', 'Ele sai no topo de todo documento.', 'Colocar o nome'], logo: ['Falta a sua logo', 'Ela sai no topo de todo documento, e o papel inteiro fica na cor dela.', 'Colocar a logo'],
         endereco: ['Falta o endereço da empresa', 'A lei pede ele no contrato, no aviso de cancelamento.', 'Colocar o endereço'], pagamento: ['Falta dizer como o cliente paga', 'O Zelle, o Venmo ou o cheque saem na invoice, e o cliente paga na hora.', 'Colocar'], senha: ['Crie uma senha', 'Assim a próxima entrada não espera o código.', 'Criar senha'], plano: ['Tire a marca d’água', 'No Plus os documentos saem só com a sua marca, inclusive os que você já mandou.', 'Ver os planos'] },
+    },
+    numeros: {
+      titulo: 'Do orçamento ao dinheiro', meses: 'Últimos 12 meses', enviados: ['1 enviado', '{n} enviados'], fechados: ['1 fechado', '{n} fechados'], cobrados: ['1 cobrado', '{n} cobrados'], recebidos: ['1 recebido', '{n} recebidos'],
+      melhor: 'O preço que mais fecha: {faixa}', cada_preco: 'Quanto fecha em cada preço', fecha_tudo: 'Você fecha quase tudo', pode_subir: 'Foram {a} de {b}. Pode haver espaço para cobrar mais.', ate: 'até {b}', entre: 'de {a} a {b}', acima: 'acima de {a}', de: '{a} de {b}',
+      so_o_ano: 'O seu ano', relatorio: 'Relatório de {ano}', relatorio_sub: 'O que entrou, por mês e por cliente, pronto para o contador.', ano: 'Ano', baixar: 'Baixar', planilha: 'Planilha',
     },
     documentos: { busca: 'Cliente, serviço ou número', nada: 'Nenhum documento com esse nome ou número.', nada_ainda: 'Os documentos aparecem aqui assim que saem no WhatsApp.', nada_do_tipo: 'Nenhum documento deste tipo ainda.', mais: 'Mostrar mais', versao: 'versão {n}' },
     papel: {
@@ -105,10 +110,15 @@ window.LC_TEXTOS = {
       criar: 'Crea una contraseña', criar_sub: 'Las próximas veces entras directo con ella, sin esperar el código.', nova: 'Contraseña nueva', atual: 'Contraseña actual', ver: 'Mostrar', esconder: 'Ocultar', minimo: 'Al menos 6 letras o números.', guardar: 'Guardar contraseña', depois: 'Ahora no', trocar: 'Cambiar la contraseña', guardada: 'Contraseña guardada',
     },
     inicio: {
-      ola: 'Hola, {nome}', ola_sem: 'Hola', ativo: 'Activo', plano: 'Plan', planos: { gratis: 'Gratis', plus: 'Plus', pro: 'Pro' }, neste_mes: 'Este mes', neste_periodo: 'En este período', de_teto: '{usados} de {teto} documentos', documentos: ['1 documento', '{n} documentos'], a_receber: 'Por cobrar', vencidas: ['1 vencido', '{n} vencidos'], recentes: 'Documentos recientes', todos: 'Ver todos',
+      ola: 'Hola, {nome}', ola_sem: 'Hola', ativo: 'Activo', plano: 'Plan', planos: { gratis: 'Gratis', plus: 'Plus', pro: 'Pro' }, neste_mes: 'Este mes', neste_periodo: 'En este período', de_teto: '{usados} de {teto} documentos', documentos: ['1 documento', '{n} documentos'], a_receber: 'Por cobrar', recebido: 'Recibido este mes', vencidas: ['1 vencido', '{n} vencidos'], recentes: 'Documentos recientes', todos: 'Ver todos',
       vazio: 'El primer documento empieza en WhatsApp', vazio_sub: 'Manda un audio con el cliente, el trabajo y el precio. El documento vuelve listo en inglés, y queda guardado aquí.', abrir: 'Abrir WhatsApp',
       falta: { nome: ['Falta el nombre de tu empresa', 'Sale arriba de todo documento.', 'Poner el nombre'], logo: ['Falta tu logo', 'Sale arriba de todo documento, y el papel entero queda en su color.', 'Poner el logo'],
         endereco: ['Falta la dirección de la empresa', 'La ley la pide en el contrato, en el aviso de cancelación.', 'Poner la dirección'], pagamento: ['Falta decir cómo paga el cliente', 'Zelle, Venmo o el cheque salen en el invoice, y el cliente paga al momento.', 'Poner'], senha: ['Crea una contraseña', 'Así la próxima entrada no espera el código.', 'Crear contraseña'], plano: ['Quita la marca de agua', 'En el Plus los documentos salen solo con tu marca, también los que ya mandaste.', 'Ver los planes'] },
+    },
+    numeros: {
+      titulo: 'Del presupuesto al dinero', meses: 'Últimos 12 meses', enviados: ['1 enviado', '{n} enviados'], fechados: ['1 cerrado', '{n} cerrados'], cobrados: ['1 cobrado', '{n} cobrados'], recebidos: ['1 recibido', '{n} recibidos'],
+      melhor: 'El precio que más se cierra: {faixa}', cada_preco: 'Cuánto se cierra en cada precio', fecha_tudo: 'Cierras casi todo', pode_subir: 'Fueron {a} de {b}. Puede haber espacio para cobrar más.', ate: 'hasta {b}', entre: 'de {a} a {b}', acima: 'más de {a}', de: '{a} de {b}',
+      so_o_ano: 'Tu año', relatorio: 'Informe de {ano}', relatorio_sub: 'Lo que entró, por mes y por cliente, listo para el contador.', ano: 'Año', baixar: 'Descargar', planilha: 'Hoja de cálculo',
     },
     documentos: { busca: 'Cliente, trabajo o número', nada: 'Ningún documento con ese nombre o número.', nada_ainda: 'Los documentos aparecen aquí en cuanto salen por WhatsApp.', nada_do_tipo: 'Ningún documento de este tipo todavía.', mais: 'Mostrar más', versao: 'versión {n}' },
     papel: {
@@ -177,10 +187,15 @@ window.LC_TEXTOS = {
       criar: 'Create a password', criar_sub: 'Next time you sign in with it, with no code to wait for.', nova: 'New password', atual: 'Current password', ver: 'Show', esconder: 'Hide', minimo: 'At least 6 letters or numbers.', guardar: 'Save password', depois: 'Not now', trocar: 'Change password', guardada: 'Password saved',
     },
     inicio: {
-      ola: 'Hello, {nome}', ola_sem: 'Hello', ativo: 'Active', plano: 'Plan', planos: { gratis: 'Free', plus: 'Plus', pro: 'Pro' }, neste_mes: 'This month', neste_periodo: 'This period', de_teto: '{usados} of {teto} documents', documentos: ['1 document', '{n} documents'], a_receber: 'To collect', vencidas: ['1 past due', '{n} past due'], recentes: 'Recent documents', todos: 'See all',
+      ola: 'Hello, {nome}', ola_sem: 'Hello', ativo: 'Active', plano: 'Plan', planos: { gratis: 'Free', plus: 'Plus', pro: 'Pro' }, neste_mes: 'This month', neste_periodo: 'This period', de_teto: '{usados} of {teto} documents', documentos: ['1 document', '{n} documents'], a_receber: 'To collect', recebido: 'Received this month', vencidas: ['1 past due', '{n} past due'], recentes: 'Recent documents', todos: 'See all',
       vazio: 'Your first document starts on WhatsApp', vazio_sub: 'Send a voice note with the client, the job and the price. The document comes back ready, and stays here.', abrir: 'Open WhatsApp',
       falta: { nome: ['Your company name is missing', 'It goes at the top of every document.', 'Add the name'], logo: ['Your logo is missing', 'It goes at the top of every document, and the whole page takes its color.', 'Add your logo'],
         endereco: ['Your company address is missing', 'The law asks for it in the contract, on the cancellation notice.', 'Add the address'], pagamento: ['Say how clients pay you', 'Your Zelle, Venmo or check details go on the invoice, so they can pay right away.', 'Add it'], senha: ['Create a password', 'That way your next sign-in needs no code.', 'Create password'], plano: ['Remove the watermark', 'On Plus your documents carry only your brand, including the ones you already sent.', 'See the plans'] },
+    },
+    numeros: {
+      titulo: 'From estimate to cash', meses: 'Last 12 months', enviados: ['1 sent', '{n} sent'], fechados: ['1 won', '{n} won'], cobrados: ['1 billed', '{n} billed'], recebidos: ['1 paid', '{n} paid'],
+      melhor: 'The price that wins most: {faixa}', cada_preco: 'How often you win at each price', fecha_tudo: 'You win almost everything', pode_subir: 'That is {a} of {b}. There may be room to charge more.', ate: 'up to {b}', entre: '{a} to {b}', acima: 'over {a}', de: '{a} of {b}',
+      so_o_ano: 'Your year', relatorio: '{ano} report', relatorio_sub: 'What came in, by month and by client, ready for your accountant.', ano: 'Year', baixar: 'Download', planilha: 'Spreadsheet',
     },
     documentos: { busca: 'Client, job or number', nada: 'No document with that name or number.', nada_ainda: 'Documents show up here as soon as they come out on WhatsApp.', nada_do_tipo: 'No documents of this kind yet.', mais: 'Show more', versao: 'version {n}' },
     papel: {

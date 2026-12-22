@@ -331,6 +331,23 @@ ${!cria.ligado ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhi
     return `<li><a class="papel" href="${vai(d)}"><i class="folhinha" aria-hidden="true"></i><span class="nome"><b>${h(d.cliente)}</b><small>${qual(d)}, ${h(dia(d.data))}</small></span><span class="servico">${h(d.titulo)}</span><span class="quanto"><b>${dolares(d.valor_centavos)}${d.por ? ' <em>' + h(t.por[d.por]) + '</em>' : ''}</b><small class="sit${tom(d.situacao)}">${h(t.situacao[d.situacao])}</small></span></a></li>`;
   }
 
+  // ── os numeros: do orcamento ao dinheiro, em que preco mais fecha, e o ano ─
+  // ★★★ a mesma escala nas quatro barras, e so o que entrou na cor da empresa. Cada barra ja tem
+  //   o nome e o valor ao lado: elas so mostram a proporcao
+  const curto = (c) => dolares(c).replace(/\.00$/, ''), aFaixa = (f) => por(!f.de ? t.numeros.ate : !f.ate ? t.numeros.acima : t.numeros.entre, { a: curto(f.de || 0), b: curto(f.ate || 0) });
+  const medida = (nome, valor, parte, todo, forte) => `<li><span>${nome}</span><b>${valor}</b><progress${forte ? ' class="forte"' : ''} value="${parte}" max="${todo || 1}" aria-hidden="true"></progress></li>`;
+  let anoDoRelatorio = null;
+  function osNumeros(n) {
+    const x = t.numeros, f = n.funil, p = n.preco, anos = n.anos || [];
+    if (!f && !anos.length) return '';
+    if (!anos.includes(anoDoRelatorio)) anoDoRelatorio = anos[0];
+    const caminho = f ? `<div><h3>${h(x.meses)}</h3><ul class="medidas">${['enviados', 'fechados', 'cobrados', 'recebidos'].map((k) => medida(quantos(x[k], f[k].n), curto(f[k].centavos), f[k].centavos, f.enviados.centavos, k === 'recebidos')).join('')}</ul></div>` : '';
+    const preco = p ? `<div><h3>${p.fecha_tudo ? h(x.fecha_tudo) : p.melhor === null ? h(x.cada_preco) : por(x.melhor, { faixa: aFaixa(p.faixas[p.melhor]) })}</h3>${p.fecha_tudo ? '<p>' + por(x.pode_subir, { a: p.fechou, b: p.n }) + '</p>' : ''}<ul class="medidas">${p.faixas.map((y, i) => medida(h(maiuscula(aFaixa(y))), por(x.de, { a: y.fechou, b: y.n }), y.fechou, y.n, i === p.melhor)).join('')}</ul></div>` : '';
+    const ano = anos.length ? `<div class="do-ano"><p><b>${por(x.relatorio, { ano: anoDoRelatorio })}</b>${h(x.relatorio_sub)}</p><div>${anos.length > 1 ? `<div class="chave" role="group" aria-label="${h(x.ano)}">${anos.slice(0, 3).map((a) => `<button type="button" data-ano="${a}" aria-pressed="${a === anoDoRelatorio}">${a}</button>`).join('')}</div>` : ''}<div>${[['pdf', 'PDF'], ['csv', x.planilha]].map(([k, nome]) => `<button type="button" class="botao leve baixo" data-relatorio="${k}" aria-label="${h(x.baixar + ' ' + nome)}">${icone('baixar')}<span>${h(nome)}</span></button>`).join('')}</div></div></div>` : '';
+    return `<div class="secao"><h2>${h(f ? x.titulo : x.so_o_ano)}</h2></div><div class="numeros${caminho && preco ? '' : ' so-um'}">${caminho}${preco}${ano}</div>`;
+  }
+  const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
   // ── inicio ─────────────────────────────────────────────────────────────────
   // ★★★ o ultimo papel aparece como o cliente recebe, com a marca de quem fez
   async function inicio() {
@@ -341,12 +358,13 @@ ${!cria.ligado ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhi
     casa = r;
     const u = r.uso, falta = !r.tem_senha ? 'senha' : r.falta[0] || (u.ligado && r.plano === 'gratis' && r.documentos.length ? 'plano' : null), f = falta && i.falta[falta], d = r.documentos[0], outros = d && d.codigo ? r.documentos.slice(1) : r.documentos;
     // o que ha para receber vem primeiro: e o que ela mais quer saber
-    const uso = `<dl class="uso">${r.a_receber.centavos ? `<div class="receber"><dt>${h(i.a_receber)}</dt><dd><a href="#documentos" data-ver="invoice">${dolares(r.a_receber.centavos)}</a>${r.a_receber.vencidas ? `<small class="sit atraso">${quantos(i.vencidas, r.a_receber.vencidas)}</small>` : ''}</dd></div>` : ''}<div><dt>${h(i.plano)}</dt><dd><a href="#plano" data-aba="plano">${h(i.planos[r.plano])}</a></dd></div><div><dt>${h(u.teto === null ? i.neste_mes : i.neste_periodo)}</dt><dd>${u.teto === null ? quantos(i.documentos, r.neste_mes) : por(i.de_teto, u)}</dd></div></dl>`;
+    const n = r.numeros, dinheiro = r.a_receber.centavos || n.entrou.este_mes || n.entrou.mes_passado ? `<div class="receber"><dt>${h(i.a_receber)}</dt><dd><a href="#documentos" data-ver="invoice">${dolares(r.a_receber.centavos)}</a>${r.a_receber.vencidas ? `<small class="sit atraso">${quantos(i.vencidas, r.a_receber.vencidas)}</small>` : ''}</dd></div><div><dt>${h(i.recebido)}</dt><dd>${dolares(n.entrou.este_mes)}</dd></div>` : '';
+    const uso = `<dl class="uso">${dinheiro}<div><dt>${h(i.plano)}</dt><dd><a href="#plano" data-aba="plano">${h(i.planos[r.plano])}</a></dd></div><div><dt>${h(u.teto === null ? i.neste_mes : i.neste_periodo)}</dt><dd>${u.teto === null ? quantos(i.documentos, r.neste_mes) : por(i.de_teto, u)}</dd></div></dl>`;
     const recusado = u.estado === 'atrasado' ? '<div class="recusado">' + caixa('recusado') + '<a class="botao leve baixo" href="#plano" data-aba="plano">' + h(t.plano.trocar_cartao) + '</a></div>' : '';
     const convite = f ? `<div class="convite"><p><b>${h(f[0])}</b>${h(f[1])}</p>${falta === 'senha' ? `<button class="botao leve baixo" type="button" data-faz="trocar-senha">${h(f[2])}</button>` : falta === 'plano' ? `<a class="botao leve baixo" href="#plano" data-aba="plano">${h(f[2])}</a>` : `<a class="botao leve baixo" href="#negocio" data-leva="${falta}">${h(f[2])}</a>`}</div>` : '';
     casca(`<div class="titulo"><h1 tabindex="-1">${r.nome ? por(i.ola, { nome: r.nome }) : h(i.ola_sem)}</h1><span class="ativo">${h(i.ativo)}</span></div>${recusado}
 <div class="topo${d && d.codigo ? '' : ' so-uso'}">${d && d.codigo ? `<a class="ultimo" href="${vai(d)}">${foto(d)}<span><b>${h(d.cliente)}</b><small>${qual(d)}, ${h(dia(d.data))}</small></span><small class="sit${tom(d.situacao)}">${h(t.situacao[d.situacao])}</small></a>` : ''}<div>${uso}${convite}</div></div>
-${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a class="elo" href="#documentos" data-aba="documentos">${h(i.todos)}</a></div><ul class="papeis">${outros.map(linha).join('')}</ul>` : ''}${d ? '' : `<div class="vazio"><h2>${h(i.vazio)}</h2><p>${h(i.vazio_sub)}</p>${r.whatsapp ? `<a class="botao" href="${zap(r.whatsapp)}" target="_blank" rel="noopener">${icone('zap')}${h(i.abrir)}</a>` : ''}</div>`}`);
+${osNumeros(n)}${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a class="elo" href="#documentos" data-aba="documentos">${h(i.todos)}</a></div><ul class="papeis">${outros.map(linha).join('')}</ul>` : ''}${d ? '' : `<div class="vazio"><h2>${h(i.vazio)}</h2><p>${h(i.vazio_sub)}</p>${r.whatsapp ? `<a class="botao" href="${zap(r.whatsapp)}" target="_blank" rel="noopener">${icone('zap')}${h(i.abrir)}</a>` : ''}</div>`}`);
     r.velho = true;
   }
 
@@ -456,18 +474,19 @@ ${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a class="elo" hr
       const deu = document.execCommand('copy'); c.remove(); recado(deu ? dito : erroDe('outro'), !deu);
     }
   }
-  async function baixar(botao) {
-    const d = papelAberto, dito = botao.querySelector('span');
-    if (d.pdf) { window.open(d.pdf, '_blank', 'noopener'); return; }
+  const baixar = (botao) => (papelAberto.pdf ? window.open(papelAberto.pdf, '_blank', 'noopener') : trazer(botao, 'documentos/' + papelAberto.id + '/pdf', 'Document-' + papelAberto.numero + '.pdf'));
+  // o arquivo vem com a entrada dela, e fica no aparelho com o nome que o sistema deu
+  async function trazer(botao, caminho, senao) {
+    const dito = botao.querySelector('span'), antes = dito.textContent;
     dito.textContent = t.papel.baixando;
     try {
-      const r = await fetch(API + '/central/documentos/' + d.id + '/pdf', { credentials: 'include' });
+      const r = await fetch(API + '/central/' + caminho, { credentials: 'include' });
       if (r.status === 401) { sairDaTela(); return; }
       if (!r.ok) throw new Error(String(r.status));
-      const nome = ((r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/) || [])[1] || 'Document-' + d.numero + '.pdf', u = URL.createObjectURL(await r.blob()), a = document.createElement('a');
+      const nome = ((r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/) || [])[1] || senao, u = URL.createObjectURL(await r.blob()), a = document.createElement('a');
       a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
     } catch (e) { recado(erroDe(/^\d+$/.test(e.message) ? 'outro' : 'rede'), true); }
-    dito.textContent = t.papel.baixar;
+    dito.textContent = antes;
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -691,6 +710,8 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     if (d.criaCiclo) { cria.ciclo = d.criaCiclo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); el('opcoes').innerHTML = opcoes(); el('renova').innerHTML = aRenovar(); return; }
     if (d.ciclo) { ciclo = d.ciclo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); el('planos').innerHTML = cartoes(dele); return; }
     if (d.leva) { ev.preventDefault(); irPara('negocio').then(() => { const x = el(LEVA[d.leva]); if (x) { x.scrollIntoView({ block: 'center' }); x.focus({ preventScroll: true }); } }); return; }
+    if (d.ano) { anoDoRelatorio = Number(d.ano); aberto(); return; }
+    if (d.relatorio) { ocupar(a, () => trazer(a, (exemplo ? 'exemplo/relatorio' : 'relatorio/' + anoDoRelatorio) + '.' + d.relatorio, 'Income-Report-' + anoDoRelatorio + '.' + d.relatorio)); return; }
     if (d.tipo !== undefined) { lista.tipo = d.tipo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); procurar(); return; }
     if ('fechar' in d) folha.close();
     else if ('mais' in d) ocupar(a, () => procurar(true));
