@@ -9,7 +9,8 @@
 //   digitado por outra pessoa.
 //
 // ★★★ `?exemplo` abre a Central com dados inventados, sem conta e sem gravar nada. `?p=` abre so a
-//   escolha do plano, com o link que chega no WhatsApp.
+//   escolha do plano, com o link que chega no WhatsApp. `?criar=plus-anual` e o cadastro de quem
+//   vem do site, e `?k=` e o link que entra sozinho, uma vez.
 'use strict';
 (function () {
   const raiz = document.documentElement, API = raiz.dataset.api, SIGN = raiz.dataset.sign, TEXTOS = window.LC_TEXTOS;
@@ -19,11 +20,12 @@
   const quantos = (l, n) => por(l[n === 1 ? 0 : 1], { n });
   // ── o que o endereco pede. `pago` e `volta` dizem que a pessoa vem da pagina da cobranca, e
   //    saem do endereco: recarregar nao comemora de novo ──
-  const pede = new URLSearchParams(location.search), querExemplo = pede.has('exemplo'), doLink = pede.get('p');
-  let pagou = pede.get('pago') === '1', voltou = pede.get('volta') === '1';
-  pede.delete('pago'); pede.delete('volta');
-  const endereco = location.pathname + (String(pede) ? '?' + String(pede).replace(/=(?=&|$)/g, '') : '');
-  if (pagou || voltou) history.replaceState(null, '', endereco + location.hash);
+  const pede = new URLSearchParams(location.search), querExemplo = pede.has('exemplo'), doLink = pede.get('p'), querCriar = pede.has('criar');
+  let pagou = pede.get('pago') === '1', voltou = pede.get('volta') === '1', chave = pede.get('k');
+  // ★★★ a chave que entra sozinha nao fica no endereco nem no historico do navegador
+  pede.delete('pago'); pede.delete('volta'); pede.delete('k');
+  let endereco = location.pathname + (String(pede) ? '?' + String(pede).replace(/=(?=&|$)/g, '') : '');
+  if (pagou || voltou || chave) history.replaceState(null, '', endereco + location.hash);
 
   // ── o que fica lembrado neste aparelho: a lingua, o numero, e se ja ha senha ──
   const memoria = {
@@ -140,8 +142,8 @@
   // ★★★★ QUEM CHEGA PELA PRIMEIRA VEZ NESTE APARELHO VE O CODIGO PRIMEIRO; quem ja entrou por
   //   aqui, e tem senha, ve a senha. Um campo a menos para cada um
   const entrada = { numero: memoria.ler('numero') || '', com_senha: memoria.ler('senha') === '1', esqueceu: false, pode_mandar_em: 0 };
-  function moldura(dentro) {
-    const p = porta.whatsapp ? `<p class="porta-pe">${h(t.entrar.nova)} <a class="elo" href="${zap(porta.whatsapp, t.entrar.oi_texto)}" target="_blank" rel="noopener">${h(t.entrar.oi)}</a></p>` : '';
+  function moldura(dentro, pe) {
+    const [antes, endereco_, nome] = pe || [t.entrar.nova, '?criar', t.entrar.criar], p = `<p class="porta-pe">${h(antes)} <a class="elo" href="${h(endereco_)}">${h(nome)}</a></p>`;
     app.innerHTML = `<div class="porta"><div class="porta-lado"><header class="porta-topo">${marca}${linguas()}</header>${dentro}${p}</div><div class="vitrine" aria-hidden="true">${['demo-invoice', 'demo-deck', 'demo-signed'].map((x) => `<img src="${SIGN}/${x}/card.jpg" alt="" width="1200" height="630" loading="lazy">`).join('')}</div></div>`;
   }
   const olho = (id, nome, tipo) => `<label class="campo" for="${id}"><span>${h(nome)}</span><span class="com-olho"><input class="entrada" id="${id}" type="password" autocomplete="${tipo}" maxlength="200" required><button type="button" data-olho="${id}">${h(t.senha.ver)}</button></span></label>`;
@@ -187,7 +189,100 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
     return abrirTela();
   }
 
+  // ═══════════════════════════════════════════════════════════════════════════
+  // CRIAR A CONTA · quem chega do site
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ★★★★★ A PESSOA CONFIRMA O NUMERO MANDANDO A MENSAGEM QUE JA ESTA PRONTA, e nao digita numero
+  //   nem codigo. O link que entra sozinho vai na resposta, so para quem escreveu.
+  //
+  // ★★★★ O BOTAO E UM LINK DE VERDADE, com o endereco do WhatsApp dentro. Aberto por codigo ele e
+  //   barrado dentro do Instagram e do Facebook, que e de onde muita gente chega.
+  const [planoPedido, cicloPedido] = String(pede.get('criar') || '').split('-');
+  const cria = { codigo: null, nome: '', empresa: '', final: '', plano: ['plus', 'pro'].includes(planoPedido) ? planoPedido : 'gratis', ciclo: cicloPedido === 'mensal' ? 'mensal' : 'anual', escolhendo: !planoPedido };
+  const noPc = () => matchMedia('(hover:hover) and (pointer:fine)').matches, comMensagem = () => zap(cria.whatsapp, cria.mensagens[lingua]);
+  const girando = (texto) => `<div class="vazio"><p class="girando" role="status">${h(texto)}</p></div>`;
+  async function criarConta() {
+    if (!cria.codigo) {
+      let de = ''; try { de = new URL(document.referrer).pathname; } catch (e) { /* veio direto */ }
+      const r = await pedir('criar', { plano: cria.plano, ciclo: cria.ciclo, idioma: lingua, de });
+      if (!r.ok) return mostrarFalha(r.motivo);
+      Object.assign(cria, r);
+      // sem a cobranca ligada nao ha o que escolher: a conta comeca com tudo liberado
+      if (!cria.ligado) cria.plano = 'gratis';
+    }
+    return telaDeCriar();
+  }
+  const precoDe = (p) => redondo(cria.precos.find((x) => x.plano === p && x.ciclo === cria.ciclo).centavos);
+  // ★★★ quem ja escolheu no site ve so o que escolheu, e troca se quiser: os dois campos e o botao
+  //   ficam na primeira tela do celular
+  const linhaDe = (p) => `<b>${h(t.inicio.planos[p])}</b><span class="quanto">${p === 'gratis' ? '$0' : precoDe(p) + ' <small>' + h(t.criar.por[cria.ciclo]) + '</small>'}</span><small class="tem">${h(p === 'plus' ? t.criar.tem.plus[cria.ciclo] : t.criar.tem[p])}</small>`;
+  const opcoes = () => ['gratis', 'plus', 'pro'].map((p) => `<label class="opcao"><input type="radio" name="plano" value="${p}"${p === cria.plano ? ' checked' : ''}>${linhaDe(p)}</label>`).join('');
+  const escolher_ = () => `<fieldset class="opcoes"><legend class="fora-da-vista">${h(t.criar.escolha)}</legend><div class="chave" role="group" aria-label="${h(t.plano.cobranca)}">${['anual', 'mensal'].map((x) => `<button type="button" data-cria-ciclo="${x}" aria-pressed="${x === cria.ciclo}">${h(t.plano[x])}</button>`).join('')}</div><div id="opcoes">${opcoes()}</div></fieldset>`;
+  const aRenovar = () => (cria.plano === 'gratis' ? '' : por(t.criar.renova[cria.ciclo], { valor: precoDe(cria.plano) }));
+  const guardarCriar = () => { for (const k of ['nome', 'empresa']) { const x = el('cria-' + k); if (x) cria[k] = x.value.trim(); } };
+  function telaDeCriar(motivo) {
+    const c = t.criar;
+    tela = 'criar'; aberto = () => { guardarCriar(); telaDeCriar(); };
+    moldura(`<form class="criar" data-faz="enter-no-criar" novalidate><h1 tabindex="-1">${h(c.titulo)}</h1><p class="sub">${h(c.sub)}</p>
+${!cria.ligado ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhida">${linhaDe(cria.plano)}<button type="button" class="elo" data-faz="trocar-plano">${h(c.trocar)}</button></div>`}
+<label class="campo${motivo ? ' ruim' : ''}" for="cria-nome"><span>${h(c.nome)}</span><input class="entrada" id="cria-nome" autocomplete="name" maxlength="80" value="${h(cria.nome)}" required${motivo ? ' aria-invalid="true" aria-describedby="cria-errado"' : ''}><span class="dica">${h(c.nome_dica)}</span>${motivo ? `<span class="errado" id="cria-errado" role="alert">${h(erroDe(motivo))}</span>` : ''}</label>
+<label class="campo" for="cria-empresa"><span>${h(c.empresa)}</span><input class="entrada" id="cria-empresa" autocomplete="organization" maxlength="120" value="${h(cria.empresa)}"><span class="dica">${h(c.empresa_dica)}</span></label>
+<div><a class="botao largo" id="confirmar" href="${h(comMensagem())}" target="_blank" rel="noopener" data-confirmar>${icone('zap')}${h(c.confirmar)}</a><p class="dica">${h(c.como)}</p></div>
+<p class="dica" id="renova">${aRenovar()}</p></form>`, [c.ja_tem, location.pathname, t.entrar.entrar]);
+    if (motivo) focar('cria-nome', true);
+  }
+  // devolve se o WhatsApp abre ja neste toque: no computador aparece antes o quadro para a camera
+  function confirmar() {
+    guardarCriar();
+    if (!/\p{L}{2}/u.test(cria.nome)) { telaDeCriar('nome'); return false; }
+    // sai junto com o toque, e nao segura o WhatsApp de abrir
+    fetch(API + '/central/criar/' + cria.codigo, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: cria.nome, empresa: cria.empresa, plano: cria.plano, ciclo: cria.ciclo, idioma: lingua }) }).catch(() => {});
+    setTimeout(telaDeEnviar, noPc() ? 0 : 600);
+    return !noPc();
+  }
+  function telaDeEnviar() {
+    const c = t.criar, pc = noPc();
+    tela = 'enviar'; aberto = () => telaDeEnviar();
+    moldura(`<div class="passo"><h1 tabindex="-1">${h(c.envie)}</h1><p class="sub">${h(pc ? c.quadro : c.envie_sub)}</p>${pc ? `<img class="quadro" src="${API}/central/criar/${cria.codigo}/quadro.svg?lang=${lingua}" alt="${h(c.quadro_nome)}" width="232" height="232">` : ''}
+<a class="${pc ? 'elo' : 'botao largo'}" href="${h(comMensagem())}" target="_blank" rel="noopener">${pc ? '' : icone('zap')}${h(pc ? c.neste : c.abrir)}</a><p class="girando" id="esperando" role="status">${h(c.esperando)}</p><button type="button" class="elo" data-faz="mudar-dados">${h(c.mudar)}</button></div>`, [c.ja_tem, location.pathname, t.entrar.entrar]);
+    espreitar();
+  }
+  // ★★★ no celular a pagina fica parada atras do WhatsApp: volta a perguntar assim que reaparece
+  let espreita = 0;
+  async function espreitar() {
+    clearTimeout(espreita);
+    if (!el('esperando') || document.hidden) return;
+    const r = await pedir('criar/' + cria.codigo);
+    if (!el('esperando')) return;
+    if (r.ok && r.chegou) { cria.final = r.final; telaDoCodigoDoSite(); return; }
+    clearTimeout(espreita); espreita = setTimeout(espreitar, 2500);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) espreitar(); });
+  function telaDoCodigoDoSite(motivo) {
+    const c = t.criar;
+    tela = 'codigo-do-site'; aberto = () => telaDoCodigoDoSite();
+    moldura(`<form data-faz="conferir-do-site" novalidate><h1 tabindex="-1">${h(c.chegou)}</h1><p class="sub">${por(c.chegou_sub, { final: cria.final })}</p>${caixa(motivo)}
+<label class="campo" for="codigo"><span>${h(t.codigo.campo)}</span><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" required></label>
+<button class="botao largo" type="submit">${h(c.seguir)}</button><a class="elo" href="${h(comMensagem())}" target="_blank" rel="noopener">${h(c.de_novo)}</a></form>`, [c.ja_tem, location.pathname, t.entrar.entrar]);
+    focar('codigo', true);
+  }
+  // ja dentro: a pagina de pagar do plano que ela escolheu, ou o inicio
+  async function seguir() {
+    const r = await pedir('inicio');
+    if (!r.ok) return mostrarFalha(r.motivo);
+    chegar(r); tela = null; endereco = location.pathname;
+    if (cria.plano === 'gratis') { history.replaceState(null, '', endereco + location.hash); return abrirTela(); }
+    // quem voltar da pagina de pagar cai nos planos, e nao aqui de novo
+    history.replaceState(null, '', endereco + '#plano'); ciclo = cria.ciclo;
+    moldarLink(girando(t.criar.pagina));
+    const p = await pedir('plano/assinar', { plano: cria.plano, ciclo: cria.ciclo, idioma: lingua });
+    if (p.ok) return location.assign(p.url);
+    await abrirTela(); return falhou(p);
+  }
+
   const FAZ = {
+    'enter-no-criar': () => { const b = el('confirmar'); if (b) b.click(); }, 'mudar-dados': () => telaDeCriar(), 'trocar-plano': () => { guardarCriar(); cria.escolhendo = true; telaDeCriar(); const x = app.querySelector('[name=plano]:checked'); if (x) x.focus(); },
+    'conferir-do-site': async () => { const r = await pedir('criar/' + cria.codigo + '/conferir', { codigo: el('codigo').value }); return r.ok ? seguir() : telaDoCodigoDoSite(r.motivo); },
     tentar: () => (casa ? aberto() : comecar()),
     pedir: async () => {
       guardarNumero();
@@ -477,8 +572,9 @@ ${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto:
   }
   const conferindo = () => `<h1 tabindex="-1">${h(t.abas.plano.join(''))}</h1><div class="vazio"><p class="girando" role="status">${h(t.plano.conferindo)}</p></div>`;
   function comemorar(p) {
-    const x = t.plano, tipo = daAba.ler('espera');
-    return festa === 'demora' ? `<p class="aviso" role="status">${h(x.demora)}</p>` : `<div class="festa" role="status"><span>${icone('certo')}</span><div><h2>${h(x.feito)}</h2><p>${por(x.feito_sub, { plano: nomeDe(p.plano) })}${x.a_caminho[tipo] ? ' ' + h(x.a_caminho[tipo]) : ''}</p></div></div>`;
+    // quem acabou de se cadastrar ainda nao mandou nada: em vez de falar do que ja saiu, o que se faz agora
+    const x = t.plano, tipo = daAba.ler('espera'), novo = !!p.feitos && Object.values(p.feitos).every((n) => !n), numero = casa && casa.whatsapp;
+    return festa === 'demora' ? `<p class="aviso" role="status">${h(x.demora)}</p>` : `<div class="festa" role="status"><span>${icone('certo')}</span><div><h2>${h(x.feito)}</h2><p>${por(novo ? x.feito_novo : x.feito_sub, { plano: nomeDe(p.plano) })}${x.a_caminho[tipo] ? ' ' + h(x.a_caminho[tipo]) : ''}</p>${novo && numero ? `<a class="botao baixo" href="${zap(numero)}" target="_blank" rel="noopener">${icone('zap')}${h(t.inicio.abrir)}</a>` : ''}</div></div>`;
   }
   function cartoes(p) {
     // em destaque, o passo seguinte de quem olha: o Plus para quem nao assina, e o Pro para quem ja
@@ -568,6 +664,8 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     if (d.ver) { ev.preventDefault(); Object.assign(lista, { tipo: d.ver, busca: '', itens: [] }); irPara('documentos'); return; }
     if (d.aba) { ev.preventDefault(); if (tela !== d.aba) irPara(d.aba); else scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (d.pegar) { ocupar(a, () => pegar(d.pegar)); return; }
+    if ('confirmar' in d) { if (!confirmar()) ev.preventDefault(); return; }
+    if (d.criaCiclo) { cria.ciclo = d.criaCiclo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); el('opcoes').innerHTML = opcoes(); el('renova').innerHTML = aRenovar(); return; }
     if (d.ciclo) { ciclo = d.ciclo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); el('planos').innerHTML = cartoes(dele); return; }
     if (d.leva) { ev.preventDefault(); irPara('negocio').then(() => { const x = el(LEVA[d.leva]); if (x) { x.scrollIntoView({ block: 'center' }); x.focus({ preventScroll: true }); } }); return; }
     if (d.tipo !== undefined) { lista.tipo = d.tipo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); procurar(); return; }
@@ -598,7 +696,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     // a cor e o nome novos aparecem no papel antes de guardar
     if (k === 'cor' || k === 'nome') daqui('amostra', 350, () => { if (el('amostra')) trocarAmostra(); });
   });
-  document.addEventListener('change', (ev) => { if (ev.target.id === 'arquivo' && ev.target.files[0]) { mandarLogo(ev.target.files[0]); ev.target.value = ''; } });
+  document.addEventListener('change', (ev) => { if (ev.target.name === 'plano') { cria.plano = ev.target.value; el('renova').innerHTML = aRenovar(); } if (ev.target.id === 'arquivo' && ev.target.files[0]) { mandarLogo(ev.target.files[0]); ev.target.value = ''; } });
   // o que estava na folha sai da pagina junto, inclusive a senha digitada
   folha.addEventListener('close', () => { document.body.appendChild(el('recado')); if (!folha.open) folha.replaceChildren(); if (location.hash.includes('/')) history.replaceState(null, '', endereco + (tela === 'documentos' ? '#documentos' : '')); });
   addEventListener('popstate', () => abrirTela());
@@ -611,11 +709,22 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
   }
   async function comecar() {
     if (querExemplo) { try { await carregarExemplo(); } catch (e) { return mostrarFalha('rede'); } return abrirTela(); }
-    if (doLink) return telaDoLink();
+    let usado = false;
+    if (chave) {
+      moldarLink(girando(t.criar.entrando));
+      const e = await pedir('chave', { chave });
+      if (!e.ok && e.motivo !== 'link_usado') return mostrarFalha(e.motivo);
+      chave = null; if (e.ok) return seguir();
+      usado = true;
+    }
+    // vencida a chave, o link continua levando ao mesmo plano
+    if (doLink) { if (querCriar) ciclo = cria.ciclo; return telaDoLink(); }
     const r = await pedir('porta');
     if (!r.ok) return mostrarFalha(r.motivo);
     porta = r;
     if (r.inicio) chegar(r.inicio);
+    if (querCriar) return casa ? seguir() : criarConta();
+    if (usado && !casa) { if (location.hash) { destino = location.hash; history.replaceState(null, '', endereco); } tela = 'entrar'; return telaDeEntrar('link_usado'); }
     return abrirTela();
   }
   comecar();
