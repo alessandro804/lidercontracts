@@ -8,7 +8,8 @@
 // ★★★★ TUDO QUE VEM DE FORA PASSA PELO `h` antes de virar pagina. O nome do cliente e
 //   digitado por outra pessoa.
 //
-// ★★★ `?exemplo` abre a Central com dados inventados, sem conta e sem gravar nada.
+// ★★★ `?exemplo` abre a Central com dados inventados, sem conta e sem gravar nada. `?p=` abre so a
+//   escolha do plano, com o link que chega no WhatsApp.
 'use strict';
 (function () {
   const raiz = document.documentElement, API = raiz.dataset.api, SIGN = raiz.dataset.sign, TEXTOS = window.LC_TEXTOS;
@@ -16,13 +17,21 @@
   const h = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const por = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => h(v[k]));
   const quantos = (l, n) => por(l[n === 1 ? 0 : 1], { n });
-  const querExemplo = /[?&]exemplo\b/.test(location.search), endereco = location.pathname + location.search;
+  // ── o que o endereco pede. `pago` e `volta` dizem que a pessoa vem da pagina da cobranca, e
+  //    saem do endereco: recarregar nao comemora de novo ──
+  const pede = new URLSearchParams(location.search), querExemplo = pede.has('exemplo'), doLink = pede.get('p');
+  let pagou = pede.get('pago') === '1', voltou = pede.get('volta') === '1';
+  pede.delete('pago'); pede.delete('volta');
+  const endereco = location.pathname + (String(pede) ? '?' + String(pede).replace(/=(?=&|$)/g, '') : '');
+  if (pagou || voltou) history.replaceState(null, '', endereco + location.hash);
 
   // ── o que fica lembrado neste aparelho: a lingua, o numero, e se ja ha senha ──
   const memoria = {
     ler: (k) => { try { return localStorage.getItem('lc_' + k); } catch (e) { return null; } },
     por: (k, v) => { try { if (v == null) localStorage.removeItem('lc_' + k); else localStorage.setItem('lc_' + k, v); } catch (e) { /* proibido ou cheio: segue sem lembrar */ } },
   };
+  // so ate a aba fechar: o que estava esperando quando a pessoa foi pagar
+  const daAba = { ler: (k) => { try { return sessionStorage.getItem('lc_' + k); } catch (e) { return null; } }, por: (k, v) => { try { sessionStorage.setItem('lc_' + k, v || ''); } catch (e) { /* segue sem lembrar */ } } };
   const daUrl = (location.search.match(/[?&]lang=(pt|es|en)\b/) || [])[1];
   let lingua, t;
   function falar(l) { lingua = TEXTOS[l] ? l : 'en'; t = TEXTOS[lingua]; raiz.lang = lingua; }
@@ -31,6 +40,7 @@
   const ICONE = {
     inicio: '<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/>', documentos: '<path d="M7 3.5h7L18.5 8v11a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5v5h5M9 13h6M9 16.5h6"/>',
     negocio: '<path d="M4.5 8h15A1.5 1.5 0 0 1 21 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-9A1.5 1.5 0 0 1 4.5 8z"/><path d="M8.5 8V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V8M8.5 8v12M15.5 8v12"/>',
+    plano: '<path d="M4.5 5.5h15A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M3 10h18M7 15h3.5"/>', certo: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     zap: '<path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M9 9.2c0 3.2 2.6 5.8 5.8 5.8l1.2-1.7-2.2-1.1-1 .9a5 5 0 0 1-2-2l.9-1L10.7 8z"/>', lupa: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     fechar: '<path d="M6 6l12 12M18 6L6 18"/>', baixar: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>', mandar: '<path d="M20.5 3.5l-10 10M20.5 3.5l-6 17-4-7-7-4z"/>', copiar: '<path d="M9 9h10.5v11H9zM15 9V4H4.5v11H9"/>', alerta: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2v.1"/>',
   };
@@ -94,14 +104,14 @@
   let casa = null, tela = null, porta = {}, destino = '';
   // o que esta aberto na tela, para trocar de lingua sem perder o lugar
   let aberto = () => {};
-  const TELAS = ['inicio', 'documentos', 'negocio'];
+  const TELAS = ['inicio', 'documentos', 'negocio', 'plano'];
   function irPara(nome) { const x = nome === 'inicio' ? '' : '#' + nome; if (location.hash !== x) history.pushState(null, '', endereco + x); return abrirTela(); }
   async function abrirTela() {
     if (!casa) { if (tela === 'entrar') return null; if (location.hash) { destino = location.hash; history.replaceState(null, '', endereco); } tela = 'entrar'; return telaDeEntrar(); }
     const [nome, id] = location.hash.slice(1).split('/'), antes = tela, nova = TELAS.includes(nome) ? nome : 'inicio';
     if (antes === 'negocio' && nova !== antes) guardarOQueFalta();
     if (nova !== antes || !el('miolo')) {
-      tela = nova; await { inicio, documentos, negocio }[nova]();
+      tela = nova; await { inicio, documentos, negocio, plano }[nova]();
       if (tela !== nova) return null;
       if (TELAS.includes(antes)) { scrollTo(0, 0); const titulo = app.querySelector('h1'); if (titulo) titulo.focus({ preventScroll: true }); }
     }
@@ -206,7 +216,7 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
   // DENTRO
   // ═══════════════════════════════════════════════════════════════════════════
   function casca(dentro) {
-    const aba = (n) => `<a href="#${n === 'inicio' ? '' : n}" data-aba="${n}"${tela === n ? ' aria-current="page"' : ''}>${icone(n)}<span>${h(t.abas[n])}</span></a>`;
+    const aba = (n) => `<a href="#${n === 'inicio' ? '' : n}" data-aba="${n}"${tela === n ? ' aria-current="page"' : ''}>${icone(n)}<span>${Array.isArray(t.abas[n]) ? h(t.abas[n][0]) + '<i>' + h(t.abas[n][1]) + '</i>' : h(t.abas[n])}</span></a>`;
     app.innerHTML = (exemplo ? '<p class="faixa-exemplo">' + h(t.exemplo.faixa) + '</p>' : '') + `<div class="casca"><div class="lado">${marca}<nav class="abas" aria-label="${h(t.central)}">${TELAS.map(aba).join('')}</nav>${linguas()}</div><main class="miolo" id="miolo">${dentro}</main></div>`;
   }
   const VERDE = ['aceito', 'assinado', 'aprovado', 'paga'], ATRASO = ['vencido', 'vencida'];
@@ -225,10 +235,11 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
     aberto = () => inicio();
     if (!r.ok) { mostrarFalha(r.motivo); return; }
     casa = r;
-    const falta = !r.tem_senha ? 'senha' : r.falta[0], f = falta && i.falta[falta], d = r.documentos[0], outros = d && d.codigo ? r.documentos.slice(1) : r.documentos;
-    const uso = `<dl class="uso"><div><dt>${h(i.plano)}</dt><dd>${h(i.planos[r.plano])}</dd></div><div><dt>${h(i.neste_mes)}</dt><dd>${quantos(i.documentos, r.neste_mes)}</dd></div></dl>`;
-    const convite = f ? `<div class="convite"><p><b>${h(f[0])}</b>${h(f[1])}</p>${falta === 'senha' ? `<button class="botao leve baixo" type="button" data-faz="trocar-senha">${h(f[2])}</button>` : `<a class="botao leve baixo" href="#negocio" data-leva="${falta}">${h(f[2])}</a>`}</div>` : '';
-    casca(`<div class="titulo"><h1 tabindex="-1">${r.nome ? por(i.ola, { nome: r.nome }) : h(i.ola_sem)}</h1><span class="ativo">${h(i.ativo)}</span></div>
+    const u = r.uso, falta = !r.tem_senha ? 'senha' : r.falta[0] || (u.ligado && r.plano === 'gratis' && r.documentos.length ? 'plano' : null), f = falta && i.falta[falta], d = r.documentos[0], outros = d && d.codigo ? r.documentos.slice(1) : r.documentos;
+    const uso = `<dl class="uso"><div><dt>${h(i.plano)}</dt><dd><a href="#plano" data-aba="plano">${h(i.planos[r.plano])}</a></dd></div><div><dt>${h(u.teto === null ? i.neste_mes : i.neste_periodo)}</dt><dd>${u.teto === null ? quantos(i.documentos, r.neste_mes) : por(i.de_teto, u)}</dd></div></dl>`;
+    const recusado = u.estado === 'atrasado' ? '<div class="recusado">' + caixa('recusado') + '<a class="botao leve baixo" href="#plano" data-aba="plano">' + h(t.plano.trocar_cartao) + '</a></div>' : '';
+    const convite = f ? `<div class="convite"><p><b>${h(f[0])}</b>${h(f[1])}</p>${falta === 'senha' ? `<button class="botao leve baixo" type="button" data-faz="trocar-senha">${h(f[2])}</button>` : falta === 'plano' ? `<a class="botao leve baixo" href="#plano" data-aba="plano">${h(f[2])}</a>` : `<a class="botao leve baixo" href="#negocio" data-leva="${falta}">${h(f[2])}</a>`}</div>` : '';
+    casca(`<div class="titulo"><h1 tabindex="-1">${r.nome ? por(i.ola, { nome: r.nome }) : h(i.ola_sem)}</h1><span class="ativo">${h(i.ativo)}</span></div>${recusado}
 <div class="topo${d && d.codigo ? '' : ' so-uso'}">${d && d.codigo ? `<a class="ultimo" href="${vai(d)}">${foto(d)}<span><b>${h(d.cliente)}</b><small>${qual(d)}, ${h(dia(d.data))}</small></span><small class="sit${tom(d.situacao)}">${h(t.situacao[d.situacao])}</small></a>` : ''}<div>${uso}${convite}</div></div>
 ${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a class="elo" href="#documentos" data-aba="documentos">${h(i.todos)}</a></div><ul class="papeis">${outros.map(linha).join('')}</ul>` : ''}${d ? '' : `<div class="vazio"><h2>${h(i.vazio)}</h2><p>${h(i.vazio_sub)}</p>${r.whatsapp ? `<a class="botao" href="${zap(r.whatsapp)}" target="_blank" rel="noopener">${icone('zap')}${h(i.abrir)}</a>` : ''}</div>`}`);
     r.velho = true;
@@ -402,6 +413,108 @@ ${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto:
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
+  // PLANO E COBRANCA
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ★★★★★ O CARTAO NUNCA PASSA POR ESTA PAGINA: pagar, trocar o cartao e ver fatura abrem a
+  //   pagina da cobranca, e a pessoa volta para ca.
+  //
+  // ★★★ A escolha e a do site, com os mesmos textos e o mesmo desenho, na aba e no link que
+  //   chega no WhatsApp
+  let dele = null, ciclo = '', festa = '';
+  const redondo = (c) => dolares(c).replace(/\.00$/, ''), nomeDe = (p, c) => t.inicio.planos[p] + (c ? ' ' + t.plano.ciclo[c] : '');
+  const quando = (p) => new Date(p.ate).toLocaleDateString(LOCAL[lingua], Object.assign({ timeZone: p.fuso, day: 'numeric', month: 'long' }, p.ciclo === 'anual' ? { year: 'numeric' } : {}));
+  const lista_ = (l) => '<ul>' + l.map((x) => '<li>' + icone('certo') + '<span>' + h(x) + '</span></li>').join('') + '</ul>';
+  // ★★★ quem volta da pagina de pagar pode chegar antes do aviso dela: pergunta de novo ate o
+  //   plano aparecer, por uns vinte segundos
+  async function lerPlano(caminho) {
+    let r = await pedir(caminho + (pagou || voltou ? '?conferir=1' : ''));
+    for (let i = 0; pagou && r.ok && !r.assina && i < 12; i++) { await new Promise((f) => { setTimeout(f, 1500); }); r = await pedir(caminho + '?conferir=1'); }
+    if (pagou && r.ok) festa = r.assina ? 'feito' : 'demora';
+    if (pagou || voltou) { pagou = voltou = false; if (casa) casa.velho = true; }
+    if (r.ok) { dele = r; if (!ciclo) ciclo = r.ciclo || 'anual'; }
+    return r;
+  }
+  const conferindo = () => `<h1 tabindex="-1">${h(t.abas.plano.join(''))}</h1><div class="vazio"><p class="girando" role="status">${h(t.plano.conferindo)}</p></div>`;
+  function comemorar(p) {
+    const x = t.plano, tipo = daAba.ler('espera');
+    return festa === 'demora' ? `<p class="aviso" role="status">${h(x.demora)}</p>` : `<div class="festa" role="status"><span>${icone('certo')}</span><div><h2>${h(x.feito)}</h2><p>${por(x.feito_sub, { plano: nomeDe(p.plano) })}${x.a_caminho[tipo] ? ' ' + h(x.a_caminho[tipo]) : ''}</p></div></div>`;
+  }
+  function cartoes(p) {
+    // em destaque, o passo seguinte de quem olha: o Plus para quem nao assina, e o Pro para quem ja
+    const x = t.plano, ano = ciclo === 'anual', forte = p.assina ? 'pro' : 'plus';
+    return ['plus', 'pro'].map((k) => {
+      const preco = (c) => p.precos.find((y) => y.plano === k && y.ciclo === c), c = preco(ciclo), mes = preco('mensal'), nome = nomeDe(k), este = p.assina && p.plano === k && p.ciclo === ciclo, seu = este && !p.muda;
+      return `<article class="plano${k === forte ? ' forte' : ''}">${k === forte && !p.assina ? '<span class="fita">' + h(x.recomendado) + '</span>' : ''}<h3>${h(nome)}${ano ? '<em>' + h(x.economia[k]) + '</em>' : ''}</h3>
+<p class="preco"><b>${redondo(ano ? c.centavos / 12 : c.centavos)}</b><span>${h(x.por_mes)}</span>${ano ? '<s>' + redondo(mes.centavos) + '</s>' : ''}</p><p class="como">${ano ? por(x.num_so, { valor: redondo(c.centavos) }) : h(x.todo_mes)}</p>
+${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${seu ? '<p class="seu">' + icone('certo') + h(x.seu) + '</p>' : `<button type="button" class="botao largo" data-pegar="${k}">${este ? h(x.voltar) : por(x.pegar, { plano: nome })}</button>${c.no_fim ? '<p class="como">' + por(x.no_fim, { data: quando(p) }) + '</p>' : ''}`}</article>`;
+    }).join('');
+  }
+  const escolha = (p, titulo) => (p.precos.length ? `<div class="escolha">${titulo ? '<h2>' + h(titulo) + '</h2>' : ''}<div class="chave" role="group" aria-label="${h(t.plano.cobranca)}">${['anual', 'mensal'].map((c) => `<button type="button" data-ciclo="${c}" aria-pressed="${c === ciclo}">${h(t.plano[c])}</button>`).join('')}</div></div><div class="planos" id="planos">${cartoes(p)}</div><p class="planos-pe">${t.plano.pe.map((x) => '<span>' + icone('certo') + h(x) + '</span>').join('')}</p>` : '');
+  function meuPlano(p) {
+    const x = t.plano, data = p.ate && quando(p), gratis = p.plano === 'gratis', cortesia = p.estado === 'cortesia';
+    const linha = gratis ? h(p.ligado ? x.gratis : x.aberto) : cortesia ? (data ? por(x.cortesia_ate, { data }) : h(x.cortesia))
+      : por(x.preco[p.ciclo], { valor: redondo(p.preco_centavos) }) + ' ' + (p.estado === 'acaba' ? por(x.vale, { data }) : p.estado === 'atrasado' ? '' : p.muda ? por(x.muda, { data, plano: nomeDe(...p.muda.split('_')) }) : por(x.renova, { data }));
+    const uso = gratis ? (p.ligado ? '<ul class="quatro">' + Object.keys(p.feitos).map((k) => `<li${p.feitos[k] ? ' class="foi"' : ''}><i class="folhinha" aria-hidden="true"></i><span><b>${h(t.tipo[k])}</b><small>${h(p.feitos[k] ? x.usado : x.livre)}</small></span></li>`).join('') + '</ul>' : '')
+      : `<div class="medidor"><p><b>${p.usados}</b> <span>${p.teto === null ? h(x.sem_limite) : por(x.neste, p)}</span></p>${p.teto === null ? '' : `<progress max="${p.teto}" value="${Math.min(p.usados, p.teto)}"></progress>`}</div>`;
+    const acoes = !p.assina ? '' : '<div class="acoes-plano">' + (p.estado === 'atrasado' ? `<button type="button" class="botao baixo" data-faz="trocar-cartao">${h(x.trocar_cartao)}</button>` : '') + `<button type="button" class="botao leve baixo" data-faz="cuidar">${h(x.cuidar)}</button>`
+      + (p.estado === 'acaba' ? `<button type="button" class="botao baixo" data-faz="voltar-plano">${h(x.voltar)}</button>` : `<button type="button" class="elo" data-faz="cancelar-plano">${h(x.cancelar)}</button>`) + '</div>';
+    return `<section class="meu-plano"><div><h2>${h(nomeDe(p.plano, cortesia ? null : p.ciclo))}</h2><p class="sub">${linha}</p></div>${uso}${acoes}</section>`;
+  }
+  async function plano() {
+    if (pagou) casca(conferindo());
+    const r = await lerPlano('plano');
+    if (tela !== 'plano') return;
+    aberto = () => plano();
+    if (!r.ok) mostrarFalha(r.motivo); else desenharPlano();
+  }
+  function desenharPlano() {
+    const p = dele;
+    aberto = () => desenharPlano();
+    casca(`<h1 tabindex="-1">${h(t.abas.plano.join(''))}</h1>${festa ? comemorar(p) : ''}${p.estado === 'atrasado' ? '<div class="recusado">' + caixa('recusado') + '</div>' : ''}${meuPlano(p)}${escolha(p, p.assina ? t.plano.mudar : t.plano.escolher)}`);
+  }
+  // ── o link do WhatsApp: so a escolha, sem entrar ───────────────────────────
+  async function telaDoLink() {
+    if (pagou) moldarLink(conferindo());
+    const r = await lerPlano('assinar/' + encodeURIComponent(doLink));
+    aberto = () => telaDoLink();
+    if (!r.ok) { moldarLink(`<h1 tabindex="-1">${h(t.plano.escolher)}</h1><div class="vazio">${caixa(r.motivo)}${r.motivo === 'link' ? '' : `<button type="button" class="botao leve baixo" data-faz="tentar-link">${h(t.tentar)}</button>`}</div>`); return; }
+    // quem ja assina mexe no plano por dentro, onde tem de entrar
+    if (r.assina && !festa) { location.replace(location.pathname + '#plano'); return; }
+    if (!daUrl && !memoria.ler('lingua') && r.idioma) falar(r.idioma);
+    desenharLink();
+  }
+  function desenharLink() {
+    const p = dele, x = t.plano;
+    aberto = () => desenharLink();
+    moldarLink(festa === 'feito' ? `<div class="recebido">${comemorar(p)}${p.whatsapp ? `<a class="botao" href="${zap(p.whatsapp)}">${icone('zap')}${h(x.abrir)}</a>` : ''}<a class="elo" href="${location.pathname}">${h(x.central)}</a></div>`
+      : `<h1 tabindex="-1">${h(x.escolher)}</h1>${p.nome ? '<p class="sub">' + h(p.nome) + '</p>' : ''}${festa ? comemorar(p) : p.esperando ? '<p class="pronto"><i class="folhinha" aria-hidden="true"></i>' + h(x.pronto[p.esperando.tipo]) + '</p>' : ''}${p.precos.length ? escolha(p) : '<p class="aviso">' + h(x.aberto) + '</p>'}`);
+  }
+  function moldarLink(dentro) { app.innerHTML = `<div class="avulsa"><header class="porta-topo">${marca}${linguas()}</header><main class="miolo" id="miolo">${dentro}</main></div>`; }
+  async function pegar(k) {
+    const r = await pedir(doLink ? 'assinar/' + encodeURIComponent(doLink) : 'plano/assinar', { plano: k, ciclo, idioma: lingua });
+    if (!r.ok) { if (r.motivo === 'ja_assina') { voltou = true; await (doLink ? telaDoLink() : plano()); } return falhou(r); }
+    daAba.por('espera', dele.esperando && dele.esperando.tipo);
+    return location.assign(r.url);
+  }
+  async function abrirCobranca(cartao) { const r = await pedir('plano/cuidar', { idioma: lingua, cartao }); return r.ok ? location.assign(r.url) : falhou(r); }
+  async function mexerNoPlano(rota, dito) {
+    const r = await pedir('plano/' + rota, {});
+    if (folha.open) folha.close();
+    if (!r.ok) return falhou(r);
+    dele = r; festa = ''; casa.velho = true; desenharPlano(); return recado(dito);
+  }
+  Object.assign(FAZ, {
+    'tentar-link': () => telaDoLink(), cuidar: () => abrirCobranca(false), 'trocar-cartao': () => abrirCobranca(true),
+    'cancelar-plano': () => {
+      const x = t.plano, v = { plano: nomeDe(dele.plano, dele.ciclo), data: quando(dele) };
+      folha.setAttribute('aria-labelledby', 'cancelar-nome');
+      folha.innerHTML = `<div class="dentro"><button type="button" class="fechar" data-fechar aria-label="${h(t.papel.fechar)}">${icone('fechar')}</button><h2 id="cancelar-nome" tabindex="-1" autofocus>${por(x.cancelar_titulo, v)}</h2><p>${por(x.cancelar_texto, v)}</p><div class="acoes"><button type="button" class="botao" data-faz="sim-cancelar">${h(x.cancelar)}</button><button type="button" class="botao leve" data-fechar>${h(x.voltar)}</button></div></div>`;
+      folha.showModal();
+    },
+    'sim-cancelar': () => mexerNoPlano('cancelar', t.plano.cancelado), 'voltar-plano': () => mexerNoPlano('voltar', t.plano.voltou),
+  });
+
+  // ═══════════════════════════════════════════════════════════════════════════
   // O QUE A PESSOA FAZ
   // ═══════════════════════════════════════════════════════════════════════════
   const LEVA = { nome: 'c-nome', endereco: 'c-endereco', pagamento: 'c-zelle' };
@@ -412,6 +525,8 @@ ${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto:
     if (d.lingua) { falar(d.lingua); memoria.por('lingua', d.lingua); if (exemplo) carregarExemplo().then(() => aberto(), () => falhou({ motivo: 'rede' })); else aberto(); return; }
     if (d.olho) { const x = el(d.olho), ve = x.type === 'password'; x.type = ve ? 'text' : 'password'; a.textContent = ve ? t.senha.esconder : t.senha.ver; x.focus(); return; }
     if (d.aba) { ev.preventDefault(); if (tela !== d.aba) irPara(d.aba); else scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (d.pegar) { ocupar(a, () => pegar(d.pegar)); return; }
+    if (d.ciclo) { ciclo = d.ciclo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); el('planos').innerHTML = cartoes(dele); return; }
     if (d.leva) { ev.preventDefault(); irPara('negocio').then(() => { const x = el(LEVA[d.leva]); if (x) { x.scrollIntoView({ block: 'center' }); x.focus({ preventScroll: true }); } }); return; }
     if (d.tipo !== undefined) { lista.tipo = d.tipo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); procurar(); return; }
     if ('fechar' in d) folha.close();
@@ -454,6 +569,7 @@ ${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto:
   }
   async function comecar() {
     if (querExemplo) { try { await carregarExemplo(); } catch (e) { return mostrarFalha('rede'); } return abrirTela(); }
+    if (doLink) return telaDoLink();
     const r = await pedir('porta');
     if (!r.ok) return mostrarFalha(r.motivo);
     porta = r;
