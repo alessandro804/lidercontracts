@@ -8,9 +8,10 @@ Contracts, estimates and invoices in English, generated from a voice note on Wha
 - [English](https://lidercontracts.com/en/): main page in English
 - [Espanol](https://lidercontracts.com/es/): main page in Spanish
 - [Portugues](https://lidercontracts.com/): main page in Portuguese
+- [Create an account](https://lidercontracts.com/app/?criar&lang=en): a name and a WhatsApp number, free plan included
 
 ## Pricing
-- Free: $0. 1 contract and 1 invoice
+- Free: $0. 1 document of each type
 - Plus: $4 /month ($48 a year, billed once). 120 documents a year
 - Pro: $18 /month ($216 a year, billed once). Unlimited documents
 

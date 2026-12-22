@@ -1,44 +1,44 @@
 # Robos de BUSCA. Liberados: barrar aqui e sumir do resultado.
 User-agent: Googlebot
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 User-agent: Bingbot
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 User-agent: Claude-SearchBot
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 User-agent: DuckAssistBot
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 User-agent: Applebot
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 # Robos que abrem a pagina porque UMA PESSOA pediu. Liberados.
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 User-agent: Claude-User
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 User-agent: Perplexity-User
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 # Robos de TREINO de modelo. Barrados: nao trazem visita.
 User-agent: GPTBot
@@ -98,6 +98,6 @@ Disallow: /
 # Qualquer outro robo.
 User-agent: *
 Allow: /
-Disallow: /app/
+Disallow: /app/?
 
 Sitemap: https://lidercontracts.com/sitemap.xml
