@@ -219,6 +219,9 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
   const opcoes = () => ['gratis', 'plus', 'pro'].map((p) => `<label class="opcao"><input type="radio" name="plano" value="${p}"${p === cria.plano ? ' checked' : ''}>${linhaDe(p)}</label>`).join('');
   const escolher_ = () => `<fieldset class="opcoes"><legend class="fora-da-vista">${h(t.criar.escolha)}</legend><div class="chave" role="group" aria-label="${h(t.plano.cobranca)}">${['anual', 'mensal'].map((x) => `<button type="button" data-cria-ciclo="${x}" aria-pressed="${x === cria.ciclo}">${h(t.plano[x])}</button>`).join('')}</div><div id="opcoes">${opcoes()}</div></fieldset>`;
   const aRenovar = () => (cria.plano === 'gratis' ? '' : por(t.criar.renova[cria.ciclo], { valor: precoDe(cria.plano) }));
+  // ★★★★ quem cria a conta concorda com os Termos, entao eles ficam a um toque, junto do botao. Abrem
+  //   em outra aba, para nao apagar o que ja foi escrito
+  const aceita = () => { const c = t.criar, elo = (q) => `<a class="elo" href="/app/${c.aceita_paginas[q]}/" target="_blank" rel="noopener">${h(c.aceita_nomes[q])}</a>`; return h(c.aceita).replace(/\{(\w+)\}/g, (_, q) => elo(q)); };
   const guardarCriar = () => { for (const k of ['nome', 'empresa']) { const x = el('cria-' + k); if (x) cria[k] = x.value.trim(); } };
   function telaDeCriar(motivo) {
     const c = t.criar;
@@ -228,7 +231,7 @@ ${!cria.ligado ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhi
 <label class="campo${motivo ? ' ruim' : ''}" for="cria-nome"><span>${h(c.nome)}</span><input class="entrada" id="cria-nome" autocomplete="name" maxlength="80" value="${h(cria.nome)}" required${motivo ? ' aria-invalid="true" aria-describedby="cria-errado"' : ''}><span class="dica">${h(c.nome_dica)}</span>${motivo ? `<span class="errado" id="cria-errado" role="alert">${h(erroDe(motivo))}</span>` : ''}</label>
 <label class="campo" for="cria-empresa"><span>${h(c.empresa)}</span><input class="entrada" id="cria-empresa" autocomplete="organization" maxlength="120" value="${h(cria.empresa)}"><span class="dica">${h(c.empresa_dica)}</span></label>
 <div><a class="botao largo" id="confirmar" href="${h(comMensagem())}" target="_blank" rel="noopener" data-confirmar>${icone('zap')}${h(c.confirmar)}</a><p class="dica">${h(c.como)}</p></div>
-<p class="dica" id="renova">${aRenovar()}</p></form>`, [c.ja_tem, location.pathname, t.entrar.entrar]);
+<p class="dica" id="renova">${aRenovar()}</p><p class="dica" id="aceita">${aceita()}</p></form>`, [c.ja_tem, location.pathname, t.entrar.entrar]);
     if (motivo) focar('cria-nome', true);
   }
   // devolve se o WhatsApp abre ja neste toque: no computador aparece antes o quadro para a camera
