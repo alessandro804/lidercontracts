@@ -1,0 +1,464 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// CENTRAL · lidercontracts.com/app
+// ═══════════════════════════════════════════════════════════════════════════
+// Fonte em `lidercontracts-backend/front/app`; o que esta no repositorio do site e copia.
+//
+// ★★★★ A CHAVE DA SESSAO NUNCA PASSA POR AQUI: ela vai num cookie que esta pagina nao le.
+//
+// ★★★★ TUDO QUE VEM DE FORA PASSA PELO `h` antes de virar pagina. O nome do cliente e
+//   digitado por outra pessoa.
+//
+// ★★★ `?exemplo` abre a Central com dados inventados, sem conta e sem gravar nada.
+'use strict';
+(function () {
+  const raiz = document.documentElement, API = raiz.dataset.api, SIGN = raiz.dataset.sign, TEXTOS = window.LC_TEXTOS;
+  const el = (id) => document.getElementById(id), app = el('app'), folha = el('folha');
+  const h = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const por = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => h(v[k]));
+  const quantos = (l, n) => por(l[n === 1 ? 0 : 1], { n });
+  const querExemplo = /[?&]exemplo\b/.test(location.search), endereco = location.pathname + location.search;
+
+  // ── o que fica lembrado neste aparelho: a lingua, o numero, e se ja ha senha ──
+  const memoria = {
+    ler: (k) => { try { return localStorage.getItem('lc_' + k); } catch (e) { return null; } },
+    por: (k, v) => { try { if (v == null) localStorage.removeItem('lc_' + k); else localStorage.setItem('lc_' + k, v); } catch (e) { /* proibido ou cheio: segue sem lembrar */ } },
+  };
+  const daUrl = (location.search.match(/[?&]lang=(pt|es|en)\b/) || [])[1];
+  let lingua, t;
+  function falar(l) { lingua = TEXTOS[l] ? l : 'en'; t = TEXTOS[lingua]; raiz.lang = lingua; }
+  falar(daUrl || memoria.ler('lingua') || ((navigator.language || '').match(/^(pt|es)/) || [])[1]);
+
+  const ICONE = {
+    inicio: '<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/>', documentos: '<path d="M7 3.5h7L18.5 8v11a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5v5h5M9 13h6M9 16.5h6"/>',
+    negocio: '<path d="M4.5 8h15A1.5 1.5 0 0 1 21 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-9A1.5 1.5 0 0 1 4.5 8z"/><path d="M8.5 8V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V8M8.5 8v12M15.5 8v12"/>',
+    zap: '<path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M9 9.2c0 3.2 2.6 5.8 5.8 5.8l1.2-1.7-2.2-1.1-1 .9a5 5 0 0 1-2-2l.9-1L10.7 8z"/>', lupa: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    fechar: '<path d="M6 6l12 12M18 6L6 18"/>', baixar: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>', mandar: '<path d="M20.5 3.5l-10 10M20.5 3.5l-6 17-4-7-7-4z"/>', copiar: '<path d="M9 9h10.5v11H9zM15 9V4H4.5v11H9"/>', alerta: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2v.1"/>',
+  };
+  const icone = (n) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE[n] + '</svg>';
+  const marca = '<a class="marca" href="https://lidercontracts.com/" translate="no"><img src="marca.png" alt="" width="28" height="28"><span><b>Lider</b>Contracts</span></a>';
+  const linguas = () => '<div class="linguas">' + Object.keys(TEXTOS).map((l) => `<button type="button" data-lingua="${l}" aria-pressed="${l === lingua}" aria-label="${TEXTOS[l].nome}">${l.toUpperCase()}</button>`).join('') + '</div>';
+  const erroDe = (motivo) => (typeof t.erro[motivo] === 'string' ? t.erro[motivo] : t.erro.outro);
+  const caixa = (motivo) => (motivo ? '<p class="erro" role="alert">' + icone('alerta') + '<span>' + h(erroDe(motivo)) + '</span></p>' : '');
+  const zap = (numero, texto) => 'https://wa.me/' + numero + (texto ? '?text=' + encodeURIComponent(texto) : '');
+
+  // ── dinheiro sempre no formato americano; data, na lingua de quem le e no dia da conta ──
+  const dolares = (c) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const LOCAL = { pt: 'pt-BR', es: 'es-US', en: 'en-US' };
+  const noDia = (iso) => new Date(iso + 'T12:00:00Z');
+  function curta(d, fuso) {
+    const p = {}; for (const x of new Intl.DateTimeFormat(LOCAL[lingua], { day: 'numeric', month: 'short', timeZone: fuso }).formatToParts(d)) p[x.type] = x.value.replace('.', '');
+    return lingua === 'en' ? p.month + ' ' + p.day : p.day + ' ' + p.month;
+  }
+  const dia = (iso) => curta(noDia(iso), 'UTC');
+  const longa = (iso, o) => noDia(iso).toLocaleDateString(LOCAL[lingua], Object.assign({ timeZone: 'UTC' }, o || { day: 'numeric', month: 'long' }));
+  const momento = (v) => curta(new Date(v), casa.fuso) + ', ' + new Date(v).toLocaleTimeString(LOCAL[lingua], { timeZone: casa.fuso, hour: 'numeric', minute: '2-digit' });
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // FALAR COM O SISTEMA
+  // ═══════════════════════════════════════════════════════════════════════════
+  let exemplo = null;
+  async function pedir(caminho, corpo) {
+    if (exemplo) return doExemplo(caminho, corpo);
+    const cru = corpo instanceof Blob;
+    let r, j;
+    try {
+      r = await fetch(API + '/central/' + caminho, { method: corpo === undefined ? 'GET' : 'POST', credentials: 'include', headers: corpo === undefined ? {} : { 'Content-Type': cru ? corpo.type : 'application/json' }, body: corpo === undefined ? undefined : cru ? corpo : JSON.stringify(corpo) });
+      j = await r.json();
+    } catch (e) { return { ok: false, motivo: r ? 'outro' : 'rede' }; }
+    // a entrada venceu com a tela aberta: quem pediu nao continua, e a tela vira a de entrar
+    if (j && j.motivo === 'entrar') { sairDaTela(); return new Promise(() => {}); }
+    return j && typeof j.ok === 'boolean' ? j : { ok: false, motivo: 'outro' };
+  }
+  function doExemplo(caminho, corpo) {
+    if (corpo !== undefined) return { ok: false, motivo: 'exemplo' };
+    const [parte, id] = caminho.split('?')[0].split('/'), q = new URLSearchParams(caminho.split('?')[1] || '');
+    if (parte !== 'documentos') return exemplo[parte];
+    if (id) return exemplo.detalhes[id] || { ok: false, motivo: 'documento' };
+    const b = (q.get('busca') || '').toLowerCase();
+    return { ok: true, mais: false, documentos: exemplo.documentos.documentos.filter((d) => (!q.get('tipo') || d.tipo === q.get('tipo')) && (d.cliente + ' ' + d.titulo + ' ' + d.numero).toLowerCase().includes(b)) };
+  }
+  let relogioDoRecado = 0;
+  function recado(texto, ruim) {
+    const r = el('recado');
+    r.textContent = texto; r.className = ruim ? 'ruim' : ''; r.hidden = false;
+    // a folha aberta cobre a pagina inteira, e o recado tem de aparecer por cima dela
+    (folha.open ? folha : document.body).appendChild(r);
+    clearTimeout(relogioDoRecado); relogioDoRecado = setTimeout(() => { r.hidden = true; }, ruim ? 5000 : 2600);
+  }
+  const falhou = (r) => recado(r.motivo === 'exemplo' ? t.exemplo.nao : erroDe(r.motivo), r.motivo !== 'exemplo');
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // PARA ONDE IR
+  // ═══════════════════════════════════════════════════════════════════════════
+  // `casa` e o que o sistema disse de quem entrou; sem ela, a tela e a de entrar
+  let casa = null, tela = null, porta = {}, destino = '';
+  // o que esta aberto na tela, para trocar de lingua sem perder o lugar
+  let aberto = () => {};
+  const TELAS = ['inicio', 'documentos', 'negocio'];
+  function irPara(nome) { const x = nome === 'inicio' ? '' : '#' + nome; if (location.hash !== x) history.pushState(null, '', endereco + x); return abrirTela(); }
+  async function abrirTela() {
+    if (!casa) { if (tela === 'entrar') return null; if (location.hash) { destino = location.hash; history.replaceState(null, '', endereco); } tela = 'entrar'; return telaDeEntrar(); }
+    const [nome, id] = location.hash.slice(1).split('/'), antes = tela, nova = TELAS.includes(nome) ? nome : 'inicio';
+    if (antes === 'negocio' && nova !== antes) guardarOQueFalta();
+    if (nova !== antes || !el('miolo')) {
+      tela = nova; await { inicio, documentos, negocio }[nova]();
+      if (tela !== nova) return null;
+      if (TELAS.includes(antes)) { scrollTo(0, 0); const titulo = app.querySelector('h1'); if (titulo) titulo.focus({ preventScroll: true }); }
+    }
+    if (/^\d+$/.test(id || '')) return abrirPapel(id);
+    if (folha.open) folha.close();
+    return null;
+  }
+  function sairDaTela() { if (location.hash) destino = location.hash; casa = null; tela = 'entrar'; history.replaceState(null, '', endereco); if (folha.open) folha.close(); telaDeEntrar('entrar'); }
+  function chegar(r) {
+    casa = r; raiz.style.setProperty('--deles', r.cor);
+    if (exemplo) return;
+    if (!daUrl && !memoria.ler('lingua') && r.idioma) falar(r.idioma);
+    entrada.numero = r.telefone; entrada.com_senha = r.tem_senha; entrada.esqueceu = false;
+    memoria.por('numero', r.telefone); memoria.por('senha', r.tem_senha ? '1' : null);
+  }
+  function mostrarFalha(motivo) {
+    const f = `<div class="vazio">${caixa(motivo)}<button type="button" class="botao leve baixo" data-faz="tentar">${h(t.tentar)}</button></div>`;
+    if (casa) casca(f); else app.innerHTML = '<main class="miolo">' + f + '</main>';
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ENTRAR · numero, codigo e senha
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ★★★★ QUEM CHEGA PELA PRIMEIRA VEZ NESTE APARELHO VE O CODIGO PRIMEIRO; quem ja entrou por
+  //   aqui, e tem senha, ve a senha. Um campo a menos para cada um
+  const entrada = { numero: memoria.ler('numero') || '', com_senha: memoria.ler('senha') === '1', esqueceu: false, pode_mandar_em: 0 };
+  function moldura(dentro) {
+    const p = porta.whatsapp ? `<p class="porta-pe">${h(t.entrar.nova)} <a class="elo" href="${zap(porta.whatsapp, t.entrar.oi_texto)}" target="_blank" rel="noopener">${h(t.entrar.oi)}</a></p>` : '';
+    app.innerHTML = `<div class="porta"><div class="porta-lado"><header class="porta-topo">${marca}${linguas()}</header>${dentro}${p}</div><div class="vitrine" aria-hidden="true">${['demo-invoice', 'demo-deck', 'demo-signed'].map((x) => `<img src="${SIGN}/${x}/card.jpg" alt="" width="1200" height="630" loading="lazy">`).join('')}</div></div>`;
+  }
+  const olho = (id, nome, tipo) => `<label class="campo" for="${id}"><span>${h(nome)}</span><span class="com-olho"><input class="entrada" id="${id}" type="password" autocomplete="${tipo}" maxlength="200" required><button type="button" data-olho="${id}">${h(t.senha.ver)}</button></span></label>`;
+  // o teclado do celular so sobe sozinho quando ha o que consertar
+  const focar = (id, sempre) => { const x = el(id); if (x && (sempre || matchMedia('(pointer:fine)').matches)) x.focus(); };
+  function telaDeEntrar(motivo) {
+    const c = entrada.com_senha, e = t.entrar;
+    aberto = () => { guardarNumero(); telaDeEntrar(); };
+    moldura(`<form data-faz="${c ? 'entrar' : 'pedir'}" novalidate><h1 tabindex="-1">${h(e.titulo)}</h1><p class="sub">${h(e.sub)}</p>${caixa(motivo)}
+<label class="campo" for="numero"><span>${h(e.numero)}</span><input class="entrada" id="numero" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(407) 555-0101" value="${h(entrada.numero)}" required><span class="dica">${h(e.fora)}</span></label>
+${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo" type="submit">${c ? h(e.entrar) : icone('zap') + h(e.pedir)}</button>
+<button type="button" class="elo" data-faz="${c ? 'esqueceu' : 'com-senha'}">${h(c ? e.esqueci : e.tenho)}</button></form>`);
+    if (motivo !== 'entrar') focar(c && entrada.numero && motivo !== 'numero' ? 'senha' : 'numero', !!motivo);
+  }
+  const guardarNumero = () => { const n = el('numero'); if (n) entrada.numero = n.value.trim(); };
+  function telaDoCodigo(motivo) {
+    const c = t.codigo;
+    aberto = () => telaDoCodigo();
+    moldura(`<form data-faz="conferir" novalidate><h1 tabindex="-1">${h(c.titulo)}</h1><p class="sub">${por(c.sub, { numero: entrada.numero })}</p>${caixa(motivo)}
+<label class="campo" for="codigo"><span>${h(c.campo)}</span><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" required></label>
+<button class="botao largo" type="submit">${h(t.entrar.entrar)}</button><button type="button" class="elo" id="de-novo" data-faz="pedir">${h(c.de_novo)}</button><button type="button" class="elo" data-faz="trocar">${h(c.trocar)}</button></form>`);
+    contar(); focar('codigo', true);
+  }
+  function contar() {
+    const b = el('de-novo'), s = Math.ceil((entrada.pode_mandar_em - Date.now()) / 1000);
+    if (!b) return;
+    b.disabled = s > 0; b.textContent = s > 0 ? por(t.codigo.espera, { s }) : t.codigo.de_novo;
+    clearTimeout(contar.relogio); if (s > 0) contar.relogio = setTimeout(contar, 1000);
+  }
+  function telaDaSenha(motivo) {
+    const s = t.senha;
+    aberto = () => telaDaSenha();
+    moldura(`<form data-faz="criar-senha" novalidate><h1 tabindex="-1">${h(s.criar)}</h1><p class="sub">${h(s.criar_sub)}</p>${caixa(motivo)}<input type="text" autocomplete="username" value="${h(entrada.numero)}" hidden>
+${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button class="botao largo" type="submit">${h(s.guardar)}</button><button type="button" class="elo" data-faz="depois">${h(s.depois)}</button></form>`);
+    focar('nova', true);
+  }
+  async function ocupar(botao, f) { if (botao) botao.disabled = true; try { return await f(); } finally { if (botao && botao.isConnected) botao.disabled = false; } }
+  async function entrou() {
+    const r = await pedir('inicio');
+    if (!r.ok) return mostrarFalha(r.motivo);
+    chegar(r); tela = null;
+    if (destino) { history.replaceState(null, '', endereco + destino); destino = ''; }
+    return abrirTela();
+  }
+
+  const FAZ = {
+    tentar: () => (casa ? aberto() : comecar()),
+    pedir: async () => {
+      guardarNumero();
+      const r = await pedir('codigo', { telefone: entrada.numero });
+      if (!r.ok) return el('codigo') ? telaDoCodigo(r.motivo) : telaDeEntrar(r.motivo);
+      entrada.pode_mandar_em = Date.now() + 60000;
+      return telaDoCodigo();
+    },
+    esqueceu: () => { entrada.esqueceu = true; return FAZ.pedir(); },
+    'com-senha': () => { guardarNumero(); entrada.com_senha = true; telaDeEntrar(); },
+    trocar: () => telaDeEntrar(),
+    entrar: async () => { guardarNumero(); const r = await pedir('entrar', { telefone: entrada.numero, senha: el('senha').value }); return r.ok ? entrou() : telaDeEntrar(r.motivo); },
+    // quem chegou pelo "esqueceu a senha" passa pela senha nova, mesmo ja tendo uma
+    conferir: async () => { const r = await pedir('conferir', { telefone: entrada.numero, codigo: el('codigo').value }); return !r.ok ? telaDoCodigo(r.motivo) : r.criar_senha || entrada.esqueceu ? telaDaSenha() : entrou(); },
+    'criar-senha': async () => { const r = await pedir('senha', { senha: el('nova').value }); if (!r.ok) return telaDaSenha(r.motivo); await entrou(); return recado(t.senha.guardada); },
+    depois: () => entrou(),
+    sair: async () => { if (!exemplo) { const r = await pedir('sair', {}); if (!r.ok) return falhou(r); } tela = null; return location.replace(location.pathname); },
+    'trocar-senha': () => folhaDaSenha(),
+    'mudar-senha': async () => {
+      const a = el('atual'), r = await pedir('senha', { senha: el('nova').value, atual: a ? a.value : undefined });
+      if (!r.ok) return r.motivo === 'exemplo' ? falhou(r) : folhaDaSenha(r.motivo);
+      casa.tem_senha = casa.velho = entrada.com_senha = true; memoria.por('senha', '1'); folha.close(); recado(t.senha.guardada);
+      return tela === 'inicio' ? inicio() : null;
+    },
+  };
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // DENTRO
+  // ═══════════════════════════════════════════════════════════════════════════
+  function casca(dentro) {
+    const aba = (n) => `<a href="#${n === 'inicio' ? '' : n}" data-aba="${n}"${tela === n ? ' aria-current="page"' : ''}>${icone(n)}<span>${h(t.abas[n])}</span></a>`;
+    app.innerHTML = (exemplo ? '<p class="faixa-exemplo">' + h(t.exemplo.faixa) + '</p>' : '') + `<div class="casca"><div class="lado">${marca}<nav class="abas" aria-label="${h(t.central)}">${TELAS.map(aba).join('')}</nav>${linguas()}</div><main class="miolo" id="miolo">${dentro}</main></div>`;
+  }
+  const VERDE = ['aceito', 'assinado', 'aprovado', 'paga'], ATRASO = ['vencido', 'vencida'];
+  const tom = (s) => (VERDE.includes(s) ? ' certo' : ATRASO.includes(s) ? ' atraso' : '');
+  const qual = (d) => h(t.tipo[d.tipo]) + ' ' + h(d.numero), vai = (d) => `#${tela}/${d.id}`;
+  const foto = (d, classe) => `<img${classe ? ' class="' + classe + '"' : ''} src="${SIGN}/${h(d.codigo)}/card.jpg" alt="" width="1200" height="630">`;
+  function linha(d) {
+    return `<li><a class="papel" href="${vai(d)}"><i class="folhinha" aria-hidden="true"></i><span class="nome"><b>${h(d.cliente)}</b><small>${qual(d)}, ${h(dia(d.data))}</small></span><span class="servico">${h(d.titulo)}</span><span class="quanto"><b>${dolares(d.valor_centavos)}${d.por ? ' <em>' + h(t.por[d.por]) + '</em>' : ''}</b><small class="sit${tom(d.situacao)}">${h(t.situacao[d.situacao])}</small></span></a></li>`;
+  }
+
+  // ── inicio ─────────────────────────────────────────────────────────────────
+  // ★★★ o ultimo papel aparece como o cliente recebe, com a marca de quem fez
+  async function inicio() {
+    const r = casa.velho ? await pedir('inicio') : casa, i = t.inicio;
+    if (tela !== 'inicio') return;
+    aberto = () => inicio();
+    if (!r.ok) { mostrarFalha(r.motivo); return; }
+    casa = r;
+    const falta = !r.tem_senha ? 'senha' : r.falta[0], f = falta && i.falta[falta], d = r.documentos[0], outros = d && d.codigo ? r.documentos.slice(1) : r.documentos;
+    const uso = `<dl class="uso"><div><dt>${h(i.plano)}</dt><dd>${h(i.planos[r.plano])}</dd></div><div><dt>${h(i.neste_mes)}</dt><dd>${quantos(i.documentos, r.neste_mes)}</dd></div></dl>`;
+    const convite = f ? `<div class="convite"><p><b>${h(f[0])}</b>${h(f[1])}</p>${falta === 'senha' ? `<button class="botao leve baixo" type="button" data-faz="trocar-senha">${h(f[2])}</button>` : `<a class="botao leve baixo" href="#negocio" data-leva="${falta}">${h(f[2])}</a>`}</div>` : '';
+    casca(`<div class="titulo"><h1 tabindex="-1">${r.nome ? por(i.ola, { nome: r.nome }) : h(i.ola_sem)}</h1><span class="ativo">${h(i.ativo)}</span></div>
+<div class="topo${d && d.codigo ? '' : ' so-uso'}">${d && d.codigo ? `<a class="ultimo" href="${vai(d)}">${foto(d)}<span><b>${h(d.cliente)}</b><small>${qual(d)}, ${h(dia(d.data))}</small></span><small class="sit${tom(d.situacao)}">${h(t.situacao[d.situacao])}</small></a>` : ''}<div>${uso}${convite}</div></div>
+${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a class="elo" href="#documentos" data-aba="documentos">${h(i.todos)}</a></div><ul class="papeis">${outros.map(linha).join('')}</ul>` : ''}${d ? '' : `<div class="vazio"><h2>${h(i.vazio)}</h2><p>${h(i.vazio_sub)}</p>${r.whatsapp ? `<a class="botao" href="${zap(r.whatsapp)}" target="_blank" rel="noopener">${icone('zap')}${h(i.abrir)}</a>` : ''}</div>`}`);
+    r.velho = true;
+  }
+
+  // ── documentos ─────────────────────────────────────────────────────────────
+  const lista = { busca: '', tipo: '', itens: [], mais: false, vez: 0 };
+  function documentos() {
+    const d = t.documentos;
+    aberto = () => documentos();
+    casca(`<h1 tabindex="-1">${h(t.abas.documentos)}</h1><div class="busca">${icone('lupa')}<input class="entrada" id="busca" type="search" enterkeyhint="search" autocomplete="off" maxlength="60" placeholder="${h(d.busca)}" aria-label="${h(d.busca)}" value="${h(lista.busca)}"></div>
+<div class="filtros">${['', 'estimate', 'contrato', 'invoice', 'adendo'].map((x) => `<button type="button" data-tipo="${x}" aria-pressed="${x === lista.tipo}">${h(t.tipos[x || 'todos'])}</button>`).join('')}</div><div id="lista" aria-live="polite"></div>`);
+    if (lista.itens.length) desenharLista();
+    return procurar();
+  }
+  async function procurar(seguir) {
+    // so a ultima procura desenha: a resposta de uma letra atras pode chegar depois
+    const vez = ++lista.vez, q = new URLSearchParams();
+    if (lista.busca) q.set('busca', lista.busca);
+    if (lista.tipo) q.set('tipo', lista.tipo);
+    if (seguir) q.set('antes', lista.itens[lista.itens.length - 1].id);
+    const r = await pedir('documentos?' + q);
+    if (vez !== lista.vez || !el('lista')) return;
+    if (!r.ok) { el('lista').innerHTML = `<div class="vazio">${caixa(r.motivo)}<button type="button" class="botao leve baixo" data-faz="tentar">${h(t.tentar)}</button></div>`; return; }
+    lista.itens = seguir ? lista.itens.concat(r.documentos) : r.documentos; lista.mais = r.mais;
+    desenharLista();
+  }
+  function desenharLista() {
+    const d = t.documentos;
+    if (!lista.itens.length) { el('lista').innerHTML = `<div class="vazio"><p>${h(lista.busca ? d.nada : lista.tipo ? d.nada_do_tipo : d.nada_ainda)}</p></div>`; return; }
+    let mes = '', html = '';
+    for (const x of lista.itens) {
+      const m = x.data.slice(0, 7);
+      if (m !== mes) { html += (mes ? '</ul>' : '') + `<h2 class="mes">${h(longa(m + '-15', { month: 'long', year: 'numeric' }))}</h2><ul class="papeis">`; mes = m; }
+      html += linha(x);
+    }
+    el('lista').innerHTML = html + '</ul>' + (lista.mais ? `<button type="button" class="botao leve largo mais" data-mais>${h(d.mais)}</button>` : '');
+  }
+
+  // ── um papel ───────────────────────────────────────────────────────────────
+  // ★★★ a capa e a imagem que o cliente recebe com o link, e abre a pagina dele. O `minha`
+  //   avisa que quem esta olhando e quem fez, e nao o cliente
+  let papelAberto = null;
+  function passosDe(r) {
+    const p = t.papel, feito = (texto, quando) => ['', texto, quando && momento(quando)], atraso = ATRASO.includes(r.situacao), falta = (texto, nota) => [atraso ? 'atraso' : 'falta', texto, nota], l = [feito(h(p.criado), r.criado_em)];
+    if (r.visto_em) l.push(feito(h(p.aberto), r.visto_em));
+    else if (!r.assinada_em && !VERDE.includes(r.situacao)) l.push(['falta', h(p.nao_aberto)]);
+    if (r.assinada_em) l.push(feito(por(p.assinado[r.tipo], { nome: r.assinou }), r.assinada_em));
+    else if (r.situacao === 'aceito') l.push(feito(h(p.virou)));
+    else if (r.situacao === 'paga') l.push(feito(h(p.pago), r.pago_em));
+    else if (r.tipo === 'invoice') l.push(falta(h(p.espera.invoice), r.vence_em ? por(atraso ? p.venceu : p.vence, { data: longa(r.vence_em) }) : h(p.ao_receber)));
+    else l.push(falta(h(p.espera[r.tipo]), r.valido_ate ? por(atraso ? p.venceu : p.vale, { data: longa(r.valido_ate) }) : ''));
+    return l.map(([classe, texto, nota]) => `<li${classe ? ' class="' + classe + '"' : ''}>${texto}${nota ? '<small>' + nota + '</small>' : ''}</li>`).join('');
+  }
+  async function abrirPapel(id) {
+    const r = await pedir('documentos/' + id);
+    if (!r.ok) { falhou(r); history.replaceState(null, '', endereco + (tela === 'inicio' ? '' : '#' + tela)); return; }
+    papelAberto = r;
+    const p = t.papel, ajuste = r.texto && (casa.whatsapp ? h(p.ajuste).replace(/\[(.+)\]/, (_, x) => `<a class="elo" target="_blank" rel="noopener" href="${zap(casa.whatsapp, por(p.ajuste_texto, { numero: r.numero }))}">${x}</a>`) : h(p.ajuste.replace(/[[\]]/g, '')));
+    folha.setAttribute('aria-labelledby', 'papel-nome');
+    folha.innerHTML = `<div class="dentro"><button type="button" class="fechar" data-fechar aria-label="${h(p.fechar)}">${icone('fechar')}</button>${r.link ? `<a class="capa" href="${h(r.link)}?minha=${lingua}" target="_blank" rel="noopener" aria-label="${h(p.ver)}">${foto(r)}</a>` : ''}
+<div class="quem"><h2 id="papel-nome" tabindex="-1" autofocus>${h(r.cliente)}</h2><p class="valor">${dolares(r.valor_centavos)}${r.por ? '<small>' + h(t.por[r.por]) + '</small>' : ''}</p><p class="sub">${qual(r)}${r.versao > 1 ? ', ' + por(t.documentos.versao, { n: r.versao }) : ''}<br>${h(r.titulo)}</p></div>
+<ol class="passos" aria-label="${h(p.o_que)}">${passosDe(r)}</ol><div class="acoes">${r.texto ? `<button type="button" class="botao" data-mandar>${icone('mandar')}${h(p.mandar)}</button>` : ''}<button type="button" class="botao${r.texto ? ' leve' : ''}" data-baixar>${icone('baixar')}<span>${h(p.baixar)}</span></button>${r.link ? `<button type="button" class="botao leve" data-copiar>${icone('copiar')}${h(p.copiar)}</button>` : ''}</div>${ajuste ? '<p class="nota">' + ajuste + '</p>' : ''}</div>`;
+    if (!folha.open) folha.showModal();
+    folha.scrollTop = 0;
+  }
+  async function copiar(texto, dito) {
+    try { await navigator.clipboard.writeText(texto); recado(dito); } catch (e) {
+      const c = document.createElement('textarea'); c.value = texto; folha.appendChild(c); c.select();
+      const deu = document.execCommand('copy'); c.remove(); recado(deu ? dito : erroDe('outro'), !deu);
+    }
+  }
+  async function baixar(botao) {
+    const d = papelAberto, dito = botao.querySelector('span');
+    if (d.pdf) { window.open(d.pdf, '_blank', 'noopener'); return; }
+    dito.textContent = t.papel.baixando;
+    try {
+      const r = await fetch(API + '/central/documentos/' + d.id + '/pdf', { credentials: 'include' });
+      if (r.status === 401) { sairDaTela(); return; }
+      if (!r.ok) throw new Error(String(r.status));
+      const nome = ((r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/) || [])[1] || 'Document-' + d.numero + '.pdf', u = URL.createObjectURL(await r.blob()), a = document.createElement('a');
+      a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+    } catch (e) { recado(erroDe(/^\d+$/.test(e.message) ? 'outro' : 'rede'), true); }
+    dito.textContent = t.papel.baixar;
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // MEU NEGOCIO
+  // ═══════════════════════════════════════════════════════════════════════════
+  let meu = null, erros = {}, pendente = {};
+  const EMPRESA = '#16181d';
+  function amostraDe() {
+    if (exemplo) return SIGN + '/demo-estimate/card.jpg';
+    const m = mudancas(), q = new URLSearchParams({ v: String(meu.vez) });
+    for (const k of ['nome', 'cor']) if (k in m) q.set(k, m[k]);
+    return API + '/central/amostra.jpg?' + q;
+  }
+  async function negocio(novo) {
+    const r = novo || await pedir('negocio'), n = t.negocio;
+    if (tela !== 'negocio') return;
+    aberto = () => { guardarOQueFalta(); return negocio(meu); };
+    if (!r.ok) { mostrarFalha(r.motivo); return; }
+    meu = Object.assign(r, { vez: Date.now() }); erros = {};
+    const c = r.campos, p = r.padrao;
+    const campo = (k, o = {}) => `<label class="campo${o.classe ? ' ' + o.classe : ''}" for="c-${k}"><span>${h(n.campo[k])}</span><input class="entrada" id="c-${k}" data-campo="${k}" value="${h(c[k])}" placeholder="${h(o.dentro || p[k] || '')}" type="${o.tipo || 'text'}"${o.modo ? ` inputmode="${o.modo}"` : ''} autocomplete="${o.auto || 'off'}" maxlength="${o.teto || 160}">${n.dica[k] ? `<span class="dica">${h(n.dica[k])}</span>` : ''}</label>`;
+    const escolher = (k, opcoes, classe) => `<label class="campo ${classe}" for="c-${k}"><span>${h(n.campo[k])}</span><select class="entrada" id="c-${k}" data-campo="${k}">${opcoes.map(([v, x]) => `<option value="${h(v)}"${v === c[k] ? ' selected' : ''}>${h(x)}</option>`).join('')}</select></label>`;
+    const parte = (nome, dentro) => `<fieldset class="parte"><h2>${h(n.parte[nome])}</h2><div class="campos">${dentro}</div></fieldset>`;
+    const garantias = [['', n.sem]].concat(r.garantias.map((g) => [g, n.garantias[g]]), c.garantia && !r.garantias.includes(c.garantia) ? [[c.garantia, c.garantia]] : []);
+    const logo = `<div class="logo-caixa${r.logo ? (r.logo_clara ? ' clara' : '') : ' vazia'}">${r.logo ? `<img src="${exemplo ? SIGN + '/demo/logo' : API + '/central/logo?v=' + r.logo}" alt="">` : h(n.sem)}</div>`;
+    casca(`<h1 tabindex="-1">${h(n.titulo)}</h1><p class="sub">${h(n.sub)}</p><figure class="amostra"><img id="amostra" alt="" width="1200" height="630"><figcaption>${h(n.amostra)}</figcaption></figure>
+<form id="negocio" novalidate>${parte('topo', campo('nome', { auto: 'organization' }) + `<div><span class="rotulo">${h(n.campo.logo)}</span><div class="logo-campo">${logo}<button type="button" class="botao leve baixo" data-logo>${h(r.logo ? n.trocar_logo : n.escolher_logo)}</button>${r.logo ? `<button type="button" class="elo" data-tirar-logo>${h(n.tirar_logo)}</button>` : ''}<input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp" hidden></div></div>
+<div class="campo"><label class="rotulo" for="c-cor">${h(n.campo.cor)}</label><div class="cor-campo"><input type="color" id="c-cor" data-campo="cor" value="${h(c.cor || r.cor_da_logo || EMPRESA)}" data-escolhida="${c.cor ? '1' : ''}"><button type="button" class="elo" data-sem-cor${c.cor ? '' : ' hidden'}>${h(r.cor_da_logo ? n.cor_da_logo : n.tirar_cor)}</button></div><span class="dica">${h(n.dica.cor)}</span></div>`)}
+${parte('contato', campo('telefone', { tipo: 'tel', auto: 'tel', classe: 'meio', teto: 40 }) + campo('email', { tipo: 'email', auto: 'email', classe: 'meio', teto: 120 }) + campo('endereco', { auto: 'street-address' }) + campo('cidade', { classe: 'terco', auto: 'address-level2', teto: 60 }) + escolher('estado', [['', '']].concat(r.estados.map((x) => [x, x])), 'terco curto') + campo('cep', { classe: 'terco curto', modo: 'numeric', auto: 'postal-code', teto: 12 }))}
+${parte('contrato', campo('responsavel', { teto: 80 }) + campo('sinal_padrao', { modo: 'decimal', classe: 'meio', teto: 8 }) + escolher('garantia', garantias, 'meio') + escolher('seguro', [['', n.nao_dito], ['sim', n.seguro.sim], ['nao', n.seguro.nao]], 'meio') + campo('licenca', { classe: 'meio', teto: 60 }))}
+${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto: 120 }) + campo('cheque', { classe: 'meio', dentro: c.nome, teto: 80 }) + campo('venmo', { classe: 'meio', dentro: '@', teto: 40 }) + campo('cashapp', { classe: 'meio', dentro: '$', teto: 40 }) + campo('link_cartao', { classe: 'meio', dentro: 'https://', teto: 200 }) + `<label class="marcar" for="c-dinheiro"><input type="checkbox" id="c-dinheiro" data-campo="dinheiro"${c.dinheiro ? ' checked' : ''}>${h(n.campo.dinheiro)}</label>`)}
+<div class="parte"><h2>${h(n.parte.acesso)}</h2><div class="acesso"><p>${h(n.numero)}<br><b>${h(casa.telefone)}</b></p><button type="button" class="botao leve baixo" data-faz="trocar-senha">${h(casa.tem_senha ? t.senha.trocar : t.senha.criar)}</button><button type="button" class="elo" data-faz="sair">${h(n.sair)}</button></div></div>
+<div class="guardar" hidden><span></span><button type="button" class="botao leve baixo" data-desfazer>${h(n.desfazer)}</button><button type="submit" class="botao baixo">${h(n.guardar)}</button></div></form>`);
+    // o que estava escrito e ainda nao foi guardado volta para o lugar
+    for (const [k, v] of Object.entries(pendente)) escrever(k, v);
+    pendente = {};
+    raiz.style.setProperty('--deles', r.cor_usada);
+    conferirMudancas(); trocarAmostra();
+  }
+  const deTela = (x) => (x.type === 'checkbox' ? (x.checked ? 'sim' : '') : x.type === 'color' ? (x.dataset.escolhida ? x.value : '') : x.value.trim());
+  function escrever(k, v) { const x = el('c-' + k); if (x.type === 'checkbox') x.checked = !!v; else if (x.type === 'color') { x.dataset.escolhida = v ? '1' : ''; x.value = v || meu.cor_da_logo || EMPRESA; } else x.value = v; }
+  function mudancas() { const m = {}; for (const x of app.querySelectorAll('[data-campo]')) { const v = deTela(x); if (v !== meu.campos[x.dataset.campo]) m[x.dataset.campo] = v; } return m; }
+  function guardarOQueFalta() { if (meu && el('negocio')) pendente = mudancas(); }
+  function conferirMudancas() {
+    const g = app.querySelector('.guardar'), n = Object.keys(mudancas()).length;
+    g.hidden = !n; g.firstElementChild.textContent = quantos(t.negocio.mudou, n);
+    app.querySelector('[data-sem-cor]').hidden = !el('c-cor').dataset.escolhida;
+  }
+  function marcarErros() {
+    for (const x of app.querySelectorAll('[data-campo]')) {
+      const c = x.closest('.campo'), k = x.dataset.campo, ja = c && c.querySelector('.errado');
+      if (!c) continue;
+      c.classList.toggle('ruim', !!erros[k]); if (ja) ja.remove();
+      if (erros[k]) { const s = document.createElement('span'); s.className = 'errado'; s.id = 'e-' + k; s.textContent = t.erro.campo[k]; c.appendChild(s); x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', s.id); } else { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }
+    }
+  }
+  function trocarAmostra() {
+    const a = el('amostra'), u = amostraDe();
+    if (a.src === u) return;
+    if (a.src) a.classList.add('trocando');
+    a.onload = a.onerror = () => a.classList.remove('trocando'); a.src = u;
+  }
+  async function guardarNegocio(botao) {
+    const r = await ocupar(botao, () => pedir('negocio', mudancas()));
+    if (!r.ok) { if (r.motivo !== 'campos') return falhou(r); erros = Object.fromEntries(r.erros.map((k) => [k, 1])); marcarErros(); recado(t.erro.campos, true); return el('c-' + r.erros[0]).focus(); }
+    return redesenhar(r, t.negocio.guardado);
+  }
+  async function redesenhar(r, dito) { const y = scrollY; casa.velho = true; await negocio(r); scrollTo(0, y); recado(dito); }
+  // ★★★ a foto do celular tem dez vezes o que a logo precisa: encolhe aqui, antes de subir
+  async function mandarLogo(arquivo) {
+    let b = null;
+    try {
+      const i = await createImageBitmap(arquivo), k = Math.min(1, 1200 / Math.max(i.width, i.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(i.width * k)); c.height = Math.max(1, Math.round(i.height * k)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+      const virar = (tipo, q) => new Promise((ok) => { c.toBlob(ok, tipo, q); });
+      b = await virar('image/png'); if (b && b.size > 3e6) b = await virar('image/jpeg', 0.92);
+    } catch (e) { b = null; }
+    return b ? depoisDaLogo(await pedir('logo', b), t.negocio.logo_guardada) : recado(erroDe('logo'), true);
+  }
+  function depoisDaLogo(r, dito) { if (!r.ok) return falhou(r); guardarOQueFalta(); return redesenhar(r, dito); }
+  function folhaDaSenha(motivo) {
+    const s = t.senha;
+    folha.setAttribute('aria-labelledby', 'senha-nome');
+    folha.innerHTML = `<form class="dentro" data-faz="mudar-senha" novalidate><button type="button" class="fechar" data-fechar aria-label="${h(t.papel.fechar)}">${icone('fechar')}</button><h2 id="senha-nome">${h(casa.tem_senha ? s.trocar : s.criar)}</h2>${caixa(motivo)}<input type="text" autocomplete="username" value="${h(casa.telefone)}" hidden>${casa.pede_atual ? olho('atual', s.atual, 'current-password') : ''}${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button class="botao" type="submit">${h(s.guardar)}</button></form>`;
+    if (!folha.open) folha.showModal();
+    folha.querySelector('input:not([hidden])').focus();
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // O QUE A PESSOA FAZ
+  // ═══════════════════════════════════════════════════════════════════════════
+  const LEVA = { nome: 'c-nome', endereco: 'c-endereco', pagamento: 'c-zelle' };
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('button,a');
+    if (!a) { if (ev.target === folha) folha.close(); return; }
+    const d = a.dataset;
+    if (d.lingua) { falar(d.lingua); memoria.por('lingua', d.lingua); if (exemplo) carregarExemplo().then(() => aberto(), () => falhou({ motivo: 'rede' })); else aberto(); return; }
+    if (d.olho) { const x = el(d.olho), ve = x.type === 'password'; x.type = ve ? 'text' : 'password'; a.textContent = ve ? t.senha.esconder : t.senha.ver; x.focus(); return; }
+    if (d.aba) { ev.preventDefault(); if (tela !== d.aba) irPara(d.aba); else scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (d.leva) { ev.preventDefault(); irPara('negocio').then(() => { const x = el(LEVA[d.leva]); if (x) { x.scrollIntoView({ block: 'center' }); x.focus({ preventScroll: true }); } }); return; }
+    if (d.tipo !== undefined) { lista.tipo = d.tipo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); procurar(); return; }
+    if ('fechar' in d) folha.close();
+    else if ('mais' in d) ocupar(a, () => procurar(true));
+    else if ('baixar' in d) ocupar(a, () => baixar(a));
+    else if ('copiar' in d) copiar(papelAberto.link, t.papel.copiado);
+    else if ('mandar' in d) { if (navigator.share) navigator.share({ text: papelAberto.texto }).catch(() => {}); else copiar(papelAberto.texto, t.papel.texto_copiado); } else if ('logo' in d) el('arquivo').click();
+    else if ('tirarLogo' in d) ocupar(a, async () => depoisDaLogo(await pedir('logo/tirar', {}), t.negocio.guardado));
+    else if ('semCor' in d) { escrever('cor', ''); conferirMudancas(); trocarAmostra(); } else if ('desfazer' in d) { for (const x of app.querySelectorAll('[data-campo]')) escrever(x.dataset.campo, meu.campos[x.dataset.campo]); erros = {}; marcarErros(); conferirMudancas(); trocarAmostra(); } else if (d.faz && a.type !== 'submit') ocupar(a, FAZ[d.faz]);
+  });
+  document.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const botao = ev.submitter || ev.target.querySelector('[type=submit]');
+    if (botao && botao.disabled) return;
+    if (ev.target.id === 'negocio') guardarNegocio(botao); else ocupar(botao, FAZ[ev.target.dataset.faz]);
+  });
+  const relogio = {};
+  const daqui = (nome, ms, f) => { clearTimeout(relogio[nome]); relogio[nome] = setTimeout(f, ms); };
+  document.addEventListener('input', (ev) => {
+    const x = ev.target, k = x.dataset.campo;
+    if (x.id === 'busca') { lista.busca = x.value.trim(); daqui('busca', 250, () => procurar()); }
+    if (x.id === 'codigo') { const so = x.value.replace(/\D/g, '').slice(0, 6); if (x.value !== so) x.value = so; if (so.length === 6) x.form.requestSubmit(); }
+    if (!k) return;
+    if (x.type === 'color') x.dataset.escolhida = '1';
+    if (erros[k]) { delete erros[k]; marcarErros(); }
+    conferirMudancas();
+    // a cor e o nome novos aparecem no papel antes de guardar
+    if (k === 'cor' || k === 'nome') daqui('amostra', 350, () => { if (el('amostra')) trocarAmostra(); });
+  });
+  document.addEventListener('change', (ev) => { if (ev.target.id === 'arquivo' && ev.target.files[0]) { mandarLogo(ev.target.files[0]); ev.target.value = ''; } });
+  // o que estava na folha sai da pagina junto, inclusive a senha digitada
+  folha.addEventListener('close', () => { document.body.appendChild(el('recado')); if (!folha.open) folha.replaceChildren(); if (location.hash.includes('/')) history.replaceState(null, '', endereco + (tela === 'documentos' ? '#documentos' : '')); });
+  addEventListener('popstate', () => abrirTela());
+  // sair do site com o formulario pela metade
+  addEventListener('beforeunload', (ev) => { if (!exemplo && (Object.keys(pendente).length || (tela === 'negocio' && el('negocio') && Object.keys(mudancas()).length))) ev.preventDefault(); });
+
+  async function carregarExemplo() {
+    const r = await (await fetch(API + '/central/exemplo?idioma=' + lingua)).json();
+    exemplo = r; meu = null; lista.itens = []; chegar(r.inicio);
+  }
+  async function comecar() {
+    if (querExemplo) { try { await carregarExemplo(); } catch (e) { return mostrarFalha('rede'); } return abrirTela(); }
+    const r = await pedir('porta');
+    if (!r.ok) return mostrarFalha(r.motivo);
+    porta = r;
+    if (r.inicio) chegar(r.inicio);
+    return abrirTela();
+  }
+  comecar();
+})();

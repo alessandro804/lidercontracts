@@ -1,0 +1,39 @@
+# A Central (lidercontracts.com/app) nasce no repositorio lidercontracts-backend, em
+# front/app, e o resto deste nasce do gerador do site. Quando o gerador manda a saida
+# inteira, a pasta app/ pode ir embora junto, e quem ja e cliente fica sem entrar.
+# Isto devolve a pasta. Roda na maquina do GitHub, e nunca num servidor nosso.
+name: A Central no lugar
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: central
+  cancel-in-progress: false
+
+jobs:
+  central:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Devolver a pasta app, se ela saiu
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -f app/index.html ]; then echo "a Central esta no lugar"; exit 0; fi
+          saiu=$(git log -1 --format=%H --diff-filter=D -- app/index.html)
+          if [ -z "$saiu" ]; then echo "a Central nunca esteve aqui"; exit 0; fi
+          git checkout "$saiu^" -- app
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Central de volta: a pasta app tinha saido na ultima subida"
+          git push origin HEAD:main
+          # o que o robo sobe nem sempre faz a pagina ser publicada de novo: pede aqui
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "a publicacao fica para a proxima subida"

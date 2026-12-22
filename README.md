@@ -27,6 +27,9 @@ sitemap.xml     as 87 páginas, cada uma declarada com as traduções dela
 robots.txt      barra os robôs que raspam para treinar
 llms.txt        a apresentação do produto para as IAs de busca
 404.html        manda a pessoa para a língua dela
+app/            a central do prestador. NÃO nasce aqui nem no gerador: vem pronta
+                do repositório `lidercontracts-backend`, pasta `front/app`. Nunca
+                apague esta pasta ao subir o site
 ```
 
 **Não edite arquivo direto aqui.** O que está nesta pasta é gerado: uma
