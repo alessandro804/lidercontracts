@@ -143,7 +143,7 @@
   //   aqui, e tem senha, ve a senha. Um campo a menos para cada um
   const entrada = { numero: memoria.ler('numero') || '', com_senha: memoria.ler('senha') === '1', esqueceu: false, pode_mandar_em: 0 };
   function moldura(dentro, pe) {
-    const [antes, endereco_, nome] = pe || [t.entrar.nova, '?criar', t.entrar.criar], p = `<p class="porta-pe">${h(antes)} <a class="elo" href="${h(endereco_)}">${h(nome)}</a></p>`;
+    const [antes, endereco_, nome] = pe || [t.entrar.nova, '?criar', t.entrar.criar], p = pe === false ? '' : `<p class="porta-pe">${h(antes)} <a class="elo" href="${h(endereco_)}">${h(nome)}</a></p>`;
     app.innerHTML = `<div class="porta"><div class="porta-lado"><header class="porta-topo">${marca}${linguas()}</header>${dentro}${p}</div><div class="vitrine" aria-hidden="true">${['demo-invoice', 'demo-deck', 'demo-signed'].map((x) => `<img src="${SIGN}/${x}/card.jpg" alt="" width="1200" height="630" loading="lazy">`).join('')}</div></div>`;
   }
   const olho = (id, nome, tipo) => `<label class="campo" for="${id}"><span>${h(nome)}</span><span class="com-olho"><input class="entrada" id="${id}" type="password" autocomplete="${tipo}" maxlength="200" required><button type="button" data-olho="${id}">${h(t.senha.ver)}</button></span></label>`;
@@ -265,6 +265,12 @@ ${!cria.ligado ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhi
 <label class="campo" for="codigo"><span>${h(t.codigo.campo)}</span><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" required></label>
 <button class="botao largo" type="submit">${h(c.seguir)}</button><a class="elo" href="${h(comMensagem())}" target="_blank" rel="noopener">${h(c.de_novo)}</a></form>`, [c.ja_tem, location.pathname, t.entrar.entrar]);
     focar('codigo', true);
+  }
+  function telaDoFim(numero, dia) {
+    const x = t.negocio.fim;
+    tela = 'fim'; aberto = () => telaDoFim(numero, dia);
+    moldura(`<div class="passo"><h1 tabindex="-1">${h(x.feito)}</h1><p class="sub">${por(x.feito_sub, { data: longa(dia, { day: 'numeric', month: 'long', year: 'numeric' }) })}</p>${numero ? `<a class="botao largo" href="${zap(numero)}" target="_blank" rel="noopener">${icone('zap')}${h(t.criar.abrir)}</a>` : ''}</div>`, false);
+    app.querySelector('h1').focus();
   }
   // ja dentro: a pagina de pagar do plano que ela escolheu, ou o inicio
   async function seguir() {
@@ -492,6 +498,7 @@ ${parte('contato', campo('telefone', { tipo: 'tel', auto: 'tel', classe: 'meio',
 ${parte('contrato', campo('responsavel', { teto: 80 }) + campo('sinal_padrao', { modo: 'decimal', classe: 'meio', teto: 8 }) + escolher('garantia', garantias, 'meio') + escolher('seguro', [['', n.nao_dito], ['sim', n.seguro.sim], ['nao', n.seguro.nao]], 'meio') + campo('licenca', { classe: 'meio', teto: 60 }))}
 ${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto: 120 }) + campo('cheque', { classe: 'meio', dentro: c.nome, teto: 80 }) + campo('venmo', { classe: 'meio', dentro: '@', teto: 40 }) + campo('cashapp', { classe: 'meio', dentro: '$', teto: 40 }) + campo('link_cartao', { classe: 'meio', dentro: 'https://', teto: 200 }) + `<label class="marcar" for="c-dinheiro"><input type="checkbox" id="c-dinheiro" data-campo="dinheiro"${c.dinheiro ? ' checked' : ''}>${h(n.campo.dinheiro)}</label>`)}
 <div class="parte"><h2>${h(n.parte.acesso)}</h2><div class="acesso"><p>${h(n.numero)}<br><b>${h(casa.telefone)}</b></p><button type="button" class="botao leve baixo" data-faz="trocar-senha">${h(casa.tem_senha ? t.senha.trocar : t.senha.criar)}</button><button type="button" class="elo" data-faz="sair">${h(n.sair)}</button></div></div>
+<div class="parte"><h2>${h(n.fim.titulo)}</h2><div class="acesso"><p>${h(n.fim.dica)}</p><button type="button" class="botao leve baixo" data-faz="encerrar">${h(n.fim.titulo)}</button></div></div>
 <div class="guardar" hidden><span></span><button type="button" class="botao leve baixo" data-desfazer>${h(n.desfazer)}</button><button type="submit" class="botao baixo">${h(n.guardar)}</button></div></form>`);
     // o que estava escrito e ainda nao foi guardado volta para o lugar
     for (const [k, v] of Object.entries(pendente)) escrever(k, v);
@@ -647,6 +654,19 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
       folha.setAttribute('aria-labelledby', 'cancelar-nome');
       encher(`<div class="dentro"><button type="button" class="fechar" data-fechar aria-label="${h(t.papel.fechar)}">${icone('fechar')}</button><h2 id="cancelar-nome" tabindex="-1" autofocus>${por(x.cancelar_titulo, v)}</h2><p>${por(x.cancelar_texto, v)}</p><div class="acoes"><button type="button" class="botao" data-faz="sim-cancelar">${h(x.cancelar)}</button><button type="button" class="botao leve" data-fechar>${h(x.voltar)}</button></div></div>`);
       folha.showModal();
+    },
+    // ★★★★ ENCERRAR A CONTA: diz o que para agora, o que se perde e ate quando da para voltar atras, e
+    //   so entao pergunta
+    encerrar: () => {
+      const x = t.negocio.fim, paga = casa.plano !== 'gratis' && casa.uso.estado !== 'cortesia';
+      folha.setAttribute('aria-labelledby', 'encerrar-nome');
+      encher(`<div class="dentro"><button type="button" class="fechar" data-fechar aria-label="${h(t.papel.fechar)}">${icone('fechar')}</button><h2 id="encerrar-nome" tabindex="-1" autofocus>${h(x.pergunta)}</h2><p>${h(x.texto)}</p>${paga ? `<p>${por(x.plano, { plano: nomeDe(casa.plano, casa.ciclo) })}</p>` : ''}<p>${h(x.antes)}</p><div class="acoes"><button type="button" class="botao" data-faz="sim-encerrar">${h(x.titulo)}</button><button type="button" class="botao leve" data-fechar>${h(x.ficar)}</button></div></div>`);
+      folha.showModal();
+    },
+    'sim-encerrar': async () => {
+      const numero = casa.whatsapp, r = await pedir('encerrar', {});
+      if (!r.ok) { folha.close(); return falhou(r); }
+      folha.close(); casa = null; pendente = {}; history.replaceState(null, '', location.pathname); return telaDoFim(numero, r.apaga_em);
     },
     'sim-cancelar': () => mexerNoPlano('cancelar', t.plano.cancelado), 'voltar-plano': () => mexerNoPlano('voltar', t.plano.voltou),
   });
