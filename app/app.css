@@ -110,6 +110,11 @@ h1+.sub{margin-top:6px}
 .uso>div+div{border-top:1px solid var(--linha)}
 .so-uso .uso>div+div{border-top:0;border-left:1px solid var(--linha)}
 .uso dt{color:var(--apoio);font-size:15px}
+.uso>.receber{grid-column:1/-1}
+.uso>.receber.receber~div{border-top:1px solid var(--linha)}
+.uso>.receber.receber+div{border-left:0}
+.receber dd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.uso dd small{font:500 14.5px/1.4 Inter,sans-serif;letter-spacing:0}
 .uso dd{font-family:Display,Inter,sans-serif;font-weight:600;font-size:25px;line-height:1.25;letter-spacing:-.025em;overflow-wrap:normal}
 .convite{margin-top:14px;padding:18px 22px;border-radius:18px;background:var(--lado);font-size:15px;color:var(--texto);display:grid;gap:12px;justify-items:start}
 .convite b{display:block;font-weight:600;font-size:16px;color:var(--tinta)}
@@ -179,6 +184,13 @@ small.sit.atraso{color:var(--ambar)}
 .passos small{display:block;color:var(--apoio)}
 .acoes{display:grid;gap:10px}
 .nota{color:var(--apoio);font-size:14.5px}
+.formas{border:0;display:flex;flex-wrap:wrap;gap:8px}
+.formas legend{float:left;width:100%}
+.formas label{position:relative;cursor:pointer}
+.formas input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.formas span{display:flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-weight:500;font-size:15px;color:var(--texto);box-shadow:inset 0 0 0 1px var(--linha)}
+.formas input:checked+span{background:var(--tinta);color:#fff;box-shadow:none}
+.formas input:focus-visible+span{outline:2.5px solid var(--tinta);outline-offset:2.5px}
 
 /* ── meu negocio ── */
 .amostra{margin:28px 0 8px;max-width:620px}
@@ -284,6 +296,7 @@ progress::-webkit-progress-bar{background:var(--linha-2)}progress::-webkit-progr
   .dentro{padding:10px 20px calc(26px + env(safe-area-inset-bottom))}
 }
 @keyframes sobe-folha{from{transform:translateY(60px);opacity:0}}
+@media (max-width:640px){.uso .receber dd{font-size:26px}}
 @media (max-width:350px){.uso>div{padding:14px}.uso dd{font-size:18px}}
 @media (max-width:430px){.campos>.terco,.campos>.meio{grid-column:span 6}.campos>.terco.curto{grid-column:span 3}.guardar span{display:none}.guardar .botao{flex:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}

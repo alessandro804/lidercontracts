@@ -95,6 +95,8 @@
     (folha.open ? folha : document.body).appendChild(r);
     clearTimeout(relogioDoRecado); relogioDoRecado = setTimeout(() => { r.hidden = true; }, ruim ? 5000 : 2600);
   }
+  // ★★★ o recado mora dentro da folha enquanto ela esta aberta: ele sai antes de ela ser trocada
+  const encher = (html) => { document.body.appendChild(el('recado')); folha.innerHTML = html; };
   const falhou = (r) => recado(r.motivo === 'exemplo' ? t.exemplo.nao : erroDe(r.motivo), r.motivo !== 'exemplo');
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -219,10 +221,11 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
     const aba = (n) => `<a href="#${n === 'inicio' ? '' : n}" data-aba="${n}"${tela === n ? ' aria-current="page"' : ''}>${icone(n)}<span>${Array.isArray(t.abas[n]) ? h(t.abas[n][0]) + '<i>' + h(t.abas[n][1]) + '</i>' : h(t.abas[n])}</span></a>`;
     app.innerHTML = (exemplo ? '<p class="faixa-exemplo">' + h(t.exemplo.faixa) + '</p>' : '') + `<div class="casca"><div class="lado">${marca}<nav class="abas" aria-label="${h(t.central)}">${TELAS.map(aba).join('')}</nav>${linguas()}</div><main class="miolo" id="miolo">${dentro}</main></div>`;
   }
-  const VERDE = ['aceito', 'assinado', 'aprovado', 'paga'], ATRASO = ['vencido', 'vencida'];
+  const VERDE = ['aceito', 'assinado', 'aprovado', 'paga'], ATRASO = ['vencido', 'vencida', 'disse'];
   const tom = (s) => (VERDE.includes(s) ? ' certo' : ATRASO.includes(s) ? ' atraso' : '');
   const qual = (d) => h(t.tipo[d.tipo]) + ' ' + h(d.numero), vai = (d) => `#${tela}/${d.id}`;
-  const foto = (d, classe) => `<img${classe ? ' class="' + classe + '"' : ''} src="${SIGN}/${h(d.codigo)}/card.jpg" alt="" width="1200" height="630">`;
+  // assinado, pago ou pago em parte, o desenho muda: o endereco muda junto, para nao vir o guardado
+  const foto = (d) => `<img src="${SIGN}/${h(d.codigo)}/card.jpg?${VERDE.concat('vencido').includes(d.situacao) ? d.situacao : ''}${d.valor_centavos}" alt="" width="1200" height="630">`;
   function linha(d) {
     return `<li><a class="papel" href="${vai(d)}"><i class="folhinha" aria-hidden="true"></i><span class="nome"><b>${h(d.cliente)}</b><small>${qual(d)}, ${h(dia(d.data))}</small></span><span class="servico">${h(d.titulo)}</span><span class="quanto"><b>${dolares(d.valor_centavos)}${d.por ? ' <em>' + h(t.por[d.por]) + '</em>' : ''}</b><small class="sit${tom(d.situacao)}">${h(t.situacao[d.situacao])}</small></span></a></li>`;
   }
@@ -236,7 +239,8 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
     if (!r.ok) { mostrarFalha(r.motivo); return; }
     casa = r;
     const u = r.uso, falta = !r.tem_senha ? 'senha' : r.falta[0] || (u.ligado && r.plano === 'gratis' && r.documentos.length ? 'plano' : null), f = falta && i.falta[falta], d = r.documentos[0], outros = d && d.codigo ? r.documentos.slice(1) : r.documentos;
-    const uso = `<dl class="uso"><div><dt>${h(i.plano)}</dt><dd><a href="#plano" data-aba="plano">${h(i.planos[r.plano])}</a></dd></div><div><dt>${h(u.teto === null ? i.neste_mes : i.neste_periodo)}</dt><dd>${u.teto === null ? quantos(i.documentos, r.neste_mes) : por(i.de_teto, u)}</dd></div></dl>`;
+    // o que ha para receber vem primeiro: e o que ela mais quer saber
+    const uso = `<dl class="uso">${r.a_receber.centavos ? `<div class="receber"><dt>${h(i.a_receber)}</dt><dd><a href="#documentos" data-ver="invoice">${dolares(r.a_receber.centavos)}</a>${r.a_receber.vencidas ? `<small class="sit atraso">${quantos(i.vencidas, r.a_receber.vencidas)}</small>` : ''}</dd></div>` : ''}<div><dt>${h(i.plano)}</dt><dd><a href="#plano" data-aba="plano">${h(i.planos[r.plano])}</a></dd></div><div><dt>${h(u.teto === null ? i.neste_mes : i.neste_periodo)}</dt><dd>${u.teto === null ? quantos(i.documentos, r.neste_mes) : por(i.de_teto, u)}</dd></div></dl>`;
     const recusado = u.estado === 'atrasado' ? '<div class="recusado">' + caixa('recusado') + '<a class="botao leve baixo" href="#plano" data-aba="plano">' + h(t.plano.trocar_cartao) + '</a></div>' : '';
     const convite = f ? `<div class="convite"><p><b>${h(f[0])}</b>${h(f[1])}</p>${falta === 'senha' ? `<button class="botao leve baixo" type="button" data-faz="trocar-senha">${h(f[2])}</button>` : falta === 'plano' ? `<a class="botao leve baixo" href="#plano" data-aba="plano">${h(f[2])}</a>` : `<a class="botao leve baixo" href="#negocio" data-leva="${falta}">${h(f[2])}</a>`}</div>` : '';
     casca(`<div class="titulo"><h1 tabindex="-1">${r.nome ? por(i.ola, { nome: r.nome }) : h(i.ola_sem)}</h1><span class="ativo">${h(i.ativo)}</span></div>${recusado}
@@ -284,28 +288,65 @@ ${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a class="elo" hr
   //   avisa que quem esta olhando e quem fez, e nao o cliente
   let papelAberto = null;
   function passosDe(r) {
-    const p = t.papel, feito = (texto, quando) => ['', texto, quando && momento(quando)], atraso = ATRASO.includes(r.situacao), falta = (texto, nota) => [atraso ? 'atraso' : 'falta', texto, nota], l = [feito(h(p.criado), r.criado_em)];
+    const p = t.papel, pg = r.pagamento, feito = (texto, quando) => ['', texto, quando && momento(quando)], atraso = r.tipo === 'invoice' ? !!r.vence_em && r.vence_em < casa.hoje : ATRASO.includes(r.situacao), falta = (texto, nota) => [atraso ? 'atraso' : 'falta', texto, nota], l = [feito(h(p.criado), r.criado_em)];
     if (r.visto_em) l.push(feito(h(p.aberto), r.visto_em));
     else if (!r.assinada_em && !VERDE.includes(r.situacao)) l.push(['falta', h(p.nao_aberto)]);
     if (r.assinada_em) l.push(feito(por(p.assinado[r.tipo], { nome: r.assinou }), r.assinada_em));
     else if (r.situacao === 'aceito') l.push(feito(h(p.virou)));
-    else if (r.situacao === 'paga') l.push(feito(h(p.pago), r.pago_em));
-    else if (r.tipo === 'invoice') l.push(falta(h(p.espera.invoice), r.vence_em ? por(atraso ? p.venceu : p.vence, { data: longa(r.vence_em) }) : h(p.ao_receber)));
+    else if (r.tipo === 'invoice') {
+      for (const x of pg.recebidos) l.push(['', por(p.pagou, { valor: dolares(x.valor_centavos) }) + (x.forma ? ', ' + h(p.forma[x.forma]) : ''), h(longa(x.dia))]);
+      if (r.situacao === 'paga') { if (!pg.recebidos.length) l.push(feito(h(p.pago), r.pago_em)); } else if (r.situacao === 'trocada') l.push(['falta', h(p.trocada), '']);
+      else {
+        if (pg.disse_em) l.push(['atraso', h(p.disse) + (pg.disse_como ? ', ' + h(p.forma[pg.disse_como]) : ''), momento(pg.disse_em)]);
+        l.push(falta(pg.recebidos.length ? por(p.faltam, { valor: dolares(pg.falta_centavos) }) : h(p.espera.invoice), pg.prometido_para ? por(p.prometeu, { data: longa(pg.prometido_para) }) : r.vence_em ? por(atraso ? p.venceu : p.vence, { data: longa(r.vence_em) }) : h(p.ao_receber)));
+        if (pg.lembrar_em) l.push(['falta', h(p.lembrete), por(p.lembrete_em, { data: longa(pg.lembrar_em) })]);
+      }
+    }
     else l.push(falta(h(p.espera[r.tipo]), r.valido_ate ? por(atraso ? p.venceu : p.vale, { data: longa(r.valido_ate) }) : ''));
     return l.map(([classe, texto, nota]) => `<li${classe ? ' class="' + classe + '"' : ''}>${texto}${nota ? '<small>' + nota + '</small>' : ''}</li>`).join('');
   }
   async function abrirPapel(id) {
     const r = await pedir('documentos/' + id);
     if (!r.ok) { falhou(r); history.replaceState(null, '', endereco + (tela === 'inicio' ? '' : '#' + tela)); return; }
-    papelAberto = r;
-    const p = t.papel, ajuste = r.texto && (casa.whatsapp ? h(p.ajuste).replace(/\[(.+)\]/, (_, x) => `<a class="elo" target="_blank" rel="noopener" href="${zap(casa.whatsapp, por(p.ajuste_texto, { numero: r.numero }))}">${x}</a>`) : h(p.ajuste.replace(/[[\]]/g, '')));
-    folha.setAttribute('aria-labelledby', 'papel-nome');
-    folha.innerHTML = `<div class="dentro"><button type="button" class="fechar" data-fechar aria-label="${h(p.fechar)}">${icone('fechar')}</button>${r.link ? `<a class="capa" href="${h(r.link)}?minha=${lingua}" target="_blank" rel="noopener" aria-label="${h(p.ver)}">${foto(r)}</a>` : ''}
-<div class="quem"><h2 id="papel-nome" tabindex="-1" autofocus>${h(r.cliente)}</h2><p class="valor">${dolares(r.valor_centavos)}${r.por ? '<small>' + h(t.por[r.por]) + '</small>' : ''}</p><p class="sub">${qual(r)}${r.versao > 1 ? ', ' + por(t.documentos.versao, { n: r.versao }) : ''}<br>${h(r.titulo)}</p></div>
-<ol class="passos" aria-label="${h(p.o_que)}">${passosDe(r)}</ol><div class="acoes">${r.texto ? `<button type="button" class="botao" data-mandar>${icone('mandar')}${h(p.mandar)}</button>` : ''}<button type="button" class="botao${r.texto ? ' leve' : ''}" data-baixar>${icone('baixar')}<span>${h(p.baixar)}</span></button>${r.link ? `<button type="button" class="botao leve" data-copiar>${icone('copiar')}${h(p.copiar)}</button>` : ''}</div>${ajuste ? '<p class="nota">' + ajuste + '</p>' : ''}</div>`;
-    if (!folha.open) folha.showModal();
+    mostrarPapel(r);
     folha.scrollTop = 0;
   }
+  // ★★★ na invoice aberta, o que mais se faz e anotar que o dinheiro entrou, ou cobrar. Na paga, e
+  //   mandar o recibo, que e o mesmo link
+  function mostrarPapel(r) {
+    papelAberto = r;
+    const pg = r.pagamento, cobra = !!pg && pg.falta_centavos > 0 && r.situacao !== 'trocada', paga = r.situacao === 'paga', lembra = cobra && pg.lembrete && pg.na_hora;
+    const p = t.papel, mandar = r.texto || lembra ? `<button type="button" class="botao${cobra ? ' leve' : ''}" data-mandar="${lembra ? 'lembrete' : ''}">${icone('mandar')}${h(lembra ? p.mandar_lembrete : paga ? p.mandar_recibo : p.mandar)}</button>` : '', ajuste = r.texto && (casa.whatsapp ? h(p.ajuste).replace(/\[(.+)\]/, (_, x) => `<a class="elo" target="_blank" rel="noopener" href="${zap(casa.whatsapp, por(p.ajuste_texto, { numero: r.numero }))}">${x}</a>`) : h(p.ajuste.replace(/[[\]]/g, '')));
+    folha.setAttribute('aria-labelledby', 'papel-nome');
+    encher(`<div class="dentro"><button type="button" class="fechar" data-fechar aria-label="${h(p.fechar)}">${icone('fechar')}</button>${r.link ? `<a class="capa" href="${h(r.link)}?minha=${lingua}" target="_blank" rel="noopener" aria-label="${h(p.ver)}">${foto(r)}</a>` : ''}
+<div class="quem"><h2 id="papel-nome" tabindex="-1" autofocus>${h(r.cliente)}</h2><p class="valor">${dolares(r.valor_centavos)}${r.por ? '<small>' + h(t.por[r.por]) + '</small>' : ''}</p><p class="sub">${qual(r)}${r.versao > 1 ? ', ' + por(t.documentos.versao, { n: r.versao }) : ''}<br>${h(r.titulo)}</p></div>
+<ol class="passos" aria-label="${h(p.o_que)}">${passosDe(r)}</ol><div class="acoes">${cobra ? `<button type="button" class="botao" data-faz="recebi">${icone('certo')}${h(p.recebi)}</button>` : ''}${mandar}<button type="button" class="botao${mandar || cobra ? ' leve' : ''}" data-baixar>${icone('baixar')}<span>${h(p.baixar)}</span></button>${r.link ? `<button type="button" class="botao leve" data-copiar>${icone('copiar')}${h(p.copiar)}</button>` : ''}</div>${pg && pg.recebidos.length ? `<p class="nota"><button type="button" class="elo" data-faz="desfazer-recebido">${h(p.desfazer)}</button></p>` : ajuste ? '<p class="nota">' + ajuste + '</p>' : ''}</div>`);
+    if (!folha.open) folha.showModal();
+  }
+  // ── "ja recebi" ────────────────────────────────────────────────────────────
+  const FORMAS = ['zelle', 'cheque', 'dinheiro', 'venmo', 'cashapp', 'cartao', 'transferencia'];
+  function folhaDoRecebido(motivo) {
+    const r = papelAberto, p = t.papel, falta = r.pagamento.falta_centavos, tinha = el('r-valor') && { valor: el('r-valor').value, dia: el('r-dia').value, forma: (folha.querySelector('[name=forma]:checked') || {}).value }, v = tinha || { valor: dolares(falta).slice(1), dia: casa.hoje, forma: r.pagamento.disse_como };
+    folha.setAttribute('aria-labelledby', 'recebi-nome');
+    encher(`<form class="dentro" data-faz="guardar-recebido" novalidate><button type="button" class="fechar" data-fechar aria-label="${h(p.fechar)}">${icone('fechar')}</button><div><h2 id="recebi-nome" tabindex="-1" autofocus>${h(p.quanto)}</h2><p class="sub">${por(p.de_quem, { nome: r.cliente, numero: r.numero, valor: dolares(falta) })}</p></div>${caixa(motivo)}
+<label class="campo"><span>${h(p.valor)}</span><input class="entrada" id="r-valor" inputmode="decimal" autocomplete="off" maxlength="16" value="${h(v.valor)}"></label>
+<fieldset class="formas"><legend class="rotulo">${h(p.como)}</legend>${FORMAS.map((f) => `<label><input type="radio" name="forma" value="${f}"${v.forma === f ? ' checked' : ''}><span>${h(p.forma[f])}</span></label>`).join('')}</fieldset>
+<label class="campo"><span>${h(p.dia)}</span><input class="entrada" id="r-dia" type="date" max="${casa.hoje}" value="${h(v.dia)}"></label>
+<div class="acoes"><button class="botao" type="submit">${h(p.anotar)}</button><button type="button" class="botao leve" data-faz="voltar-ao-papel">${h(p.voltar)}</button></div></form>`);
+    if (motivo && el('r-' + motivo)) el('r-' + motivo).focus();
+  }
+  async function anotarRecebido(corpo, dito) {
+    const r = await pedir('documentos/' + papelAberto.id + '/recebi', corpo);
+    if (!r.ok) return ['valor', 'dia'].includes(r.motivo) && el('r-valor') ? folhaDoRecebido(r.motivo) : falhou(r);
+    // a lista e o inicio, que ficam por baixo da folha, mostram a situacao nova
+    mostrarPapel(r); casa.velho = true; recado(dito);
+    return aberto();
+  }
+  Object.assign(FAZ, {
+    recebi: () => { folhaDoRecebido(); folha.scrollTop = 0; }, 'voltar-ao-papel': () => mostrarPapel(papelAberto),
+    'guardar-recebido': () => anotarRecebido({ valor: el('r-valor').value, dia: el('r-dia').value, forma: (folha.querySelector('[name=forma]:checked') || {}).value }, t.papel.anotado),
+    'desfazer-recebido': () => anotarRecebido({ desfazer: true }, t.papel.desfeito),
+  });
   async function copiar(texto, dito) {
     try { await navigator.clipboard.writeText(texto); recado(dito); } catch (e) {
       const c = document.createElement('textarea'); c.value = texto; folha.appendChild(c); c.select();
@@ -407,7 +448,7 @@ ${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto:
   function folhaDaSenha(motivo) {
     const s = t.senha;
     folha.setAttribute('aria-labelledby', 'senha-nome');
-    folha.innerHTML = `<form class="dentro" data-faz="mudar-senha" novalidate><button type="button" class="fechar" data-fechar aria-label="${h(t.papel.fechar)}">${icone('fechar')}</button><h2 id="senha-nome">${h(casa.tem_senha ? s.trocar : s.criar)}</h2>${caixa(motivo)}<input type="text" autocomplete="username" value="${h(casa.telefone)}" hidden>${casa.pede_atual ? olho('atual', s.atual, 'current-password') : ''}${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button class="botao" type="submit">${h(s.guardar)}</button></form>`;
+    encher(`<form class="dentro" data-faz="mudar-senha" novalidate><button type="button" class="fechar" data-fechar aria-label="${h(t.papel.fechar)}">${icone('fechar')}</button><h2 id="senha-nome">${h(casa.tem_senha ? s.trocar : s.criar)}</h2>${caixa(motivo)}<input type="text" autocomplete="username" value="${h(casa.telefone)}" hidden>${casa.pede_atual ? olho('atual', s.atual, 'current-password') : ''}${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button class="botao" type="submit">${h(s.guardar)}</button></form>`);
     if (!folha.open) folha.showModal();
     folha.querySelector('input:not([hidden])').focus();
   }
@@ -508,7 +549,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     'cancelar-plano': () => {
       const x = t.plano, v = { plano: nomeDe(dele.plano, dele.ciclo), data: quando(dele) };
       folha.setAttribute('aria-labelledby', 'cancelar-nome');
-      folha.innerHTML = `<div class="dentro"><button type="button" class="fechar" data-fechar aria-label="${h(t.papel.fechar)}">${icone('fechar')}</button><h2 id="cancelar-nome" tabindex="-1" autofocus>${por(x.cancelar_titulo, v)}</h2><p>${por(x.cancelar_texto, v)}</p><div class="acoes"><button type="button" class="botao" data-faz="sim-cancelar">${h(x.cancelar)}</button><button type="button" class="botao leve" data-fechar>${h(x.voltar)}</button></div></div>`;
+      encher(`<div class="dentro"><button type="button" class="fechar" data-fechar aria-label="${h(t.papel.fechar)}">${icone('fechar')}</button><h2 id="cancelar-nome" tabindex="-1" autofocus>${por(x.cancelar_titulo, v)}</h2><p>${por(x.cancelar_texto, v)}</p><div class="acoes"><button type="button" class="botao" data-faz="sim-cancelar">${h(x.cancelar)}</button><button type="button" class="botao leve" data-fechar>${h(x.voltar)}</button></div></div>`);
       folha.showModal();
     },
     'sim-cancelar': () => mexerNoPlano('cancelar', t.plano.cancelado), 'voltar-plano': () => mexerNoPlano('voltar', t.plano.voltou),
@@ -524,6 +565,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     const d = a.dataset;
     if (d.lingua) { falar(d.lingua); memoria.por('lingua', d.lingua); if (exemplo) carregarExemplo().then(() => aberto(), () => falhou({ motivo: 'rede' })); else aberto(); return; }
     if (d.olho) { const x = el(d.olho), ve = x.type === 'password'; x.type = ve ? 'text' : 'password'; a.textContent = ve ? t.senha.esconder : t.senha.ver; x.focus(); return; }
+    if (d.ver) { ev.preventDefault(); Object.assign(lista, { tipo: d.ver, busca: '', itens: [] }); irPara('documentos'); return; }
     if (d.aba) { ev.preventDefault(); if (tela !== d.aba) irPara(d.aba); else scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (d.pegar) { ocupar(a, () => pegar(d.pegar)); return; }
     if (d.ciclo) { ciclo = d.ciclo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); el('planos').innerHTML = cartoes(dele); return; }
@@ -533,7 +575,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     else if ('mais' in d) ocupar(a, () => procurar(true));
     else if ('baixar' in d) ocupar(a, () => baixar(a));
     else if ('copiar' in d) copiar(papelAberto.link, t.papel.copiado);
-    else if ('mandar' in d) { if (navigator.share) navigator.share({ text: papelAberto.texto }).catch(() => {}); else copiar(papelAberto.texto, t.papel.texto_copiado); } else if ('logo' in d) el('arquivo').click();
+    else if ('mandar' in d) { const texto = d.mandar ? papelAberto.pagamento.lembrete : papelAberto.texto; if (navigator.share) navigator.share({ text: texto }).catch(() => {}); else copiar(texto, t.papel.texto_copiado); } else if ('logo' in d) el('arquivo').click();
     else if ('tirarLogo' in d) ocupar(a, async () => depoisDaLogo(await pedir('logo/tirar', {}), t.negocio.guardado));
     else if ('semCor' in d) { escrever('cor', ''); conferirMudancas(); trocarAmostra(); } else if ('desfazer' in d) { for (const x of app.querySelectorAll('[data-campo]')) escrever(x.dataset.campo, meu.campos[x.dataset.campo]); erros = {}; marcarErros(); conferirMudancas(); trocarAmostra(); } else if (d.faz && a.type !== 'submit') ocupar(a, FAZ[d.faz]);
   });
