@@ -32,5 +32,11 @@ app/            a central do prestador. NÃO nasce aqui nem no gerador: vem pron
                 apague esta pasta ao subir o site
 ```
 
+**Exceção: `assets/medir.js`** é escrito à mão aqui. É a medição de visitas (Google
+Analytics), que só liga depois do "Aceitar" e põe no rodapé o botão de mudar de ideia.
+Cada página o chama antes do `</body>`; o gerador ainda não sabe dele, então um site
+gerado de novo precisa receber essa linha no molde. O `?v=` é o começo do sha256 do
+arquivo. O que ele mede está escrito na Política de Privacidade.
+
 **Não edite arquivo direto aqui.** O que está nesta pasta é gerado: uma
 alteração feita à mão some no próximo build, sem avisar.
