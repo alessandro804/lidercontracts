@@ -525,7 +525,7 @@ ${osNumeros(n)}${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a
     const parte = (nome, dentro) => `<fieldset class="parte"><h2>${h(n.parte[nome])}</h2><div class="campos">${dentro}</div></fieldset>`;
     const garantias = [['', n.sem]].concat(r.garantias.map((g) => [g, n.garantias[g]]), c.garantia && !r.garantias.includes(c.garantia) ? [[c.garantia, c.garantia]] : []);
     const logo = `<div class="logo-caixa${r.logo ? (r.logo_clara ? ' clara' : '') : ' vazia'}">${r.logo ? `<img src="${exemplo ? SIGN + '/demo/logo' : API + '/central/logo?v=' + r.logo}" alt="">` : h(n.sem)}</div>`;
-    casca(`<h1 tabindex="-1">${h(n.titulo)}</h1><p class="sub">${h(n.sub)}</p><figure class="amostra"><img id="amostra" alt="" width="1200" height="630"><figcaption>${h(n.amostra)}</figcaption></figure>
+    casca(`<h1 tabindex="-1">${h(n.titulo)}</h1><p class="sub">${h(n.sub)}</p><figure class="amostra"><img id="amostra" alt="" width="1200" height="630"><figcaption>${h(n.amostra)}</figcaption></figure><form id="pagina" class="parte" data-faz="guardar-pagina" novalidate></form>
 <form id="negocio" novalidate>${parte('topo', campo('nome', { auto: 'organization' }) + `<div><span class="rotulo">${h(n.campo.logo)}</span><div class="logo-campo">${logo}<button type="button" class="botao leve baixo" data-logo>${h(r.logo ? n.trocar_logo : n.escolher_logo)}</button>${r.logo ? `<button type="button" class="elo" data-tirar-logo>${h(n.tirar_logo)}</button>` : ''}<input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp" hidden></div></div>
 <div class="campo"><label class="rotulo" for="c-cor">${h(n.campo.cor)}</label><div class="cor-campo"><input type="color" id="c-cor" data-campo="cor" value="${h(c.cor || r.cor_da_logo || EMPRESA)}" data-escolhida="${c.cor ? '1' : ''}"><button type="button" class="elo" data-sem-cor${c.cor ? '' : ' hidden'}>${h(r.cor_da_logo ? n.cor_da_logo : n.tirar_cor)}</button></div><span class="dica">${h(n.dica.cor)}</span></div>`)}
 ${parte('contato', campo('telefone', { tipo: 'tel', auto: 'tel', classe: 'meio', teto: 40 }) + campo('email', { tipo: 'email', auto: 'email', classe: 'meio', teto: 120 }) + campo('endereco', { auto: 'street-address' }) + campo('cidade', { classe: 'terco', auto: 'address-level2', teto: 60 }) + escolher('estado', [['', '']].concat(r.estados.map((x) => [x, x])), 'terco curto') + campo('cep', { classe: 'terco curto', modo: 'numeric', auto: 'postal-code', teto: 12 }))}
@@ -535,6 +535,7 @@ ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.pag
 <div class="parte"><h2>${h(n.parte.acesso)}</h2><div class="acesso"><p>${h(n.numero)}<br><b>${h(casa.telefone)}</b></p><button type="button" class="botao leve baixo" data-faz="trocar-senha">${h(casa.tem_senha ? t.senha.trocar : t.senha.criar)}</button><button type="button" class="elo" data-faz="sair">${h(n.sair)}</button></div></div>
 <div class="parte"><h2>${h(n.fim.titulo)}</h2><div class="acesso"><p>${h(n.fim.dica)}</p><button type="button" class="botao leve baixo" data-faz="encerrar">${h(n.fim.titulo)}</button></div></div>
 <div class="guardar" hidden><span></span><button type="button" class="botao leve baixo" data-desfazer>${h(n.desfazer)}</button><button type="submit" class="botao baixo">${h(n.guardar)}</button></div></form>`);
+    pagina();
     // o que estava escrito e ainda nao foi guardado volta para o lugar
     for (const [k, v] of Object.entries(pendente)) escrever(k, v);
     pendente = {};
@@ -589,6 +590,35 @@ ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.pag
     if (!folha.open) folha.showModal();
     folha.querySelector('input:not([hidden])').focus();
   }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // A PAGINA PUBLICA · dentro de Meu negocio, e nao numa aba nova
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ★★★★★ NADA VEM MARCADO: quem liga a pagina, escolhe cada foto e diz que o dono do lugar deixou e a pessoa
+  let vit = null;
+  async function pagina(novo) {
+    const r = novo || await pedir('vitrine'), x = t.vitrine, f = el('pagina');
+    if (!f || tela !== 'negocio') return;
+    if (!r.ok) { f.innerHTML = `<h2>${h(x.titulo)}</h2><div class="campos">${caixa(r.motivo)}</div>`; return; }
+    vit = r;
+    const foto = (id) => (exemplo ? SIGN + '/pro/demo/work/1-' + (id === 1 ? 'before' : 'after') + '.jpg' : API + '/central/fotos/' + id + '.jpg');
+    const pares = r.pares.map((p, i) => `<label class="par"><input type="checkbox" name="par" value="${i}"${p.escolhido ? ' checked' : ''}><span class="par-fotos"><img src="${foto(p.antes)}" alt="${h(x.antes)}" loading="lazy"><img src="${foto(p.depois)}" alt="${h(x.depois)}" loading="lazy"></span><span>${h(p.titulo)}</span></label>`).join('');
+    const pedidos = r.pedidos.map((p) => `<li><p><b>${h(p.nome)}</b> <small>${h(momento(p.criado_em))}, ZIP ${h(p.cep)}</small></p><p>${h(p.servico)}</p><p><a class="elo" href="tel:+${h(p.digitos)}">${h(p.telefone)}</a>${p.virou ? ` <small class="virou">${h(x.virou)}</small>` : ''}</p></li>`).join('');
+    f.innerHTML = `<h2>${h(x.titulo)}</h2><div class="campos"><p class="dica">${h(x.sub)}</p>${r.no_ar ? `<div class="no-ar"><span class="ativo">${h(x.no_ar)}</span><a class="elo" href="${h(r.link)}" target="_blank" rel="noopener">${h(r.link.replace('https://', ''))}</a><button type="button" class="botao leve baixo" data-faz="copiar-pagina">${icone('copiar')}${h(x.copiar)}</button></div>` : ''}
+<fieldset class="oficios"><legend class="rotulo">${por(x.oficios, { n: r.teto_oficios })}</legend>${r.lista.map((o) => `<label><input type="checkbox" name="oficio" value="${o}"${r.oficios.includes(o) ? ' checked' : ''}><span>${h(x.oficio[o])}</span></label>`).join('')}</fieldset>
+<label class="campo" for="v-area"><span>${h(x.area)}</span><input class="entrada" id="v-area" value="${h(r.area)}" placeholder="Orlando, Winter Park, Kissimmee" maxlength="160" autocomplete="off"><span class="dica">${h(x.area_dica)}</span></label>
+<fieldset class="pares"><legend class="rotulo">${h(x.fotos)}</legend>${pares || `<p class="dica">${h(x.sem_fotos)}</p>`}</fieldset>
+${pares ? `<label class="marcar" for="v-sim"><input type="checkbox" id="v-sim">${h(x.sim)}</label>` : ''}<div id="v-erro"></div>
+<div class="acoes"><button type="submit" class="botao baixo">${h(r.no_ar ? x.guardar : x.ligar)}</button>${r.no_ar ? `<button type="button" class="elo" data-faz="desligar-pagina">${h(x.desligar)}</button>` : `<a class="elo" href="${SIGN}/pro/demo" target="_blank" rel="noopener">${h(x.exemplo)}</a>`}</div>
+${pedidos ? `<div class="pedidos"><h3>${h(x.pedidos)}</h3><ul>${pedidos}</ul></div>` : ''}</div>`;
+  }
+  async function guardarPagina(no_ar) {
+    const f = el('pagina'), de = (nome) => [...f.querySelectorAll(`[name=${nome}]:checked`)].map((x) => x.value), sim = el('v-sim');
+    const r = await pedir('vitrine', { no_ar, oficios: de('oficio'), area: el('v-area').value.trim(), trabalhos: no_ar ? de('par').map((i) => [vit.pares[i].antes, vit.pares[i].depois]) : [], autorizado: !!(sim && sim.checked) });
+    if (!r.ok) { if (r.motivo === 'exemplo') return falhou(r); el('v-erro').innerHTML = caixa(r.motivo); return el('v-erro').scrollIntoView({ block: 'center' }); }
+    await pagina(r); return recado(no_ar ? t.vitrine.guardada : t.vitrine.desligada);
+  }
+  Object.assign(FAZ, { 'guardar-pagina': () => guardarPagina(true), 'desligar-pagina': () => guardarPagina(false), 'copiar-pagina': () => copiar(vit.link, t.vitrine.copiado) });
 
   // ═══════════════════════════════════════════════════════════════════════════
   // PLANO E COBRANCA
