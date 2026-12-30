@@ -607,14 +607,15 @@ ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.pag
     f.innerHTML = `<h2>${h(x.titulo)}</h2><div class="campos"><p class="dica">${h(x.sub)}</p>${r.no_ar ? `<div class="no-ar"><span class="ativo">${h(x.no_ar)}</span><a class="elo" href="${h(r.link)}" target="_blank" rel="noopener">${h(r.link.replace('https://', ''))}</a><button type="button" class="botao leve baixo" data-faz="copiar-pagina">${icone('copiar')}${h(x.copiar)}</button></div>` : ''}
 <fieldset class="oficios"><legend class="rotulo">${por(x.oficios, { n: r.teto_oficios })}</legend>${r.lista.map((o) => `<label><input type="checkbox" name="oficio" value="${o}"${r.oficios.includes(o) ? ' checked' : ''}><span>${h(x.oficio[o])}</span></label>`).join('')}</fieldset>
 <label class="campo" for="v-area"><span>${h(x.area)}</span><input class="entrada" id="v-area" value="${h(r.area)}" placeholder="Orlando, Winter Park, Kissimmee" maxlength="160" autocomplete="off"><span class="dica">${h(x.area_dica)}</span></label>
+${'na_busca' in r ? `<label class="marcar" for="v-busca"><input type="checkbox" id="v-busca"${r.na_busca ? ' checked' : ''}>${h(x.busca)}</label><p class="dica">${h(x.busca_dica)} <a class="elo" href="${SIGN}/pro/${r.na_busca && !exemplo ? '' : 'sample-search'}" target="_blank" rel="noopener">${h(x.busca_ver)}</a></p>` : ''}
 <fieldset class="pares"><legend class="rotulo">${h(x.fotos)}</legend>${pares || `<p class="dica">${h(x.sem_fotos)}</p>`}</fieldset>
 ${pares ? `<label class="marcar" for="v-sim"><input type="checkbox" id="v-sim">${h(x.sim)}</label>` : ''}<div id="v-erro"></div>
 <div class="acoes"><button type="submit" class="botao baixo">${h(r.no_ar ? x.guardar : x.ligar)}</button>${r.no_ar ? `<button type="button" class="elo" data-faz="desligar-pagina">${h(x.desligar)}</button>` : `<a class="elo" href="${SIGN}/pro/demo" target="_blank" rel="noopener">${h(x.exemplo)}</a>`}</div>
 ${pedidos ? `<div class="pedidos"><h3>${h(x.pedidos)}</h3><ul>${pedidos}</ul></div>` : ''}</div>`;
   }
   async function guardarPagina(no_ar) {
-    const f = el('pagina'), de = (nome) => [...f.querySelectorAll(`[name=${nome}]:checked`)].map((x) => x.value), sim = el('v-sim');
-    const r = await pedir('vitrine', { no_ar, oficios: de('oficio'), area: el('v-area').value.trim(), trabalhos: no_ar ? de('par').map((i) => [vit.pares[i].antes, vit.pares[i].depois]) : [], autorizado: !!(sim && sim.checked) });
+    const f = el('pagina'), de = (nome) => [...f.querySelectorAll(`[name=${nome}]:checked`)].map((x) => x.value), sim = el('v-sim'), busca = el('v-busca');
+    const r = await pedir('vitrine', { no_ar, oficios: de('oficio'), area: el('v-area').value.trim(), trabalhos: no_ar ? de('par').map((i) => [vit.pares[i].antes, vit.pares[i].depois]) : [], autorizado: !!(sim && sim.checked), na_busca: busca ? busca.checked : undefined });
     if (!r.ok) { if (r.motivo === 'exemplo') return falhou(r); el('v-erro').innerHTML = caixa(r.motivo); return el('v-erro').scrollIntoView({ block: 'center' }); }
     await pagina(r); return recado(no_ar ? t.vitrine.guardada : t.vitrine.desligada);
   }
