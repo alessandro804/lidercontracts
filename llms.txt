@@ -33,6 +33,9 @@ No signup and no install. They run in the browser and nothing the person types i
 - [How much material to buy for the job](https://lidercontracts.com/en/construction-materials-calculator/): Paint, drywall, flooring, tile, sod, mulch and concrete, with the waste added and in the unit the store sells.
 - [What the drive to the job really costs](https://lidercontracts.com/en/mileage-fuel-cost-calculator/): Gas is the cheap part. See the full cost of the trip, with the vehicle and your time in it.
 
+## Help center
+28 short guides with real screens of the system, also in Spanish and Portuguese: https://lidercontracts.com/en/help/
+
 ## How it works
 1. Talk Client, job and price, in one voice note.
 2. Check Read the summary and tap Generate PDF.

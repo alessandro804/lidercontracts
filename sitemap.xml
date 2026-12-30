@@ -609,4 +609,740 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/mileage-fuel-cost-calculator/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/calculadora-millas-y-gasolina/"/>
   </url>
+  <!-- ajuda -->
+  <url>
+    <loc>https://lidercontracts.com/ajuda/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/primeiros-passos/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/documentos/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/o-seu-cliente/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/receber/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/fotos-e-pagina/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/conta-e-plano/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/primeiros-passos/como-funciona/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/como-funciona/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/como-funciona/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/primeiros-passos/criar-conta/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/criar-conta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/create-account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/crear-cuenta/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/primeiros-passos/entrar-na-central/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/entrar-na-central/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/sign-in/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/entrar-a-la-central/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/primeiros-passos/tela-de-inicio/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/tela-de-inicio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/home-screen/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/pantalla-de-inicio/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/primeiros-passos/preparar-a-empresa/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/preparar-a-empresa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/set-up-your-company/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/preparar-la-empresa/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/primeiros-passos/falar-com-o-suporte/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/falar-com-o-suporte/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/contact-support/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/hablar-con-soporte/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/documentos/fazer-orcamento/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-orcamento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-an-estimate/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-presupuesto/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/documentos/fazer-contrato/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-contrato/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-a-contract/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-contrato/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/documentos/fazer-invoice/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-an-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-invoice/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/documentos/fazer-adendo/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-adendo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-a-change-order/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-orden-de-cambio/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/documentos/mudar-um-documento/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/mudar-um-documento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/change-a-document/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/cambiar-un-documento/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/documentos/quanto-cobrar/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/quanto-cobrar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/how-much-to-charge/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/cuanto-cobrar/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/o-seu-cliente/como-o-cliente-assina/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/como-o-cliente-assina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/how-clients-sign/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/como-firma-el-cliente/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/o-seu-cliente/acompanhar-documentos/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/acompanhar-documentos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/track-documents/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/seguir-documentos/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/o-seu-cliente/responder-em-ingles/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/responder-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/reply-to-clients/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/responder-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/receber/anotar-pagamento/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/anotar-pagamento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/record-a-payment/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/anotar-un-pago/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/receber/lembretes-de-cobranca/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/lembretes-de-cobranca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/payment-reminders/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/recordatorios-de-cobro/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/receber/relatorio-do-ano/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/relatorio-do-ano/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/yearly-report/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/informe-del-ano/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/fotos-e-pagina/antes-e-depois/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/antes-e-depois/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/before-and-after/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/antes-y-despues/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/fotos-e-pagina/pagina-publica/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/pagina-publica/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/public-page/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/pagina-publica/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/fotos-e-pagina/pedidos-de-orcamento/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/pedidos-de-orcamento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/estimate-requests/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/pedidos-de-presupuesto/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/fotos-e-pagina/avaliacoes/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/avaliacoes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/resenas/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/conta-e-plano/planos/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/planos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/plans/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/planes/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/conta-e-plano/cancelar-e-reembolso/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/cancelar-e-reembolso/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/cancel-and-refund/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/cancelar-y-reembolso/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/conta-e-plano/senha/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/senha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/password/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/contrasena/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/conta-e-plano/encerrar-a-conta/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/encerrar-a-conta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/close-account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/cerrar-la-cuenta/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/conta-e-plano/codigo-nao-chega/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/codigo-nao-chega/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/code-not-arriving/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/el-codigo-no-llega/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/ajuda/documentos/nao-entendeu/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/nao-entendeu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/got-it-wrong/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/entendio-mal/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-started/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/documents/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/your-client/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-paid/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/photos-and-page/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/account-and-plan/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-started/how-it-works/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/como-funciona/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/como-funciona/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-started/create-account/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/criar-conta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/create-account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/crear-cuenta/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-started/sign-in/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/entrar-na-central/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/sign-in/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/entrar-a-la-central/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-started/home-screen/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/tela-de-inicio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/home-screen/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/pantalla-de-inicio/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-started/set-up-your-company/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/preparar-a-empresa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/set-up-your-company/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/preparar-la-empresa/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-started/contact-support/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/falar-com-o-suporte/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/contact-support/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/hablar-con-soporte/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/documents/make-an-estimate/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-orcamento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-an-estimate/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-presupuesto/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/documents/make-a-contract/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-contrato/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-a-contract/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-contrato/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/documents/make-an-invoice/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-an-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-invoice/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/documents/make-a-change-order/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-adendo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-a-change-order/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-orden-de-cambio/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/documents/change-a-document/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/mudar-um-documento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/change-a-document/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/cambiar-un-documento/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/documents/how-much-to-charge/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/quanto-cobrar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/how-much-to-charge/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/cuanto-cobrar/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/your-client/how-clients-sign/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/como-o-cliente-assina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/how-clients-sign/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/como-firma-el-cliente/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/your-client/track-documents/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/acompanhar-documentos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/track-documents/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/seguir-documentos/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/your-client/reply-to-clients/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/responder-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/reply-to-clients/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/responder-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-paid/record-a-payment/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/anotar-pagamento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/record-a-payment/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/anotar-un-pago/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-paid/payment-reminders/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/lembretes-de-cobranca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/payment-reminders/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/recordatorios-de-cobro/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/getting-paid/yearly-report/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/relatorio-do-ano/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/yearly-report/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/informe-del-ano/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/photos-and-page/before-and-after/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/antes-e-depois/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/before-and-after/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/antes-y-despues/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/photos-and-page/public-page/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/pagina-publica/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/public-page/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/pagina-publica/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/photos-and-page/estimate-requests/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/pedidos-de-orcamento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/estimate-requests/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/pedidos-de-presupuesto/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/photos-and-page/reviews/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/avaliacoes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/resenas/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/account-and-plan/plans/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/planos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/plans/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/planes/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/account-and-plan/cancel-and-refund/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/cancelar-e-reembolso/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/cancel-and-refund/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/cancelar-y-reembolso/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/account-and-plan/password/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/senha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/password/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/contrasena/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/account-and-plan/close-account/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/encerrar-a-conta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/close-account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/cerrar-la-cuenta/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/account-and-plan/code-not-arriving/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/codigo-nao-chega/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/code-not-arriving/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/el-codigo-no-llega/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/en/help/documents/got-it-wrong/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/nao-entendeu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/got-it-wrong/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/entendio-mal/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/primeros-pasos/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/documentos/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/tu-cliente/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/cobrar/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/fotos-y-pagina/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/cuenta-y-plan/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/primeros-pasos/como-funciona/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/como-funciona/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/como-funciona/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/primeros-pasos/crear-cuenta/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/criar-conta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/create-account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/crear-cuenta/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/primeros-pasos/entrar-a-la-central/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/entrar-na-central/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/sign-in/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/entrar-a-la-central/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/primeros-pasos/pantalla-de-inicio/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/tela-de-inicio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/home-screen/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/pantalla-de-inicio/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/primeros-pasos/preparar-la-empresa/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/preparar-a-empresa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/set-up-your-company/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/preparar-la-empresa/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/primeros-pasos/hablar-con-soporte/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/primeiros-passos/falar-com-o-suporte/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-started/contact-support/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/primeros-pasos/hablar-con-soporte/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/documentos/hacer-presupuesto/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-orcamento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-an-estimate/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-presupuesto/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/documentos/hacer-contrato/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-contrato/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-a-contract/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-contrato/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/documentos/hacer-invoice/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-an-invoice/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-invoice/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/documentos/hacer-orden-de-cambio/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/fazer-adendo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/make-a-change-order/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/hacer-orden-de-cambio/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/documentos/cambiar-un-documento/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/mudar-um-documento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/change-a-document/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/cambiar-un-documento/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/documentos/cuanto-cobrar/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/quanto-cobrar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/how-much-to-charge/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/cuanto-cobrar/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/tu-cliente/como-firma-el-cliente/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/como-o-cliente-assina/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/how-clients-sign/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/como-firma-el-cliente/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/tu-cliente/seguir-documentos/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/acompanhar-documentos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/track-documents/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/seguir-documentos/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/tu-cliente/responder-en-ingles/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/o-seu-cliente/responder-em-ingles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/your-client/reply-to-clients/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/tu-cliente/responder-en-ingles/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/cobrar/anotar-un-pago/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/anotar-pagamento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/record-a-payment/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/anotar-un-pago/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/cobrar/recordatorios-de-cobro/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/lembretes-de-cobranca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/payment-reminders/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/recordatorios-de-cobro/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/cobrar/informe-del-ano/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/receber/relatorio-do-ano/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/getting-paid/yearly-report/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cobrar/informe-del-ano/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/fotos-y-pagina/antes-y-despues/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/antes-e-depois/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/before-and-after/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/antes-y-despues/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/fotos-y-pagina/pagina-publica/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/pagina-publica/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/public-page/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/pagina-publica/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/fotos-y-pagina/pedidos-de-presupuesto/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/pedidos-de-orcamento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/estimate-requests/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/pedidos-de-presupuesto/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/fotos-y-pagina/resenas/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/fotos-e-pagina/avaliacoes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/photos-and-page/reviews/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/fotos-y-pagina/resenas/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/cuenta-y-plan/planes/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/planos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/plans/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/planes/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/cuenta-y-plan/cancelar-y-reembolso/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/cancelar-e-reembolso/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/cancel-and-refund/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/cancelar-y-reembolso/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/cuenta-y-plan/contrasena/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/senha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/password/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/contrasena/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/cuenta-y-plan/cerrar-la-cuenta/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/encerrar-a-conta/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/close-account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/cerrar-la-cuenta/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/cuenta-y-plan/el-codigo-no-llega/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/conta-e-plano/codigo-nao-chega/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/account-and-plan/code-not-arriving/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/cuenta-y-plan/el-codigo-no-llega/"/>
+  </url>
+  <url>
+    <loc>https://lidercontracts.com/es/ayuda/documentos/entendio-mal/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://lidercontracts.com/ajuda/documentos/nao-entendeu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lidercontracts.com/en/help/documents/got-it-wrong/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lidercontracts.com/es/ayuda/documentos/entendio-mal/"/>
+  </url>
 </urlset>
