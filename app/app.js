@@ -89,6 +89,15 @@
     const b = (q.get('busca') || '').toLowerCase();
     return { ok: true, mais: false, documentos: exemplo.documentos.documentos.filter((d) => (!q.get('tipo') || d.tipo === q.get('tipo')) && (d.cliente + ' ' + d.titulo + ' ' + d.numero).toLowerCase().includes(b)) };
   }
+  // ── dentro do aplicativo do Google Play e da App Store (`aplicativo/`) ─────
+  // A mesma Central, com o que so o aparelho faz: mandar para outro aplicativo e abrir o PDF.
+  // ★★★★ LA NAO SE VENDE PLANO: as lojas cobram regra propria para isso. A tela mostra o plano que a
+  //   pessoa tem, e o link para assinar continua chegando no WhatsApp
+  const noApp = /LiderContractsApp/.test(navigator.userAgent);
+  const nativo = (plugin, metodo, dados) => window.Capacitor.nativePromise(plugin, metodo, dados);
+  const desistiu = (e) => /cancel/i.test(String(e && e.message));
+  // o botao de voltar do Android: fecha o que esta por cima, depois volta, e no comeco sai
+  if (noApp && window.Capacitor && window.Capacitor.getPlatform() === 'android') window.Capacitor.nativeCallback('App', 'addListener', { eventName: 'backButton' }, (x) => { if (folha.open) folha.close(); else if (x && x.canGoBack) history.back(); else nativo('App', 'exitApp', {}); });
   let relogioDoRecado = 0;
   function recado(texto, ruim) {
     const r = el('recado');
@@ -158,7 +167,7 @@
     moldura(`<form data-faz="${c ? 'entrar' : 'pedir'}" novalidate><h1 tabindex="-1">${h(e.titulo)}</h1><p class="sub">${h(e.sub)}</p>${caixa(motivo)}
 <label class="campo" for="numero"><span>${h(c ? e.numero_ou_email : e.numero)}</span><input class="entrada" id="numero" ${c ? 'type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200"' : 'type="tel" inputmode="tel" autocomplete="tel" maxlength="30"'} placeholder="(407) 555-0101" value="${h(entrada.numero)}" required><span class="dica">${h(e.fora)}</span></label>
 ${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo" type="submit">${c ? h(e.entrar) : icone('zap') + h(e.pedir)}</button>
-<button type="button" class="elo" data-faz="${c ? 'esqueceu' : 'com-senha'}">${h(c ? e.esqueci : e.tenho)}</button>${primeiraVez(e.nova, e.criar)}</form>`, false);
+<button type="button" class="elo" data-faz="${c ? 'esqueceu' : 'com-senha'}">${h(c ? e.esqueci : e.tenho)}</button>${primeiraVez(e.nova, e.criar)}${noApp ? `<p class="porta-pe">${h(t.entrar.procura)} <a class="elo" href="${SIGN}/pro/">${h(t.entrar.procurar)}</a></p>` : ''}</form>`, false);
     if (motivo !== 'entrar') focar(c && entrada.numero && motivo !== 'numero' ? 'senha' : 'numero', !!motivo);
   }
   const guardarNumero = () => { const n = el('numero'); if (n) entrada.numero = n.value.trim(); };
@@ -201,7 +210,7 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
   // ★★★★ O BOTAO E UM LINK DE VERDADE, com o endereco do WhatsApp dentro. Aberto por codigo ele e
   //   barrado dentro do Instagram e do Facebook, que e de onde muita gente chega.
   const [planoPedido, cicloPedido] = String(pede.get('criar') || '').split('-');
-  const cria = { codigo: null, nome: '', empresa: '', final: '', plano: ['plus', 'pro'].includes(planoPedido) ? planoPedido : 'gratis', ciclo: cicloPedido === 'mensal' ? 'mensal' : 'anual', escolhendo: !planoPedido };
+  const cria = { codigo: null, nome: '', empresa: '', final: '', plano: !noApp && ['plus', 'pro'].includes(planoPedido) ? planoPedido : 'gratis', ciclo: cicloPedido === 'mensal' ? 'mensal' : 'anual', escolhendo: !planoPedido };
   const noPc = () => matchMedia('(hover:hover) and (pointer:fine)').matches, comMensagem = () => (noPc() ? cria.curtos[lingua] : zap(cria.whatsapp, cria.mensagens[lingua]));
   const girando = (texto) => `<div class="vazio"><p class="girando" role="status">${h(texto)}</p></div>`;
   async function criarConta() {
@@ -230,7 +239,7 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
     const c = t.criar;
     tela = 'criar'; aberto = () => { guardarCriar(); telaDeCriar(); };
     moldura(`<form class="criar" data-faz="enter-no-criar" novalidate><h1 tabindex="-1">${h(c.titulo)}</h1><p class="sub">${h(c.sub)}</p>
-${!cria.ligado ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhida">${linhaDe(cria.plano)}<button type="button" class="elo" data-faz="trocar-plano">${h(c.trocar)}</button></div>`}
+${!cria.ligado || noApp ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhida">${linhaDe(cria.plano)}<button type="button" class="elo" data-faz="trocar-plano">${h(c.trocar)}</button></div>`}
 <label class="campo${motivo ? ' ruim' : ''}" for="cria-nome"><span>${h(c.nome)}</span><input class="entrada" id="cria-nome" autocomplete="name" maxlength="80" value="${h(cria.nome)}" required${motivo ? ' aria-invalid="true" aria-describedby="cria-errado"' : ''}><span class="dica">${h(c.nome_dica)}</span>${motivo ? `<span class="errado" id="cria-errado" role="alert">${h(erroDe(motivo))}</span>` : ''}</label>
 <label class="campo" for="cria-empresa"><span>${h(c.empresa)}</span><input class="entrada" id="cria-empresa" autocomplete="organization" maxlength="120" value="${h(cria.empresa)}"><span class="dica">${h(c.empresa_dica)}</span></label>
 <div><a class="botao largo" id="confirmar" href="${h(comMensagem())}" target="_blank" rel="noopener" data-confirmar>${icone('zap')}${h(c.confirmar)}</a><p class="dica">${h(c.como)}</p></div>
@@ -372,11 +381,11 @@ ${!cria.ligado ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhi
     aberto = () => inicio();
     if (!r.ok) { mostrarFalha(r.motivo); return; }
     casa = r;
-    const u = r.uso, falta = !r.tem_senha ? 'senha' : r.falta[0] || (u.ligado && r.plano === 'gratis' && r.documentos.length ? 'plano' : null), f = falta && i.falta[falta], d = r.documentos[0], outros = d && d.codigo ? r.documentos.slice(1) : r.documentos;
+    const u = r.uso, falta = !r.tem_senha ? 'senha' : r.falta[0] || (!noApp && u.ligado && r.plano === 'gratis' && r.documentos.length ? 'plano' : null), f = falta && i.falta[falta], d = r.documentos[0], outros = d && d.codigo ? r.documentos.slice(1) : r.documentos;
     // o que ha para receber vem primeiro: e o que ela mais quer saber
     const n = r.numeros, dinheiro = r.a_receber.centavos || n.entrou.este_mes || n.entrou.mes_passado ? `<div class="receber"><dt>${h(i.a_receber)}</dt><dd><a href="#documentos" data-ver="invoice">${dolares(r.a_receber.centavos)}</a>${r.a_receber.vencidas ? `<small class="sit atraso">${quantos(i.vencidas, r.a_receber.vencidas)}</small>` : ''}</dd></div><div><dt>${h(i.recebido)}</dt><dd>${dolares(n.entrou.este_mes)}</dd></div>` : '';
     const uso = `<dl class="uso">${dinheiro}<div><dt>${h(i.plano)}</dt><dd><a href="#plano" data-aba="plano">${h(i.planos[r.plano])}</a></dd></div><div><dt>${h(u.teto === null ? i.neste_mes : i.neste_periodo)}</dt><dd>${u.teto === null ? quantos(i.documentos, r.neste_mes) : por(i.de_teto, u)}</dd></div></dl>`;
-    const recusado = u.estado === 'atrasado' ? '<div class="recusado">' + caixa('recusado') + '<a class="botao leve baixo" href="#plano" data-aba="plano">' + h(t.plano.trocar_cartao) + '</a></div>' : '';
+    const recusado = u.estado === 'atrasado' ? '<div class="recusado">' + caixa('recusado') + (noApp ? '' : '<a class="botao leve baixo" href="#plano" data-aba="plano">' + h(t.plano.trocar_cartao) + '</a>') + '</div>' : '';
     const convite = f ? `<div class="convite"><p><b>${h(f[0])}</b>${h(f[1])}</p>${falta === 'senha' ? `<button class="botao leve baixo" type="button" data-faz="trocar-senha">${h(f[2])}</button>` : falta === 'plano' ? `<a class="botao leve baixo" href="#plano" data-aba="plano">${h(f[2])}</a>` : `<a class="botao leve baixo" href="#negocio" data-leva="${falta}">${h(f[2])}</a>`}</div>` : '';
     casca(`<div class="titulo"><h1 tabindex="-1">${r.nome ? por(i.ola, { nome: r.nome }) : h(i.ola_sem)}</h1><span class="ativo">${h(i.ativo)}</span></div>${recusado}
 <div class="topo${d && d.codigo ? '' : ' so-uso'}">${d && d.codigo ? `<a class="ultimo" href="${vai(d)}">${foto(d)}<span><b>${h(d.cliente)}</b><small>${qual(d)}, ${h(dia(d.data))}</small></span><small class="sit${tom(d.situacao)}">${h(t.situacao[d.situacao])}</small></a>` : ''}<div>${uso}${convite}</div></div>
@@ -499,7 +508,16 @@ ${osNumeros(n)}${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a
       const r = await fetch(API + '/central/' + caminho, { credentials: 'include' });
       if (r.status === 401) { sairDaTela(); return; }
       if (!r.ok) throw new Error(String(r.status));
-      const nome = ((r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/) || [])[1] || senao, u = URL.createObjectURL(await r.blob()), a = document.createElement('a');
+      const nome = ((r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/) || [])[1] || senao, bytes = await r.blob();
+      // no aplicativo nao existe pasta de downloads: o PDF abre na folha de mandar, guardar e imprimir
+      if (noApp && window.Capacitor) {
+        const data = await new Promise((f, e) => { const l = new FileReader(); l.onload = () => f(l.result.split(',')[1]); l.onerror = e; l.readAsDataURL(bytes); });
+        const { uri } = await nativo('Filesystem', 'writeFile', { path: nome, data, directory: 'CACHE' });
+        dito.textContent = antes;
+        await nativo('Share', 'share', { title: nome, files: [uri] }).catch((x) => { if (!desistiu(x)) throw x; });
+        return;
+      }
+      const u = URL.createObjectURL(bytes), a = document.createElement('a');
       a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
     } catch (e) { recado(erroDe(/^\d+$/.test(e.message) ? 'outro' : 'rede'), true); }
     dito.textContent = antes;
@@ -664,14 +682,14 @@ ${pedidos ? `<div class="pedidos"><h3>${h(x.pedidos)}</h3><ul>${pedidos}</ul></d
 ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${seu ? '<p class="seu">' + icone('certo') + h(x.seu) + '</p>' : `<button type="button" class="botao largo" data-pegar="${k}">${este ? h(x.voltar) : por(x.pegar, { plano: nome })}</button>${c.no_fim ? '<p class="como">' + por(x.no_fim, { data: quando(p) }) + '</p>' : ''}`}</article>`;
     }).join('');
   }
-  const escolha = (p, titulo) => (p.precos.length ? `<div class="escolha">${titulo ? '<h2>' + h(titulo) + '</h2>' : ''}<div class="chave" role="group" aria-label="${h(t.plano.cobranca)}">${['anual', 'mensal'].map((c) => `<button type="button" data-ciclo="${c}" aria-pressed="${c === ciclo}">${h(t.plano[c])}</button>`).join('')}</div></div><div class="planos" id="planos">${cartoes(p)}</div><p class="planos-pe">${t.plano.pe.map((x) => '<span>' + icone('certo') + h(x) + '</span>').join('')}</p>` : '');
+  const escolha = (p, titulo) => (p.precos.length && !noApp ? `<div class="escolha">${titulo ? '<h2>' + h(titulo) + '</h2>' : ''}<div class="chave" role="group" aria-label="${h(t.plano.cobranca)}">${['anual', 'mensal'].map((c) => `<button type="button" data-ciclo="${c}" aria-pressed="${c === ciclo}">${h(t.plano[c])}</button>`).join('')}</div></div><div class="planos" id="planos">${cartoes(p)}</div><p class="planos-pe">${t.plano.pe.map((x) => '<span>' + icone('certo') + h(x) + '</span>').join('')}</p>` : '');
   function meuPlano(p) {
     const x = t.plano, data = p.ate && quando(p), gratis = p.plano === 'gratis', cortesia = p.estado === 'cortesia';
     const linha = gratis ? h(p.ligado ? x.gratis : x.aberto) : cortesia ? (data ? por(x.cortesia_ate, { data }) : h(x.cortesia))
       : por(x.preco[p.ciclo], { valor: redondo(p.preco_centavos) }) + ' ' + (p.estado === 'acaba' ? por(x.vale, { data }) : p.estado === 'atrasado' ? '' : p.muda ? por(x.muda, { data, plano: nomeDe(...p.muda.split('_')) }) : por(x.renova, { data }));
     const uso = gratis ? (p.ligado ? '<ul class="quatro">' + Object.keys(p.feitos).map((k) => `<li${p.feitos[k] ? ' class="foi"' : ''}><i class="folhinha" aria-hidden="true"></i><span><b>${h(t.tipo[k])}</b><small>${h(p.feitos[k] ? x.usado : x.livre)}</small></span></li>`).join('') + '</ul>' : '')
       : `<div class="medidor"><p><b>${p.usados}</b> <span>${p.teto === null ? h(x.sem_limite) : por(x.neste, p)}</span></p>${p.teto === null ? '' : `<progress max="${p.teto}" value="${Math.min(p.usados, p.teto)}"></progress>`}</div>`;
-    const acoes = !p.assina ? '' : '<div class="acoes-plano">' + (p.estado === 'atrasado' ? `<button type="button" class="botao baixo" data-faz="trocar-cartao">${h(x.trocar_cartao)}</button>` : '') + `<button type="button" class="botao leve baixo" data-faz="cuidar">${h(x.cuidar)}</button>`
+    const acoes = !p.assina || noApp ? '' : '<div class="acoes-plano">' + (p.estado === 'atrasado' ? `<button type="button" class="botao baixo" data-faz="trocar-cartao">${h(x.trocar_cartao)}</button>` : '') + `<button type="button" class="botao leve baixo" data-faz="cuidar">${h(x.cuidar)}</button>`
       + (p.estado === 'acaba' ? `<button type="button" class="botao baixo" data-faz="voltar-plano">${h(x.voltar)}</button>` : `<button type="button" class="elo" data-faz="cancelar-plano">${h(x.cancelar)}</button>`) + '</div>';
     return `<section class="meu-plano"><div><h2>${h(nomeDe(p.plano, cortesia ? null : p.ciclo))}</h2><p class="sub">${linha}</p></div>${uso}${acoes}</section>`;
   }
@@ -767,7 +785,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     else if ('mais' in d) ocupar(a, () => procurar(true));
     else if ('baixar' in d) ocupar(a, () => baixar(a));
     else if ('copiar' in d) copiar(papelAberto.link, t.papel.copiado);
-    else if ('mandar' in d) { const texto = d.mandar ? papelAberto.pagamento.lembrete : papelAberto.texto; if (navigator.share) navigator.share({ text: texto }).catch(() => {}); else copiar(texto, t.papel.texto_copiado); } else if ('logo' in d) el('arquivo').click();
+    else if ('mandar' in d) { const texto = d.mandar ? papelAberto.pagamento.lembrete : papelAberto.texto; if (noApp && window.Capacitor) nativo('Share', 'share', { text: texto }).catch((x) => { if (!desistiu(x)) copiar(texto, t.papel.texto_copiado); }); else if (navigator.share) navigator.share({ text: texto }).catch(() => {}); else copiar(texto, t.papel.texto_copiado); } else if ('logo' in d) el('arquivo').click();
     else if ('tirarLogo' in d) ocupar(a, async () => depoisDaLogo(await pedir('logo/tirar', {}), t.negocio.guardado));
     else if ('semCor' in d) { escrever('cor', ''); conferirMudancas(); trocarAmostra(); } else if ('desfazer' in d) { for (const x of app.querySelectorAll('[data-campo]')) escrever(x.dataset.campo, meu.campos[x.dataset.campo]); erros = {}; marcarErros(); conferirMudancas(); trocarAmostra(); } else if (d.faz && a.type !== 'submit') ocupar(a, FAZ[d.faz]);
   });
