@@ -149,13 +149,16 @@
   const olho = (id, nome, tipo) => `<label class="campo" for="${id}"><span>${h(nome)}</span><span class="com-olho"><input class="entrada" id="${id}" type="password" autocomplete="${tipo}" maxlength="200" required><button type="button" data-olho="${id}">${h(t.senha.ver)}</button></span></label>`;
   // o teclado do celular so sobe sozinho quando ha o que consertar
   const focar = (id, sempre) => { const x = el(id); if (x && (sempre || matchMedia('(pointer:fine)').matches)) x.focus(); };
+  // ★★★★ NUMERO SEM CONTA NAO RECEBE CODIGO, e a tela nao pode dizer se ele tem ou nao. Entao o caminho
+  //   de quem e novo fica a vista nas duas telas, junto do que ela esta tentando
+  const primeiraVez = (texto, botao) => `<div class="porta-pe junto"><p>${h(texto)}</p><a class="botao leve largo" href="?criar&amp;lang=${lingua}">${h(botao)}</a></div>`;
   function telaDeEntrar(motivo) {
     const c = entrada.com_senha, e = t.entrar;
     aberto = () => { guardarNumero(); telaDeEntrar(); };
     moldura(`<form data-faz="${c ? 'entrar' : 'pedir'}" novalidate><h1 tabindex="-1">${h(e.titulo)}</h1><p class="sub">${h(e.sub)}</p>${caixa(motivo)}
 <label class="campo" for="numero"><span>${h(c ? e.numero_ou_email : e.numero)}</span><input class="entrada" id="numero" ${c ? 'type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200"' : 'type="tel" inputmode="tel" autocomplete="tel" maxlength="30"'} placeholder="(407) 555-0101" value="${h(entrada.numero)}" required><span class="dica">${h(e.fora)}</span></label>
 ${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo" type="submit">${c ? h(e.entrar) : icone('zap') + h(e.pedir)}</button>
-<button type="button" class="elo" data-faz="${c ? 'esqueceu' : 'com-senha'}">${h(c ? e.esqueci : e.tenho)}</button></form>`);
+<button type="button" class="elo" data-faz="${c ? 'esqueceu' : 'com-senha'}">${h(c ? e.esqueci : e.tenho)}</button>${primeiraVez(e.nova, e.criar)}</form>`, false);
     if (motivo !== 'entrar') focar(c && entrada.numero && motivo !== 'numero' ? 'senha' : 'numero', !!motivo);
   }
   const guardarNumero = () => { const n = el('numero'); if (n) entrada.numero = n.value.trim(); };
@@ -164,7 +167,7 @@ ${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo
     aberto = () => telaDoCodigo();
     moldura(`<form data-faz="conferir" novalidate><h1 tabindex="-1">${h(c.titulo)}</h1><p class="sub">${por(c.sub, { numero: entrada.numero })}</p>${caixa(motivo)}
 <label class="campo" for="codigo"><span>${h(c.campo)}</span><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" required></label>
-<button class="botao largo" type="submit">${h(t.entrar.entrar)}</button><button type="button" class="elo" id="de-novo" data-faz="pedir">${h(c.de_novo)}</button><button type="button" class="elo" data-faz="trocar">${h(c.trocar)}</button></form>`);
+<button class="botao largo" type="submit">${h(t.entrar.entrar)}</button><button type="button" class="elo" id="de-novo" data-faz="pedir">${h(c.de_novo)}</button><button type="button" class="elo" data-faz="trocar">${h(c.trocar)}</button>${primeiraVez(c.sem_conta, c.criar)}</form>`, false);
     contar(); focar('codigo', true);
   }
   function contar() {
