@@ -15,7 +15,7 @@ window.LC_TEXTOS = {
     entrar: {
       titulo: 'Entrar na sua central', sub: 'Todos os seus documentos, com o número que você usa no WhatsApp.',
       numero: 'Número do WhatsApp', numero_ou_email: 'Número do WhatsApp ou e-mail', fora: 'Se o número não é dos Estados Unidos, comece com + e o código do país.', senha: 'Senha', entrar: 'Entrar', pedir: 'Receber código no WhatsApp', tenho: 'Entrar com a senha', esqueci: 'Esqueceu a senha, ou ainda não criou uma? Receba um código',
-      nova: 'É a sua primeira vez aqui?', criar: 'Crie a sua conta',
+      nova: 'É a sua primeira vez aqui?', criar: 'Crie a sua conta', procura: 'Precisa de um serviço?', procurar: 'Procure uma empresa',
     },
     criar: {
       titulo: 'Crie a sua conta', sub: 'Ela fica no seu número de WhatsApp. Leva um minuto.', escolha: 'Plano', por: { anual: 'por ano', mensal: 'por mês' },
@@ -99,7 +99,7 @@ window.LC_TEXTOS = {
     entrar: {
       titulo: 'Entrar a tu central', sub: 'Todos tus documentos, con el número que usas en WhatsApp.',
       numero: 'Número de WhatsApp', numero_ou_email: 'Número de WhatsApp o correo', fora: 'Si el número no es de Estados Unidos, empieza con + y el código del país.', senha: 'Contraseña', entrar: 'Entrar', pedir: 'Recibir código por WhatsApp', tenho: 'Entrar con la contraseña', esqueci: '¿Olvidaste la contraseña, o todavía no creaste una? Recibe un código',
-      nova: '¿Es tu primera vez aquí?', criar: 'Crea tu cuenta',
+      nova: '¿Es tu primera vez aquí?', criar: 'Crea tu cuenta', procura: '¿Necesitas un trabajo?', procurar: 'Busca una empresa',
     },
     criar: {
       titulo: 'Crea tu cuenta', sub: 'Queda en tu número de WhatsApp. Toma un minuto.', escolha: 'Plan', por: { anual: 'al año', mensal: 'al mes' },
@@ -183,7 +183,7 @@ window.LC_TEXTOS = {
     entrar: {
       titulo: 'Sign in to your dashboard', sub: 'Every document you have sent, with the number you use on WhatsApp.',
       numero: 'WhatsApp number', numero_ou_email: 'WhatsApp number or email', fora: 'For a number outside the United States, start with + and the country code.', senha: 'Password', entrar: 'Sign in', pedir: 'Get a code on WhatsApp', tenho: 'Sign in with a password', esqueci: 'Forgot your password, or never set one? Get a code',
-      nova: 'First time here?', criar: 'Create your account',
+      nova: 'First time here?', criar: 'Create your account', procura: 'Need work done?', procurar: 'Find a company',
     },
     criar: {
       titulo: 'Create your account', sub: 'It stays on your WhatsApp number. It takes a minute.', escolha: 'Plan', por: { anual: 'per year', mensal: 'per month' },
