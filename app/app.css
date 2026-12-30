@@ -110,7 +110,7 @@ select.entrada{padding-right:40px;background:var(--branco) url("data:image/svg+x
 .abas a:hover{background:#ebebe7}
 .abas a[aria-current]{background:var(--branco);color:var(--tinta);font-weight:600;box-shadow:0 1px 2px rgba(24,24,27,.07)}
 .abas a[aria-current] svg{color:var(--marca)}
-.lado .linguas{margin-top:auto}
+.pe-lado{display:flex;align-items:center;gap:6px 14px}.pe-lado .elo{font-size:14px;color:var(--texto);padding:10px 0;white-space:nowrap}.lado .pe-lado{margin-top:auto;padding-left:10px;flex-wrap:wrap}.lado .pe-lado .linguas{margin-left:-10px;flex-basis:100%}
 .miolo{padding:46px clamp(20px,5vw,72px) 110px;width:100%;max-width:1000px}
 .faixa-exemplo{background:var(--preto);color:#fff;font-size:14.5px;padding:10px 20px;text-align:center}
 .titulo{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
@@ -317,7 +317,7 @@ progress::-webkit-progress-bar{background:var(--linha-2)}progress::-webkit-progr
   .porta-lado{padding:20px 22px 26px}
   .casca{display:block}
   .lado{position:static;height:auto;border:0;background:none;padding:16px 20px 0;flex-direction:row;align-items:center;justify-content:space-between}
-  .lado .marca{padding:0}.lado .linguas{margin:0}
+  .lado .marca{padding:0}.lado .pe-lado{flex-wrap:nowrap}.lado .pe-lado,.lado .pe-lado .linguas{margin:0;padding:0;flex-basis:auto}
   .abas{position:fixed;z-index:4;left:0;right:0;bottom:0;grid-template-columns:repeat(4,auto);gap:0;background:var(--branco);border-top:1px solid var(--linha);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
   .abas a{flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:0;font-size:13px;line-height:1.2}
   .abas a:hover{background:none}.abas a[aria-current]{background:none;box-shadow:none}.abas i{display:none}.abas span{white-space:nowrap}
@@ -337,6 +337,8 @@ progress::-webkit-progress-bar{background:var(--linha-2)}progress::-webkit-progr
   .dentro{padding:10px 20px calc(26px + env(safe-area-inset-bottom))}
 }
 @keyframes sobe-folha{from{transform:translateY(60px);opacity:0}}
+@media (max-width:860px){.pe-lado{gap:8px}.pe-lado .duvida{font-size:0;padding:4px;text-decoration:none}.pe-lado .duvida::before{content:"?";display:grid;place-items:center;width:26px;height:26px;border:1.5px solid currentColor;border-radius:99px;font-size:14px;font-weight:600}}
+@media (max-width:374px){.marca{font-size:14.5px;gap:6px}.pe-lado{gap:6px}.linguas button{min-width:30px}}
 @media (max-width:350px){.uso>div{padding:14px}.uso dd{font-size:18px}}
 @media (max-width:430px){.campos>.terco,.campos>.meio{grid-column:span 6}.campos>.terco.curto{grid-column:span 3}.guardar span{display:none}.guardar .botao{flex:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}

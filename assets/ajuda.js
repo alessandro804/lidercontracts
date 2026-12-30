@@ -5,6 +5,9 @@
   var plano = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
   var h = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
 
+  // dentro do aplicativo nao se vende plano: saem o assinar e o link dos planos
+  if (/LiderContractsApp/.test(navigator.userAgent)) d.documentElement.classList.add('no-app');
+
   // ── a busca ──
   var campo = el('procura'), lista = el('achados'), indice = null, pedindo = null, marcado = -1, pulso = 0;
   function carregar() {
