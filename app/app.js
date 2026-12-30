@@ -49,6 +49,9 @@
   const icone = (n) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE[n] + '</svg>';
   const marca = '<a class="marca" href="https://lidercontracts.com/" translate="no"><img src="marca.png" alt="" width="28" height="28"><span><b>Lider</b>Contracts</span></a>';
   const linguas = () => '<div class="linguas">' + Object.keys(TEXTOS).map((l) => `<button type="button" data-lingua="${l}" aria-pressed="${l === lingua}" aria-label="${TEXTOS[l].nome}">${l.toUpperCase()}</button>`).join('') + '</div>';
+  // ★★★ a ajuda mora no site: no navegador abre ao lado, e no aplicativo na mesma tela, com o voltar
+  const daAjuda = (classe, nome, resto) => `<a class="${classe}" aria-label="${h(nome)}" href="${t.ajuda.pagina + (resto || '')}"${/LiderContractsApp/.test(navigator.userAgent) ? '' : ' target="_blank" rel="noopener"'}>${h(nome)}</a>`;
+  const ajudaELinguas = () => `<div class="pe-lado">${daAjuda('elo duvida', t.ajuda.nome)}${linguas()}</div>`;
   const erroDe = (motivo) => (typeof t.erro[motivo] === 'string' ? t.erro[motivo] : t.erro.outro);
   const caixa = (motivo) => (motivo ? '<p class="erro" role="alert">' + icone('alerta') + '<span>' + h(erroDe(motivo)) + '</span></p>' : '');
   const zap = (numero, texto) => 'https://wa.me/' + numero + (texto ? '?text=' + encodeURIComponent(texto) : '');
@@ -153,7 +156,7 @@
   const entrada = { numero: memoria.ler('numero') || '', com_senha: memoria.ler('senha') === '1', esqueceu: false, pode_mandar_em: 0 };
   function moldura(dentro, pe) {
     const [antes, endereco_, nome] = pe || [t.entrar.nova, '?criar', t.entrar.criar], p = pe === false ? '' : `<p class="porta-pe">${h(antes)} <a class="elo" href="${h(endereco_)}">${h(nome)}</a></p>`;
-    app.innerHTML = `<div class="porta"><div class="porta-lado"><header class="porta-topo">${marca}${linguas()}</header>${dentro}${p}</div><div class="vitrine" aria-hidden="true">${['demo-invoice', 'demo-deck', 'demo-signed'].map((x) => `<img src="${SIGN}/${x}/card.jpg" alt="" width="1200" height="630" loading="lazy">`).join('')}</div></div>`;
+    app.innerHTML = `<div class="porta"><div class="porta-lado"><header class="porta-topo">${marca}${ajudaELinguas()}</header>${dentro}${p}</div><div class="vitrine" aria-hidden="true">${['demo-invoice', 'demo-deck', 'demo-signed'].map((x) => `<img src="${SIGN}/${x}/card.jpg" alt="" width="1200" height="630" loading="lazy">`).join('')}</div></div>`;
   }
   const olho = (id, nome, tipo) => `<label class="campo" for="${id}"><span>${h(nome)}</span><span class="com-olho"><input class="entrada" id="${id}" type="password" autocomplete="${tipo}" maxlength="200" required><button type="button" data-olho="${id}">${h(t.senha.ver)}</button></span></label>`;
   // o teclado do celular so sobe sozinho quando ha o que consertar
@@ -176,7 +179,7 @@ ${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo
     aberto = () => telaDoCodigo();
     moldura(`<form data-faz="conferir" novalidate><h1 tabindex="-1">${h(c.titulo)}</h1><p class="sub">${por(c.sub, { numero: entrada.numero })}</p>${caixa(motivo)}
 <label class="campo" for="codigo"><span>${h(c.campo)}</span><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" required></label>
-<button class="botao largo" type="submit">${h(t.entrar.entrar)}</button><button type="button" class="elo" id="de-novo" data-faz="pedir">${h(c.de_novo)}</button><button type="button" class="elo" data-faz="trocar">${h(c.trocar)}</button>${primeiraVez(c.sem_conta, c.criar)}</form>`, false);
+<button class="botao largo" type="submit">${h(t.entrar.entrar)}</button><button type="button" class="elo" id="de-novo" data-faz="pedir">${h(c.de_novo)}</button><button type="button" class="elo" data-faz="trocar">${h(c.trocar)}</button>${primeiraVez(c.sem_conta, c.criar)}${daAjuda('elo', t.ajuda.codigo_nome, t.ajuda.codigo)}</form>`, false);
     contar(); focar('codigo', true);
   }
   function contar() {
@@ -345,7 +348,7 @@ ${!cria.ligado || noApp ? '' : cria.escolhendo ? escolher_() : `<div class="opca
   // ═══════════════════════════════════════════════════════════════════════════
   function casca(dentro) {
     const aba = (n) => `<a href="#${n === 'inicio' ? '' : n}" data-aba="${n}"${tela === n ? ' aria-current="page"' : ''}>${icone(n)}<span>${Array.isArray(t.abas[n]) ? h(t.abas[n][0]) + '<i>' + h(t.abas[n][1]) + '</i>' : h(t.abas[n])}</span></a>`;
-    app.innerHTML = (exemplo ? '<p class="faixa-exemplo">' + h(t.exemplo.faixa) + '</p>' : '') + `<div class="casca"><div class="lado">${marca}<nav class="abas" aria-label="${h(t.central)}">${TELAS.map(aba).join('')}</nav>${linguas()}</div><main class="miolo" id="miolo">${dentro}</main></div>`;
+    app.innerHTML = (exemplo ? '<p class="faixa-exemplo">' + h(t.exemplo.faixa) + '</p>' : '') + `<div class="casca"><div class="lado">${marca}<nav class="abas" aria-label="${h(t.central)}">${TELAS.map(aba).join('')}</nav>${ajudaELinguas()}</div><main class="miolo" id="miolo">${dentro}</main></div>`;
   }
   const VERDE = ['aceito', 'assinado', 'aprovado', 'paga'], ATRASO = ['vencido', 'vencida', 'disse'];
   const tom = (s) => (VERDE.includes(s) ? ' certo' : ATRASO.includes(s) ? ' atraso' : '');
@@ -554,6 +557,7 @@ ${parte('contrato', campo('responsavel', { teto: 80 }) + campo('sinal_padrao', {
 ${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto: 120 }) + campo('cheque', { classe: 'meio', dentro: c.nome, teto: 80 }) + campo('venmo', { classe: 'meio', dentro: '@', teto: 40 }) + campo('cashapp', { classe: 'meio', dentro: '$', teto: 40 }) + campo('link_cartao', { classe: 'meio', dentro: 'https://', teto: 200 }) + `<label class="marcar" for="c-dinheiro"><input type="checkbox" id="c-dinheiro" data-campo="dinheiro"${c.dinheiro ? ' checked' : ''}>${h(n.campo.dinheiro)}</label>`)}
 ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.page/r/', teto: 480 }))}
 <div class="parte"><h2>${h(n.parte.acesso)}</h2><div class="acesso"><p>${h(n.numero)}<br><b>${h(casa.telefone)}</b></p><button type="button" class="botao leve baixo" data-faz="trocar-senha">${h(casa.tem_senha ? t.senha.trocar : t.senha.criar)}</button><button type="button" class="elo" data-faz="sair">${h(n.sair)}</button></div></div>
+<div class="parte"><h2>${h(t.ajuda.nome)}</h2><div class="acesso"><p>${h(t.ajuda.dica)}</p>${daAjuda('botao leve baixo', t.ajuda.abrir)}</div></div>
 <div class="parte"><h2>${h(n.fim.titulo)}</h2><div class="acesso"><p>${h(n.fim.dica)}</p><button type="button" class="botao leve baixo" data-faz="encerrar">${h(n.fim.titulo)}</button></div></div>
 <div class="guardar" hidden><span></span><button type="button" class="botao leve baixo" data-desfazer>${h(n.desfazer)}</button><button type="submit" class="botao baixo">${h(n.guardar)}</button></div></form>`);
     pagina();
@@ -722,7 +726,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     moldarLink(festa === 'feito' ? `<div class="recebido">${comemorar(p)}${p.whatsapp ? `<a class="botao" href="${zap(p.whatsapp)}">${icone('zap')}${h(x.abrir)}</a>` : ''}<a class="elo" href="${location.pathname}">${h(x.central)}</a></div>`
       : `<h1 tabindex="-1">${h(x.escolher)}</h1>${p.nome ? '<p class="sub">' + h(p.nome) + '</p>' : ''}${festa ? comemorar(p) : p.esperando ? '<p class="pronto"><i class="folhinha" aria-hidden="true"></i>' + h(x.pronto[p.esperando.tipo]) + '</p>' : ''}${p.precos.length ? escolha(p) : '<p class="aviso">' + h(x.aberto) + '</p>'}`);
   }
-  function moldarLink(dentro) { app.innerHTML = `<div class="avulsa"><header class="porta-topo">${marca}${linguas()}</header><main class="miolo" id="miolo">${dentro}</main></div>`; }
+  function moldarLink(dentro) { app.innerHTML = `<div class="avulsa"><header class="porta-topo">${marca}${ajudaELinguas()}</header><main class="miolo" id="miolo">${dentro}</main></div>`; }
   async function pegar(k) {
     const r = await pedir(doLink ? 'assinar/' + encodeURIComponent(doLink) : 'plano/assinar', { plano: k, ciclo, idioma: lingua });
     if (!r.ok) { if (r.motivo === 'ja_assina') { voltou = true; await (doLink ? telaDoLink() : plano()); } return falhou(r); }

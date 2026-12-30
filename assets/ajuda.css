@@ -133,3 +133,4 @@
 .capa{padding:150px 0 84px}.populares,.assuntos{grid-template-columns:1fr}.assuntos{gap:36px;padding-bottom:56px}.assunto li a{padding:9px 0;font-size:15px}.bloco{padding-top:52px}
 .lado-a-lado{display:block}.texto .numeros{position:static;margin:18px 0 0}.socorro{display:block;padding:28px 24px;border-radius:22px}.socorro .btn{margin-top:20px;width:100%}.zap p{max-width:92%}.texto h2{font-size:24px;margin-top:42px}.zoom span{opacity:1;padding:7px;font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){.aj *{transition:none!important}}
+.no-app a[href*="?criar"],.no-app a[href*="#planos"]{display:none!important}

@@ -7,6 +7,7 @@
 window.LC_TEXTOS = {
   pt: {
     nome: 'Português', central: 'Central', tentar: 'Tentar de novo',
+    ajuda: { nome: 'Ajuda', dica: 'Ainda com dúvida? Veja os guias, com as telas.', abrir: 'Abrir a ajuda', pagina: '/ajuda/', codigo: 'conta-e-plano/codigo-nao-chega/', codigo_nome: 'O código não chegou: o que fazer' },
     abas: { inicio: 'Início', documentos: 'Documentos', negocio: 'Meu negócio', plano: ['Plano', ' e cobrança'] },
     tipo: { estimate: 'Orçamento', contrato: 'Contrato', invoice: 'Invoice', adendo: 'Adendo' },
     tipos: { todos: 'Todos', estimate: 'Orçamentos', contrato: 'Contratos', invoice: 'Invoices', adendo: 'Adendos' },
@@ -91,6 +92,7 @@ window.LC_TEXTOS = {
   },
   es: {
     nome: 'Español', central: 'Central', tentar: 'Intentar de nuevo',
+    ajuda: { nome: 'Ayuda', dica: '¿Tienes dudas? Mira las guías, con las pantallas.', abrir: 'Abrir la ayuda', pagina: '/es/ayuda/', codigo: 'cuenta-y-plan/el-codigo-no-llega/', codigo_nome: 'El código no llega: qué hacer' },
     abas: { inicio: 'Inicio', documentos: 'Documentos', negocio: 'Mi negocio', plano: ['Plan', ' y cobro'] },
     tipo: { estimate: 'Presupuesto', contrato: 'Contrato', invoice: 'Invoice', adendo: 'Orden de cambio' },
     tipos: { todos: 'Todos', estimate: 'Presupuestos', contrato: 'Contratos', invoice: 'Invoices', adendo: 'Órdenes de cambio' },
@@ -175,6 +177,7 @@ window.LC_TEXTOS = {
   },
   en: {
     nome: 'English', central: 'Dashboard', tentar: 'Try again',
+    ajuda: { nome: 'Help', dica: 'Questions? See the guides, with real screens.', abrir: 'Open help', pagina: '/en/help/', codigo: 'account-and-plan/code-not-arriving/', codigo_nome: 'The code did not arrive: what to do' },
     abas: { inicio: 'Home', documentos: 'Documents', negocio: 'My business', plano: ['Plan', ' and billing'] },
     tipo: { estimate: 'Estimate', contrato: 'Contract', invoice: 'Invoice', adendo: 'Change order' },
     tipos: { todos: 'All', estimate: 'Estimates', contrato: 'Contracts', invoice: 'Invoices', adendo: 'Change orders' },
