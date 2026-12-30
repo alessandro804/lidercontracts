@@ -604,6 +604,7 @@ ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.pag
     const foto = (id) => (exemplo ? SIGN + '/pro/demo/work/1-' + (id === 1 ? 'before' : 'after') + '.jpg' : API + '/central/fotos/' + id + '.jpg');
     const pares = r.pares.map((p, i) => `<label class="par"><input type="checkbox" name="par" value="${i}"${p.escolhido ? ' checked' : ''}><span class="par-fotos"><img src="${foto(p.antes)}" alt="${h(x.antes)}" loading="lazy"><img src="${foto(p.depois)}" alt="${h(x.depois)}" loading="lazy"></span><span>${h(p.titulo)}</span></label>`).join('');
     const pedidos = r.pedidos.map((p) => `<li><p><b>${h(p.nome)}</b> <small>${h(momento(p.criado_em))}, ZIP ${h(p.cep)}</small></p><p>${h(p.servico)}</p><p><a class="elo" href="tel:+${h(p.digitos)}">${h(p.telefone)}</a>${p.virou ? ` <small class="virou">${h(x.virou)}</small>` : ''}</p></li>`).join('');
+    const avals = r.avaliacoes && r.avaliacoes.lista.map((a) => `<li><p><b>${h(a.nome)}</b> <small>${a.nota} ${h(x.de_5)}</small></p>${a.texto ? `<p>${h(a.texto)}</p>` : ''}</li>`).join('');
     f.innerHTML = `<h2>${h(x.titulo)}</h2><div class="campos"><p class="dica">${h(x.sub)}</p>${r.no_ar ? `<div class="no-ar"><span class="ativo">${h(x.no_ar)}</span><a class="elo" href="${h(r.link)}" target="_blank" rel="noopener">${h(r.link.replace('https://', ''))}</a><button type="button" class="botao leve baixo" data-faz="copiar-pagina">${icone('copiar')}${h(x.copiar)}</button></div>` : ''}
 <fieldset class="oficios"><legend class="rotulo">${por(x.oficios, { n: r.teto_oficios })}</legend>${r.lista.map((o) => `<label><input type="checkbox" name="oficio" value="${o}"${r.oficios.includes(o) ? ' checked' : ''}><span>${h(x.oficio[o])}</span></label>`).join('')}</fieldset>
 <label class="campo" for="v-area"><span>${h(x.area)}</span><input class="entrada" id="v-area" value="${h(r.area)}" placeholder="Orlando, Winter Park, Kissimmee" maxlength="160" autocomplete="off"><span class="dica">${h(x.area_dica)}</span></label>
@@ -611,6 +612,7 @@ ${'na_busca' in r ? `<label class="marcar" for="v-busca"><input type="checkbox" 
 <fieldset class="pares"><legend class="rotulo">${h(x.fotos)}</legend>${pares || `<p class="dica">${h(x.sem_fotos)}</p>`}</fieldset>
 ${pares ? `<label class="marcar" for="v-sim"><input type="checkbox" id="v-sim">${h(x.sim)}</label>` : ''}<div id="v-erro"></div>
 <div class="acoes"><button type="submit" class="botao baixo">${h(r.no_ar ? x.guardar : x.ligar)}</button>${r.no_ar ? `<button type="button" class="elo" data-faz="desligar-pagina">${h(x.desligar)}</button>` : `<a class="elo" href="${SIGN}/pro/demo" target="_blank" rel="noopener">${h(x.exemplo)}</a>`}</div>
+${avals ? `<div class="pedidos avaliacoes"><h3>${h(x.avaliacoes)} <small>${r.avaliacoes.media.toLocaleString(LOCAL[lingua], { minimumFractionDigits: 1 })} ${h(x.de_5)} (${r.avaliacoes.quantas})</small></h3><p class="dica">${h(x.avaliacoes_dica)}</p><ul>${avals}</ul></div>` : ''}
 ${pedidos ? `<div class="pedidos"><h3>${h(x.pedidos)}</h3><ul>${pedidos}</ul></div>` : ''}</div>`;
   }
   async function guardarPagina(no_ar) {
