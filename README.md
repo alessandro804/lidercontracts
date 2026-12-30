@@ -23,10 +23,13 @@ gerador-*/      os cinco geradores de PDF (e os pares em en/ e es/)
 calculadora-*/  as dez calculadoras (e os pares em en/ e es/)
 assets/         estilo, scripts, marca e favicon
 CNAME           o domínio, para o GitHub Pages
-sitemap.xml     as 87 páginas, cada uma declarada com as traduções dela
+sitemap.xml     as páginas do site e da ajuda, cada uma declarada com as traduções dela
 robots.txt      barra os robôs que raspam para treinar
 llms.txt        a apresentação do produto para as IAs de busca
 404.html        manda a pessoa para a língua dela
+ajuda/          a central de ajuda (e os pares em en/help/ e es/ayuda/), com telas
+                de verdade. Feita aqui, veja abaixo
+_ajuda/         o que monta a ajuda. Não vai ao ar (nome com `_`)
 app/            a central do prestador. NÃO nasce aqui nem no gerador: vem pronta
                 do repositório `lidercontracts-backend`, pasta `front/app`. Nunca
                 apague esta pasta ao subir o site
@@ -38,5 +41,18 @@ Cada página o chama antes do `</body>`; o gerador ainda não sabe dele, então 
 gerado de novo precisa receber essa linha no molde. O `?v=` é o começo do sha256 do
 arquivo. O que ele mede está escrito na Política de Privacidade.
 
-**Não edite arquivo direto aqui.** O que está nesta pasta é gerado: uma
+**Exceção: a ajuda.** Nasce de `_ajuda/`, neste repositório:
+
+```
+_ajuda/guias/       os textos, um arquivo por língua, com os mesmos guias na mesma ordem
+_ajuda/imagens.js   fotografa as telas do exemplo no ar e põe os números (precisa do Playwright)
+_ajuda/conversas.js refaz as respostas do WhatsApp com o código do backend
+_ajuda/montar.js    escreve as 105 páginas, a busca, o sitemap e o link "Ajuda" nas outras páginas
+```
+
+Mudou um texto: `node _ajuda/montar.js`. Mudou uma tela da Central: `node _ajuda/imagens.js` e
+depois o montar. Ele para com erro se faltar imagem, guia ou nome de botão. Se o site for gerado
+de novo, rode o montar em seguida: ele devolve o link "Ajuda" e o pedaço do sitemap.
+
+**Fora essas exceções, não edite arquivo direto aqui.** O que está nesta pasta é gerado: uma
 alteração feita à mão some no próximo build, sem avisar.

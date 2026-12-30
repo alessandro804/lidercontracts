@@ -1,0 +1,326 @@
+{
+ "pt": {
+  "orcamento": [
+   {
+    "audio": "Faz um orçamento para a Karen Miller. Pintar três quartos, duas demãos, quatro mil oitocentos e cinquenta, com o material. Começo segunda e termino sexta da outra semana.",
+    "tempo": "0:14"
+   },
+   {
+    "ele": "Estimate\n*Pintura de 3 quartos*\nCliente: Karen Miller\nComeça: segunda-feira, 11 de janeiro\nTermina: sexta-feira, 22 de janeiro\n\n- Pintura de 3 quartos, duas demãos: $4,850.00\n\n*Total: $4,850.00*\nSinal 30%: $1,455.00\nVale até 7 de fevereiro\n\n- Material incluído no preço\n- Garantia: 1 year on labor\n\nConfere?\n*1* Gerar PDF\n*2* Ajustar"
+   },
+   {
+    "eu": "1"
+   },
+   {
+    "pdf": "Estimate-1042.pdf"
+   },
+   {
+    "ele": "Hi Karen, here is your estimate for Interior painting, 3 bedrooms: $4,850.00.\n\nSee it and accept it on your phone:\nhttps://sign.lidercontracts.com/k7Qm2xRb9T\n\nRivera Painting LLC"
+   },
+   {
+    "ele": "Pronto. Encaminhe o PDF e o link para o cliente, ou copie o texto em inglês e cole no SMS. Ele aceita pelo celular, e o aviso chega aqui."
+   }
+  ],
+  "contrato": [
+   {
+    "eu": "Contrato"
+   },
+   {
+    "ele": "Contrato\n*Pintura de 3 quartos*\nCliente: Karen Miller\nLocal: 88 Maple Street, Winter Park, FL\nComeça: segunda-feira, 11 de janeiro\nTermina: sexta-feira, 22 de janeiro\nAssina pela empresa: Daniel Rivera\n\n- Pintura de 3 quartos, duas demãos: $4,850.00\n\n*Total: $4,850.00*\nSinal 30%: $1,455.00\nNo fim do serviço: $3,395.00\n\n- Material incluído no preço\n- Garantia: 1 year on labor\n\nCláusulas que já entram: mudança só por escrito, problema escondido, acesso à casa com água e luz, retirada do entulho por você, atraso por chuva, pagamento atrasado, cancelamento no meio, trabalho por conta própria, o seu seguro, os 3 dias que a lei dá ao cliente para desistir e o aviso da lei da Flórida. Para tirar ou acrescentar alguma, é só dizer.\n\nConfere?\n*1* Gerar PDF\n*2* Ajustar"
+   }
+  ],
+  "invoice": [
+   {
+    "eu": "Terminei o serviço da Karen, pode cobrar o resto"
+   },
+   {
+    "ele": "Invoice\n*Pintura de 3 quartos*\nCliente: Karen Miller\n\n- Pintura de 3 quartos, duas demãos: $4,850.00\n\nTotal: $4,850.00\nJá pago, o sinal: $1,455.00\n*A receber: $3,395.00*\nVence ao receber\nPagamento: Zelle (407) 555-0101, cheque para Rivera Painting LLC e Venmo @rivera-painting\n\nConfere?\n*1* Gerar PDF\n*2* Ajustar"
+   }
+  ],
+  "adendo": [
+   {
+    "eu": "A Karen quer que pinte o corredor também, 450"
+   },
+   {
+    "ele": "Adendo do contrato 1042\n*Pintura do corredor*\nCliente: Karen Miller\nAssina pela empresa: Daniel Rivera\n\n*Valor do extra: $450.00*\nO contrato passa de $4,850.00 para *$5,300.00*.\nO cliente paga no fim do serviço, junto com o que falta do contrato. Para cobrar antes, é só dizer.\nSe o extra tomar mais tempo, a data de terminar anda os mesmos dias.\n\n- Material incluído no preço\n\nConfere?\n*1* Gerar PDF\n*2* Ajustar"
+   }
+  ],
+  "ajuste": [
+   {
+    "eu": "O valor certo é 4600"
+   },
+   {
+    "ele": "Ajuste do estimate 1042\n*Pintura de 3 quartos*\nCliente: Karen Miller\nComeça: segunda-feira, 11 de janeiro\nTermina: sexta-feira, 22 de janeiro\n\n- Pintura de 3 quartos, duas demãos: $4,600.00\n\n*Total: $4,600.00*\nSinal 30%: $1,380.00\nVale até 7 de fevereiro\n\n- Material incluído no preço\n- Garantia: 1 year on labor\n\nConfere?\n*1* Gerar PDF\n*2* Ajustar"
+   }
+  ],
+  "preco": [
+   {
+    "ele": "Para saber quanto sobra com $4,850, diga:\n- quantos dias leva\n- quanto você paga de ajudante por dia, se tiver\n- quanto vai de material\n\nPode mandar tudo num áudio só."
+   },
+   {
+    "eu": "São 8 dias, um ajudante a 150 por dia, e uns 600 de tinta"
+   },
+   {
+    "ele": "*Conta para $4,850*\n- Ajudante: 8 dias x $150 = $1,200\n- Material: $600\n\nSobra para você: *$3,050*, antes do imposto. Dá $381 por dia.\n\n*1* Usar $4,850"
+   }
+  ],
+  "ingles": [
+   {
+    "encaminhada": "Hi! Could you start at 9 instead of 8? The community gate only opens then. Thanks, Karen"
+   },
+   {
+    "ele": "*O que ela disse*\nEla pergunta se você consegue começar às 9 em vez de 8, porque o portão do condomínio só abre nesse horário.\n\nA resposta está abaixo, pronta para mandar."
+   },
+   {
+    "ele": "Hi Karen, 9 AM works fine. I will be there Monday at 9. See you then!"
+   }
+  ],
+  "lembrete": [
+   {
+    "ele": "A invoice 1040, de *Tom Harris*, vence hoje: *$640.00*. O link ainda não foi aberto, então a mensagem pode ter se perdido.\n\nSe já recebeu, responda *pago*. Se não, encaminhe a mensagem abaixo. É um lembrete curto, com o valor e como pagar."
+   },
+   {
+    "ele": "Hi Tom, a quick reminder that invoice 1040 for Gutter cleaning and repair is due today: $640.00. Does everything look right on your end?\n\nSee it and how to pay:\nhttps://sign.lidercontracts.com/k7Qm2xRb9T\n\nRivera Painting LLC"
+   },
+   {
+    "eu": "Pago"
+   },
+   {
+    "ele": "Anotado: *Tom Harris* pagou $640.00. A invoice 1040 está quitada, e o link que já está com o cliente virou o recibo."
+   }
+  ],
+  "pedido": [
+   {
+    "ele": "*Emily Davis* pediu um orçamento pela sua página.\n\nServiço: Two bedrooms and a hallway need painting before we move in.\nQuando: no próximo mês\nTelefone: +1 (407) 555-0188\n\nPara fazer o orçamento, responda só o valor, assim: *1800*. Se o serviço mudou, conte por áudio."
+   },
+   {
+    "eu": "1800"
+   }
+  ],
+  "fotos": [
+   {
+    "foto": "Foto de antes",
+    "img": "antes"
+   },
+   {
+    "ele": "A foto de antes está guardada no serviço de *Karen Miller*. Quando terminar, mande as de depois."
+   }
+  ]
+ },
+ "es": {
+  "orcamento": [
+   {
+    "audio": "Haz un presupuesto para Karen Miller. Pintar tres cuartos, dos manos, cuatro mil ochocientos cincuenta, con el material. Empiezo el lunes y termino el viernes de la otra semana.",
+    "tempo": "0:14"
+   },
+   {
+    "ele": "Estimate\n*Pintura de 3 cuartos*\nCliente: Karen Miller\nEmpieza: lunes, 11 de enero\nTermina: viernes, 22 de enero\n\n- Pintura de 3 cuartos, dos manos: $4,850.00\n\n*Total: $4,850.00*\nAnticipo 30%: $1,455.00\nVálido hasta el 7 de febrero\n\n- Material incluido en el precio\n- Garantía: 1 year on labor\n\n¿Está bien?\n*1* Generar PDF\n*2* Ajustar"
+   },
+   {
+    "eu": "1"
+   },
+   {
+    "pdf": "Estimate-1042.pdf"
+   },
+   {
+    "ele": "Hi Karen, here is your estimate for Interior painting, 3 bedrooms: $4,850.00.\n\nSee it and accept it on your phone:\nhttps://sign.lidercontracts.com/k7Qm2xRb9T\n\nRivera Painting LLC"
+   },
+   {
+    "ele": "Listo. Reenvía el PDF y el enlace a tu cliente, o copia el texto en inglés y pégalo en un SMS. Él acepta desde el celular, y el aviso llega aquí."
+   }
+  ],
+  "contrato": [
+   {
+    "eu": "Contrato"
+   },
+   {
+    "ele": "Contrato\n*Pintura de 3 cuartos*\nCliente: Karen Miller\nLugar: 88 Maple Street, Winter Park, FL\nEmpieza: lunes, 11 de enero\nTermina: viernes, 22 de enero\nFirma por la empresa: Daniel Rivera\n\n- Pintura de 3 cuartos, dos manos: $4,850.00\n\n*Total: $4,850.00*\nAnticipo 30%: $1,455.00\nAl terminar el trabajo: $3,395.00\n\n- Material incluido en el precio\n- Garantía: 1 year on labor\n\nCláusulas que ya entran: cambios solo por escrito, problema oculto, acceso a la casa con agua y luz, retiro de escombros por tu cuenta, atraso por lluvia, pago atrasado, cancelación a la mitad, trabajo por cuenta propia, tu seguro, los 3 días que la ley le da al cliente para cancelar y el aviso de la ley de Florida. Para quitar o agregar alguna, solo dilo.\n\n¿Está bien?\n*1* Generar PDF\n*2* Ajustar"
+   }
+  ],
+  "invoice": [
+   {
+    "eu": "Terminé el trabajo de Karen, ya puedes cobrar el resto"
+   },
+   {
+    "ele": "Invoice\n*Pintura de 3 cuartos*\nCliente: Karen Miller\n\n- Pintura de 3 cuartos, dos manos: $4,850.00\n\nTotal: $4,850.00\nYa pagado, el anticipo: $1,455.00\n*Por cobrar: $3,395.00*\nVence al recibirlo\nPago: Zelle (407) 555-0101, cheque a nombre de Rivera Painting LLC y Venmo @rivera-painting\n\n¿Está bien?\n*1* Generar PDF\n*2* Ajustar"
+   }
+  ],
+  "adendo": [
+   {
+    "eu": "Karen quiere que pinte también el pasillo, 450"
+   },
+   {
+    "ele": "Orden de cambio del contrato 1042\n*Pintura del pasillo*\nCliente: Karen Miller\nFirma por la empresa: Daniel Rivera\n\n*Precio del extra: $450.00*\nEl contrato pasa de $4,850.00 a *$5,300.00*.\nEl cliente paga al final del trabajo, junto con lo que falta del contrato. Para cobrar antes, solo dilo.\nSi el extra toma más tiempo, la fecha de terminar se mueve los mismos días.\n\n- Material incluido en el precio\n\n¿Está bien?\n*1* Generar PDF\n*2* Ajustar"
+   }
+  ],
+  "ajuste": [
+   {
+    "eu": "El precio correcto es 4600"
+   },
+   {
+    "ele": "Ajuste del estimate 1042\n*Pintura de 3 cuartos*\nCliente: Karen Miller\nEmpieza: lunes, 11 de enero\nTermina: viernes, 22 de enero\n\n- Pintura de 3 cuartos, dos manos: $4,600.00\n\n*Total: $4,600.00*\nAnticipo 30%: $1,380.00\nVálido hasta el 7 de febrero\n\n- Material incluido en el precio\n- Garantía: 1 year on labor\n\n¿Está bien?\n*1* Generar PDF\n*2* Ajustar"
+   }
+  ],
+  "preco": [
+   {
+    "ele": "Para saber cuánto te queda con $4,850, di:\n- cuántos días lleva\n- cuánto le pagas al ayudante por día, si tienes\n- cuánto va de material\n\nPuedes mandarlo todo en un solo audio."
+   },
+   {
+    "eu": "Son 8 días, un ayudante a 150 por día, y unos 600 de pintura"
+   },
+   {
+    "ele": "*Cuenta para $4,850*\n- Ayudante: 8 días x $150 = $1,200\n- Material: $600\n\nTe queda: *$3,050*, antes de impuestos. Son $381 por día.\n\n*1* Usar $4,850"
+   }
+  ],
+  "ingles": [
+   {
+    "encaminhada": "Hi! Could you start at 9 instead of 8? The community gate only opens then. Thanks, Karen"
+   },
+   {
+    "ele": "*Lo que ella dijo*\nPregunta si puedes empezar a las 9 en vez de las 8, porque el portón del condominio solo abre a esa hora.\n\nLa respuesta está abajo, lista para mandar."
+   },
+   {
+    "ele": "Hi Karen, 9 AM works fine. I will be there Monday at 9. See you then!"
+   }
+  ],
+  "lembrete": [
+   {
+    "ele": "El invoice 1040, de *Tom Harris*, vence hoy: *$640.00*. El enlace todavía no se ha abierto, así que el mensaje pudo haberse perdido.\n\nSi ya te pagaron, responde *pagado*. Si no, reenvía el mensaje de abajo. Es un recordatorio corto, con el valor y cómo pagar."
+   },
+   {
+    "ele": "Hi Tom, a quick reminder that invoice 1040 for Gutter cleaning and repair is due today: $640.00. Does everything look right on your end?\n\nSee it and how to pay:\nhttps://sign.lidercontracts.com/k7Qm2xRb9T\n\nRivera Painting LLC"
+   },
+   {
+    "eu": "Pagado"
+   },
+   {
+    "ele": "Anotado: *Tom Harris* pagó $640.00. El invoice 1040 está pagado, y el enlace que ya tiene el cliente ahora es su recibo."
+   }
+  ],
+  "pedido": [
+   {
+    "ele": "*Emily Davis* pidió un presupuesto por tu página.\n\nTrabajo: Two bedrooms and a hallway need painting before we move in.\nCuándo: en el próximo mes\nTeléfono: +1 (407) 555-0188\n\nPara hacer el presupuesto, responde solo el precio, así: *1800*. Si el trabajo cambió, cuéntalo por audio."
+   },
+   {
+    "eu": "1800"
+   }
+  ],
+  "fotos": [
+   {
+    "foto": "Foto de antes",
+    "img": "antes"
+   },
+   {
+    "ele": "La foto de antes quedó guardada en el trabajo de *Karen Miller*. Cuando termines, manda las de después."
+   }
+  ]
+ },
+ "en": {
+  "orcamento": [
+   {
+    "audio": "Make an estimate for Karen Miller. Paint three bedrooms, two coats, forty eight fifty, materials included. I start Monday and finish Friday of the week after.",
+    "tempo": "0:14"
+   },
+   {
+    "ele": "Estimate\n*Painting, 3 bedrooms*\nClient: Karen Miller\nStarts: Monday, January 11\nEnds: Friday, January 22\n\n- Painting, 3 bedrooms, two coats: $4,850.00\n\n*Total: $4,850.00*\nDeposit 30%: $1,455.00\nValid until February 7\n\n- Materials included in the price\n- Warranty: 1 year on labor\n\nIs this right?\n*1* Generate PDF\n*2* Change something"
+   },
+   {
+    "eu": "1"
+   },
+   {
+    "pdf": "Estimate-1042.pdf"
+   },
+   {
+    "ele": "Hi Karen, here is your estimate for Interior painting, 3 bedrooms: $4,850.00.\n\nSee it and accept it on your phone:\nhttps://sign.lidercontracts.com/k7Qm2xRb9T\n\nRivera Painting LLC"
+   },
+   {
+    "ele": "Done. Forward the PDF and the link to your client, or copy the text and paste it in a text message. They accept it on their phone, and you hear about it here."
+   }
+  ],
+  "contrato": [
+   {
+    "eu": "Contract"
+   },
+   {
+    "ele": "Contract\n*Painting, 3 bedrooms*\nClient: Karen Miller\nAddress: 88 Maple Street, Winter Park, FL\nStarts: Monday, January 11\nEnds: Friday, January 22\nSigns for the company: Daniel Rivera\n\n- Painting, 3 bedrooms, two coats: $4,850.00\n\n*Total: $4,850.00*\nDeposit 30%: $1,455.00\nWhen the work is finished: $3,395.00\n\n- Materials included in the price\n- Warranty: 1 year on labor\n\nClauses already included: changes only in writing, hidden conditions, access with water and power, debris removal by you, weather delays, late payment, cancellation midway, independent contractor, your insurance, the 3 days the law gives the client to cancel and the Florida lien notice. To remove or add one, just say so.\n\nIs this right?\n*1* Generate PDF\n*2* Change something"
+   }
+  ],
+  "invoice": [
+   {
+    "eu": "I finished Karen’s job, you can bill the rest"
+   },
+   {
+    "ele": "Invoice\n*Painting, 3 bedrooms*\nClient: Karen Miller\n\n- Painting, 3 bedrooms, two coats: $4,850.00\n\nTotal: $4,850.00\nAlready paid, the deposit: $1,455.00\n*Balance due: $3,395.00*\nDue on receipt\nPayment: Zelle (407) 555-0101, check to Rivera Painting LLC and Venmo @rivera-painting\n\nIs this right?\n*1* Generate PDF\n*2* Change something"
+   }
+  ],
+  "adendo": [
+   {
+    "eu": "Karen wants the hallway painted too, 450"
+   },
+   {
+    "ele": "Change order for contract 1042\n*Hallway painting*\nClient: Karen Miller\nSigns for the company: Daniel Rivera\n\n*Price of the extra work: $450.00*\nThe contract goes from $4,850.00 to *$5,300.00*.\nThe client pays when the job is finished, together with the rest of the contract. To charge it sooner, just say so.\nIf the extra work takes more time, the finish date moves by the same number of days.\n\n- Materials included in the price\n\nIs this right?\n*1* Generate PDF\n*2* Change something"
+   }
+  ],
+  "ajuste": [
+   {
+    "eu": "The right price is 4600"
+   },
+   {
+    "ele": "Change to estimate 1042\n*Painting, 3 bedrooms*\nClient: Karen Miller\nStarts: Monday, January 11\nEnds: Friday, January 22\n\n- Painting, 3 bedrooms, two coats: $4,600.00\n\n*Total: $4,600.00*\nDeposit 30%: $1,380.00\nValid until February 7\n\n- Materials included in the price\n- Warranty: 1 year on labor\n\nIs this right?\n*1* Generate PDF\n*2* Change something"
+   }
+  ],
+  "preco": [
+   {
+    "ele": "To see what is left for you at $4,850, say:\n- how many days it takes\n- what you pay a helper per day, if you have one\n- how much goes to materials\n\nYou can send it all in one voice note."
+   },
+   {
+    "eu": "It is 8 days, one helper at 150 a day, and about 600 in paint"
+   },
+   {
+    "ele": "*The math for $4,850*\n- Helper: 8 days x $150 = $1,200\n- Materials: $600\n\nLeft for you: *$3,050*, before taxes. That is $381 per day.\n\n*1* Use $4,850"
+   }
+  ],
+  "ingles": [
+   {
+    "encaminhada": "Hi! Could you start at 9 instead of 8? The community gate only opens then. Thanks, Karen"
+   },
+   {
+    "ele": "She is asking to move the start time by an hour because of the gate. Here is a reply ready to send."
+   },
+   {
+    "ele": "Hi Karen, 9 AM works fine. I will be there Monday at 9. See you then!"
+   }
+  ],
+  "lembrete": [
+   {
+    "ele": "Invoice 1040, for *Tom Harris*, is due today: *$640.00*. The link has not been opened yet, so the message may have been missed.\n\nIf you have been paid, reply *paid*. If not, forward the message below. It is a short reminder, with the amount and how to pay."
+   },
+   {
+    "ele": "Hi Tom, a quick reminder that invoice 1040 for Gutter cleaning and repair is due today: $640.00. Does everything look right on your end?\n\nSee it and how to pay:\nhttps://sign.lidercontracts.com/k7Qm2xRb9T\n\nRivera Painting LLC"
+   },
+   {
+    "eu": "Paid"
+   },
+   {
+    "ele": "Got it: *Tom Harris* paid $640.00. Invoice 1040 is paid in full, and the link your client already has is now the receipt."
+   }
+  ],
+  "pedido": [
+   {
+    "ele": "*Emily Davis* asked for an estimate from your page.\n\nJob: Two bedrooms and a hallway need painting before we move in.\nWhen: in the next month\nPhone: +1 (407) 555-0188\n\nTo make the estimate, just reply with the price, like this: *1800*. If the job changed, tell it in a voice note."
+   },
+   {
+    "eu": "1800"
+   }
+  ],
+  "fotos": [
+   {
+    "foto": "Before photo",
+    "img": "antes"
+   },
+   {
+    "ele": "The before photo is saved with the job for *Karen Miller*. When you finish, send the after photos."
+   }
+  ]
+ }
+}
