@@ -248,6 +248,18 @@ small.sit.atraso{color:var(--ambar)}
 .logo-caixa.vazia{border-style:dashed;border-color:#cfcfca;color:var(--apoio)}
 .logo-caixa img{max-width:124px;max-height:56px;object-fit:contain}
 .logo-caixa.clara{background:var(--deles)}
+.modelos{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}
+.modelo{display:block;cursor:pointer;position:relative}
+.modelo input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.modelo img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--linha);background:var(--branco);transition:box-shadow .2s,transform .2s}
+.modelo:hover img{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(24,24,27,.4)}
+.modelo input:checked+img{box-shadow:0 0 0 2.5px var(--branco),0 0 0 5px var(--tinta)}
+.modelo input:focus-visible+img{outline:2.5px solid var(--tinta);outline-offset:6px}
+.modelo b{display:block;font-weight:600;font-size:14.5px;margin-top:10px}.modelo small{display:block;color:var(--apoio);font-size:13px;line-height:1.35}
+.folha-modelo{grid-column:1/-1;margin:10px 0 0}.folha-modelo a{display:block;border-radius:10px}
+.folha-modelo img{display:block;width:100%;height:auto;aspect-ratio:935/1210;border-radius:10px;background:var(--branco);box-shadow:0 18px 50px -18px rgba(24,24,27,.35),0 0 0 1px var(--linha);transition:opacity .2s}
+.folha-modelo img.trocando{opacity:.5}.folha-modelo figcaption{color:var(--apoio);font-size:14.5px;margin-top:12px}
+.parte .campos>.dica{grid-column:1/-1;margin:0}
 .cor-campo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .cor-campo input{width:56px;height:48px;padding:0;border:1px solid #cfcfca;border-radius:12px;background:none;cursor:pointer;overflow:hidden}
 .cor-campo input::-webkit-color-swatch-wrapper{padding:0}.cor-campo input::-webkit-color-swatch{border:0}
@@ -344,6 +356,7 @@ progress::-webkit-progress-bar{background:var(--linha-2)}progress::-webkit-progr
   .numeros{grid-template-columns:minmax(0,1fr)}.numeros>div{padding:20px 18px}
   .papel{gap:14px;padding:14px 0}.papel:hover{background:none}.papel em{display:block}
   .parte{grid-template-columns:1fr;padding:28px 0}
+  .modelos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .guardar{left:0;bottom:calc(65px + env(safe-area-inset-bottom));padding:10px 20px}
   #recado{bottom:calc(84px + env(safe-area-inset-bottom))}
   #folha{margin:auto 0 0;width:100vw;height:fit-content;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;box-shadow:none}
