@@ -44,7 +44,8 @@
     negocio: '<path d="M4.5 8h15A1.5 1.5 0 0 1 21 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-9A1.5 1.5 0 0 1 4.5 8z"/><path d="M8.5 8V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V8M8.5 8v12M15.5 8v12"/>',
     plano: '<path d="M4.5 5.5h15A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M3 10h18M7 15h3.5"/>', certo: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     zap: '<path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M9 9.2c0 3.2 2.6 5.8 5.8 5.8l1.2-1.7-2.2-1.1-1 .9a5 5 0 0 1-2-2l.9-1L10.7 8z"/>', lupa: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
-    video: '<rect x="3.5" y="6" width="12" height="12" rx="2.5"/><path d="M15.5 11l5-3v8l-5-3"/>', fechar: '<path d="M6 6l12 12M18 6L6 18"/>', baixar: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>', mandar: '<path d="M20.5 3.5l-10 10M20.5 3.5l-6 17-4-7-7-4z"/>', copiar: '<path d="M9 9h10.5v11H9zM15 9V4H4.5v11H9"/>', alerta: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2v.1"/>',
+    video: '<rect x="3.5" y="6" width="12" height="12" rx="2.5"/><path d="M15.5 11l5-3v8l-5-3"/>', perfil: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>', sair: '<path d="M14 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H14M10.5 12H20m-3.5-3.5L20 12l-3.5 3.5"/>',
+    fechar: '<path d="M6 6l12 12M18 6L6 18"/>', baixar: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>', mandar: '<path d="M20.5 3.5l-10 10M20.5 3.5l-6 17-4-7-7-4z"/>', copiar: '<path d="M9 9h10.5v11H9zM15 9V4H4.5v11H9"/>', alerta: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2v.1"/>',
   };
   const icone = (n) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE[n] + '</svg>';
   const marca = '<a class="marca" href="https://lidercontracts.com/" translate="no"><img src="marca.png" alt="" width="28" height="28"><span><b>Lider</b>Contracts</span></a>';
@@ -120,14 +121,15 @@
   let casa = null, tela = null, porta = {}, destino = '';
   // o que esta aberto na tela, para trocar de lingua sem perder o lugar
   let aberto = () => {};
-  const TELAS = ['inicio', 'documentos', 'negocio', 'plano'];
+  // o perfil nao e aba: abre pelo botao com a pessoa, que esta em toda tela
+  const ABAS = ['inicio', 'documentos', 'negocio', 'plano'], TELAS = ABAS.concat('perfil');
   function irPara(nome) { const x = nome === 'inicio' ? '' : '#' + nome; if (location.hash !== x) history.pushState(null, '', endereco + x); return abrirTela(); }
   async function abrirTela() {
     if (!casa) { if (tela === 'entrar') return null; if (location.hash) { destino = location.hash; history.replaceState(null, '', endereco); } tela = 'entrar'; return telaDeEntrar(); }
     const [nome, id] = location.hash.slice(1).split('/'), antes = tela, nova = TELAS.includes(nome) ? nome : 'inicio';
-    if (antes === 'negocio' && nova !== antes) guardarOQueFalta();
+    if (nova !== antes) guardarOQueFalta();
     if (nova !== antes || !el('miolo')) {
-      tela = nova; await { inicio, documentos, negocio, plano }[nova]();
+      tela = nova; await { inicio, documentos, negocio, plano, perfil }[nova]();
       if (tela !== nova) return null;
       if (TELAS.includes(antes)) { scrollTo(0, 0); const titulo = app.querySelector('h1'); if (titulo) titulo.focus({ preventScroll: true }); }
     }
@@ -335,22 +337,24 @@ ${cria.por_email ? `<label class="campo${motivo === 'email' ? ' ruim' : ''}" for
     conferir: async () => { const r = await pedir('conferir', { telefone: entrada.numero, codigo: el('codigo').value }); return !r.ok ? telaDoCodigo(r.motivo) : r.criar_senha || entrada.esqueceu ? telaDaSenha() : entrou(); },
     'criar-senha': async () => { const r = await pedir('senha', { senha: el('nova').value }); if (!r.ok) return telaDaSenha(r.motivo); await entrou(); return recado(t.senha.guardada); },
     depois: () => entrou(),
-    sair: async () => { if (!exemplo) { const r = await pedir('sair', {}); if (!r.ok) return falhou(r); } tela = null; return location.replace(location.pathname); },
+    sair: async () => { if (!exemplo) { const r = await pedir('sair', {}); if (!r.ok) return falhou(r); } tela = null; pendente = {}; return location.replace(location.pathname); },
     'trocar-senha': () => folhaDaSenha(),
     'mudar-senha': async () => {
       const a = el('atual'), r = await pedir('senha', { senha: el('nova').value, atual: a ? a.value : undefined });
       if (!r.ok) return r.motivo === 'exemplo' ? falhou(r) : folhaDaSenha(r.motivo);
       casa.tem_senha = casa.velho = entrada.com_senha = true; memoria.por('senha', '1'); folha.close(); recado(t.senha.guardada);
-      return tela === 'inicio' ? inicio() : null;
+      return tela === 'inicio' || tela === 'perfil' ? aberto() : null;
     },
   };
 
   // ═══════════════════════════════════════════════════════════════════════════
   // DENTRO
   // ═══════════════════════════════════════════════════════════════════════════
+  // ★★★★ SAIR FICA A DOIS TOQUES DE QUALQUER TELA: este botao, e o primeiro botao do perfil
+  const botaoDoPerfil = () => `<a class="eu" href="#perfil" data-aba="perfil" aria-label="${h(t.perfil.titulo)}"${tela === 'perfil' ? ' aria-current="page"' : ''}><i>${icone('perfil')}</i><span><b>${h(casa.nome || t.perfil.titulo)}</b><small>${h(t.perfil.abrir)}</small></span></a>`;
   function casca(dentro) {
     const aba = (n) => `<a href="#${n === 'inicio' ? '' : n}" data-aba="${n}"${tela === n ? ' aria-current="page"' : ''}>${icone(n)}<span>${Array.isArray(t.abas[n]) ? h(t.abas[n][0]) + '<i>' + h(t.abas[n][1]) + '</i>' : h(t.abas[n])}</span></a>`;
-    app.innerHTML = (exemplo ? '<p class="faixa-exemplo">' + h(t.exemplo.faixa) + '</p>' : '') + `<div class="casca"><div class="lado">${marca}<nav class="abas" aria-label="${h(t.central)}">${TELAS.map(aba).join('')}</nav>${ajudaELinguas()}</div><main class="miolo" id="miolo">${dentro}</main></div>`;
+    app.innerHTML = (exemplo ? '<p class="faixa-exemplo">' + h(t.exemplo.faixa) + '</p>' : '') + `<div class="casca"><div class="lado">${marca}<nav class="abas" aria-label="${h(t.central)}">${ABAS.map(aba).join('')}</nav>${ajudaELinguas()}${botaoDoPerfil()}</div><main class="miolo" id="miolo">${dentro}</main></div>`;
   }
   const VERDE = ['aceito', 'assinado', 'aprovado', 'paga'], ATRASO = ['vencido', 'vencida', 'disse'];
   const tom = (s) => (VERDE.includes(s) ? ' certo' : ATRASO.includes(s) ? ' atraso' : '');
@@ -391,7 +395,7 @@ ${cria.por_email ? `<label class="campo${motivo === 'email' ? ' ruim' : ''}" for
     const n = r.numeros, dinheiro = r.a_receber.centavos || n.entrou.este_mes || n.entrou.mes_passado ? `<div class="receber"><dt>${h(i.a_receber)}</dt><dd><a href="#documentos" data-ver="invoice">${dolares(r.a_receber.centavos)}</a>${r.a_receber.vencidas ? `<small class="sit atraso">${quantos(i.vencidas, r.a_receber.vencidas)}</small>` : ''}</dd></div><div><dt>${h(i.recebido)}</dt><dd>${dolares(n.entrou.este_mes)}</dd></div>` : '';
     const uso = `<dl class="uso">${dinheiro}<div><dt>${h(i.plano)}</dt><dd><a href="#plano" data-aba="plano">${h(i.planos[r.plano])}</a></dd></div><div><dt>${h(u.teto === null ? i.neste_mes : i.neste_periodo)}</dt><dd>${u.teto === null ? quantos(i.documentos, r.neste_mes) : por(i.de_teto, u)}</dd></div></dl>`;
     const recusado = u.estado === 'atrasado' ? '<div class="recusado">' + caixa('recusado') + (noApp ? '' : '<a class="botao leve baixo" href="#plano" data-aba="plano">' + h(t.plano.trocar_cartao) + '</a>') + '</div>' : '';
-    const convite = f ? `<div class="convite"><p><b>${h(f[0])}</b>${h(f[1])}</p>${falta === 'senha' ? `<button class="botao leve baixo" type="button" data-faz="trocar-senha">${h(f[2])}</button>` : falta === 'plano' ? `<a class="botao leve baixo" href="#plano" data-aba="plano">${h(f[2])}</a>` : `<a class="botao leve baixo" href="#negocio" data-leva="${falta}">${h(f[2])}</a>`}</div>` : '';
+    const convite = f ? `<div class="convite"><p><b>${h(f[0])}</b>${h(f[1])}</p>${falta === 'senha' ? `<button class="botao leve baixo" type="button" data-faz="trocar-senha">${h(f[2])}</button>` : falta === 'plano' ? `<a class="botao leve baixo" href="#plano" data-aba="plano">${h(f[2])}</a>` : `<a class="botao leve baixo" href="#${falta === 'email' ? 'perfil' : 'negocio'}" data-leva="${falta}">${h(f[2])}</a>`}</div>` : '';
     casca(`<div class="titulo"><h1 tabindex="-1">${r.nome ? por(i.ola, { nome: r.nome }) : h(i.ola_sem)}</h1><span class="ativo">${h(i.ativo)}</span></div>${recusado}
 <div class="topo${d && d.codigo ? '' : ' so-uso'}">${d && d.codigo ? `<a class="ultimo" href="${vai(d)}">${foto(d)}<span><b>${h(d.cliente)}</b><small>${qual(d)}, ${h(dia(d.data))}</small></span><small class="sit${tom(d.situacao)}">${h(t.situacao[d.situacao])}</small></a>` : ''}<div>${uso}${convite}</div></div>
 ${osNumeros(n)}${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a class="elo" href="#documentos" data-aba="documentos">${h(i.todos)}</a></div><ul class="papeis">${outros.map(linha).join('')}</ul>` : ''}${d ? '' : `<div class="vazio"><h2>${h(i.vazio)}</h2><p>${h(i.vazio_sub)}</p>${r.whatsapp ? `<a class="botao" href="${zap(r.whatsapp)}" target="_blank" rel="noopener">${icone('zap')}${h(i.abrir)}</a>` : ''}</div>`}`);
@@ -539,6 +543,10 @@ ${osNumeros(n)}${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a
     for (const k of ['nome', 'cor']) if (k in m) q.set(k, m[k]);
     return API + '/central/amostra.jpg?' + q;
   }
+  const campoDe = (c, p) => (k, o = {}) => `<label class="campo${o.classe ? ' ' + o.classe : ''}" for="c-${k}"><span>${h(t.negocio.campo[k])}</span><input class="entrada" id="c-${k}" data-campo="${k}" value="${h(c[k])}" placeholder="${h(o.dentro || p[k] || '')}" type="${o.tipo || 'text'}"${o.modo ? ` inputmode="${o.modo}"` : ''} autocomplete="${o.auto || 'off'}" maxlength="${o.teto || 160}">${t.negocio.dica[k] ? `<span class="dica">${h(t.negocio.dica[k])}</span>` : ''}</label>`;
+  const barraDeGuardar = () => `<div class="guardar" hidden><span></span><button type="button" class="botao leve baixo" data-desfazer>${h(t.negocio.desfazer)}</button><button type="submit" class="botao baixo">${h(t.negocio.guardar)}</button></div>`;
+  // o que estava escrito e ainda nao foi guardado volta para o lugar, na tela que tem o campo
+  function devolverPendente() { for (const [k, v] of Object.entries(pendente)) if (el('c-' + k)) { escrever(k, v); delete pendente[k]; } }
   async function negocio(novo) {
     const r = novo || await pedir('negocio'), n = t.negocio;
     if (tela !== 'negocio') return;
@@ -546,7 +554,7 @@ ${osNumeros(n)}${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a
     if (!r.ok) { mostrarFalha(r.motivo); return; }
     meu = Object.assign(r, { vez: Date.now() }); erros = {};
     const c = r.campos, p = r.padrao;
-    const campo = (k, o = {}) => `<label class="campo${o.classe ? ' ' + o.classe : ''}" for="c-${k}"><span>${h(n.campo[k])}</span><input class="entrada" id="c-${k}" data-campo="${k}" value="${h(c[k])}" placeholder="${h(o.dentro || p[k] || '')}" type="${o.tipo || 'text'}"${o.modo ? ` inputmode="${o.modo}"` : ''} autocomplete="${o.auto || 'off'}" maxlength="${o.teto || 160}">${n.dica[k] ? `<span class="dica">${h(n.dica[k])}</span>` : ''}</label>`;
+    const campo = campoDe(c, p);
     const escolher = (k, opcoes, classe) => `<label class="campo ${classe}" for="c-${k}"><span>${h(n.campo[k])}</span><select class="entrada" id="c-${k}" data-campo="${k}">${opcoes.map(([v, x]) => `<option value="${h(v)}"${v === c[k] ? ' selected' : ''}>${h(x)}</option>`).join('')}</select></label>`;
     const parte = (nome, dentro) => `<fieldset class="parte"><h2>${h(n.parte[nome])}</h2><div class="campos">${dentro}</div></fieldset>`;
     const garantias = [['', n.sem]].concat(r.garantias.map((g) => [g, n.garantias[g]]), c.garantia && !r.garantias.includes(c.garantia) ? [[c.garantia, c.garantia]] : []);
@@ -558,25 +566,22 @@ ${parte('contato', campo('telefone', { tipo: 'tel', auto: 'tel', classe: 'meio',
 ${parte('contrato', campo('responsavel', { teto: 80 }) + campo('sinal_padrao', { modo: 'decimal', classe: 'meio', teto: 8 }) + escolher('garantia', garantias, 'meio') + escolher('seguro', [['', n.nao_dito], ['sim', n.seguro.sim], ['nao', n.seguro.nao]], 'meio') + campo('licenca', { classe: 'meio', teto: 60 }))}
 ${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto: 120 }) + campo('cheque', { classe: 'meio', dentro: c.nome, teto: 80 }) + campo('venmo', { classe: 'meio', dentro: '@', teto: 40 }) + campo('cashapp', { classe: 'meio', dentro: '$', teto: 40 }) + campo('link_cartao', { classe: 'meio', dentro: 'https://', teto: 200 }) + `<label class="marcar" for="c-dinheiro"><input type="checkbox" id="c-dinheiro" data-campo="dinheiro"${c.dinheiro ? ' checked' : ''}>${h(n.campo.dinheiro)}</label>`)}
 ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.page/r/', teto: 480 }))}
-<div class="parte"><h2>${h(n.parte.acesso)}</h2><div class="acesso"><p>${h(n.numero)}<br><b>${h(casa.telefone)}</b></p><button type="button" class="botao leve baixo" data-faz="trocar-senha">${h(casa.tem_senha ? t.senha.trocar : t.senha.criar)}</button><button type="button" class="elo" data-faz="sair">${h(n.sair)}</button></div>${r.por_email ? `<div class="campos">${campo('aviso_email', { tipo: 'email', auto: 'email', teto: 120 })}<label class="marcar" for="c-avisos"><input type="checkbox" id="c-avisos" data-campo="avisos"${c.avisos ? ' checked' : ''}>${h(n.campo.avisos)}</label></div>` : ''}</div>
-<div class="parte"><h2>${h(t.ajuda.nome)}</h2><div class="acesso"><p>${h(t.ajuda.dica)}</p>${daAjuda('botao leve baixo', t.ajuda.abrir)}</div></div>
-<div class="parte"><h2>${h(n.fim.titulo)}</h2><div class="acesso"><p>${h(n.fim.dica)}</p><button type="button" class="botao leve baixo" data-faz="encerrar">${h(n.fim.titulo)}</button></div></div>
-<div class="guardar" hidden><span></span><button type="button" class="botao leve baixo" data-desfazer>${h(n.desfazer)}</button><button type="submit" class="botao baixo">${h(n.guardar)}</button></div></form>`);
+<div class="parte"><h2>${h(t.perfil.conta)}</h2><div class="acesso"><p>${h(t.perfil.conta_dica)}</p><a class="botao leve baixo" href="#perfil" data-aba="perfil">${h(t.perfil.abrir)}</a></div></div>
+${barraDeGuardar()}</form>`);
     pagina(); videos();
-    // o que estava escrito e ainda nao foi guardado volta para o lugar
-    for (const [k, v] of Object.entries(pendente)) escrever(k, v);
-    pendente = {};
+    devolverPendente();
     raiz.style.setProperty('--deles', r.cor_usada);
     conferirMudancas(); trocarAmostra();
   }
   const deTela = (x) => (x.type === 'checkbox' ? (x.checked ? 'sim' : '') : x.type === 'color' ? (x.dataset.escolhida ? x.value : '') : x.value.trim());
   function escrever(k, v) { const x = el('c-' + k); if (x.type === 'checkbox') x.checked = !!v; else if (x.type === 'color') { x.dataset.escolhida = v ? '1' : ''; x.value = v || meu.cor_da_logo || EMPRESA; } else x.value = v; }
   function mudancas() { const m = {}; for (const x of app.querySelectorAll('[data-campo]')) { const v = deTela(x); if (v !== meu.campos[x.dataset.campo]) m[x.dataset.campo] = v; } return m; }
-  function guardarOQueFalta() { if (meu && el('negocio')) pendente = mudancas(); }
+  const temFormulario = () => !!(meu && (el('negocio') || el('perfil')));
+  function guardarOQueFalta() { if (temFormulario()) Object.assign(pendente, mudancas()); }
   function conferirMudancas() {
     const g = app.querySelector('.guardar'), n = Object.keys(mudancas()).length;
     g.hidden = !n; g.firstElementChild.textContent = quantos(t.negocio.mudou, n);
-    app.querySelector('[data-sem-cor]').hidden = !el('c-cor').dataset.escolhida;
+    if (el('c-cor')) app.querySelector('[data-sem-cor]').hidden = !el('c-cor').dataset.escolhida;
   }
   function marcarErros() {
     for (const x of app.querySelectorAll('[data-campo]')) {
@@ -587,8 +592,8 @@ ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.pag
     }
   }
   function trocarAmostra() {
-    const a = el('amostra'), u = amostraDe();
-    if (a.src === u) return;
+    const a = el('amostra'), u = a && amostraDe();
+    if (!a || a.src === u) return;
     if (a.src) a.classList.add('trocando');
     a.onload = a.onerror = () => a.classList.remove('trocando'); a.src = u;
   }
@@ -597,7 +602,7 @@ ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.pag
     if (!r.ok) { if (r.motivo !== 'campos') return falhou(r); erros = Object.fromEntries(r.erros.map((k) => [k, 1])); marcarErros(); recado(t.erro.campos, true); return el('c-' + r.erros[0]).focus(); }
     return redesenhar(r, t.negocio.guardado);
   }
-  async function redesenhar(r, dito) { const y = scrollY; casa.velho = true; await negocio(r); scrollTo(0, y); recado(dito); }
+  async function redesenhar(r, dito) { const y = scrollY; casa.velho = true; await (tela === 'perfil' ? perfil : negocio)(r); scrollTo(0, y); recado(dito); }
   // ★★★ a foto do celular tem dez vezes o que a logo precisa: encolhe aqui, antes de subir
   async function mandarLogo(arquivo) {
     let b = null;
@@ -616,6 +621,28 @@ ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.pag
     encher(`<form class="dentro" data-faz="mudar-senha" novalidate><button type="button" class="fechar" data-fechar aria-label="${h(t.papel.fechar)}">${icone('fechar')}</button><h2 id="senha-nome">${h(casa.tem_senha ? s.trocar : s.criar)}</h2>${caixa(motivo)}<input type="text" autocomplete="username" value="${h(casa.telefone)}" hidden>${casa.pede_atual ? olho('atual', s.atual, 'current-password') : ''}${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button class="botao" type="submit">${h(s.guardar)}</button></form>`);
     if (!folha.open) folha.showModal();
     folha.querySelector('input:not([hidden])').focus();
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // O PERFIL · quem entrou, a senha, a lingua, e a saida
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ★★★★ O BOTAO DE SAIR VEM PRIMEIRO, no cartao de cima, e aparece sem rolar a tela
+  const letras = (nome) => nome.split(/\s+/).filter((x) => /^\p{L}/u.test(x)).slice(0, 2).map((x) => x[0].toUpperCase()).join('');
+  async function perfil(novo) {
+    const r = novo || await pedir('negocio'), n = t.negocio, x = t.perfil;
+    if (tela !== 'perfil') return;
+    aberto = () => { guardarOQueFalta(); return perfil(meu); };
+    if (!r.ok) { mostrarFalha(r.motivo); return; }
+    meu = Object.assign(r, { vez: Date.now() }); erros = {};
+    const c = r.campos, campo = campoDe(c, r.padrao), nome = c.responsavel || r.padrao.responsavel || c.nome || casa.telefone, iniciais = letras(nome);
+    casca(`<h1 tabindex="-1">${h(x.titulo)}</h1><section class="cartao-eu"><i class="retrato" aria-hidden="true">${iniciais ? h(iniciais) : icone('perfil')}</i><div><h2>${h(nome)}</h2><p class="sub">${[c.nome, casa.telefone].filter((y) => y && y !== nome).map(h).join('<br>')}</p></div><button type="button" class="botao leve" data-faz="sair">${icone('sair')}${h(x.sair)}</button></section>
+<form id="perfil" novalidate><fieldset class="parte"><h2>${h(x.dados)}</h2><div class="campos">${campo('responsavel', { teto: 80, auto: 'name' })}${r.por_email ? campo('aviso_email', { tipo: 'email', auto: 'email', teto: 120 }) + `<label class="marcar" for="c-avisos"><input type="checkbox" id="c-avisos" data-campo="avisos"${c.avisos ? ' checked' : ''}>${h(n.campo.avisos)}</label>` : ''}</div></fieldset>
+<div class="parte"><h2>${h(n.parte.acesso)}</h2><div class="acesso"><p>${h(n.numero)}<br><b>${h(casa.telefone)}</b></p><button type="button" class="botao leve baixo" data-faz="trocar-senha">${h(casa.tem_senha ? t.senha.trocar : t.senha.criar)}</button></div></div>
+<div class="parte"><h2>${h(x.lingua)}</h2><div class="filtros da-lingua">${Object.keys(TEXTOS).map((l) => `<button type="button" data-lingua="${l}" lang="${l}" aria-pressed="${l === lingua}">${h(TEXTOS[l].nome)}</button>`).join('')}</div></div>
+<div class="parte"><h2>${h(t.ajuda.nome)}</h2><div class="acesso"><p>${h(t.ajuda.dica)}</p>${daAjuda('botao leve baixo', t.ajuda.abrir)}</div></div>
+<div class="parte"><h2>${h(n.fim.titulo)}</h2><div class="acesso"><p>${h(n.fim.dica)}</p><button type="button" class="botao leve baixo" data-faz="encerrar">${h(n.fim.titulo)}</button></div></div>
+${barraDeGuardar()}</form>`);
+    devolverPendente(); conferirMudancas();
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -847,7 +874,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     if ('confirmar' in d) { if (!confirmar()) ev.preventDefault(); return; }
     if (d.criaCiclo) { cria.ciclo = d.criaCiclo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); el('opcoes').innerHTML = opcoes(); el('renova').innerHTML = aRenovar(); return; }
     if (d.ciclo) { ciclo = d.ciclo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); el('planos').innerHTML = cartoes(dele); return; }
-    if (d.leva) { ev.preventDefault(); irPara('negocio').then(() => { const x = el(LEVA[d.leva]); if (x) { x.scrollIntoView({ block: 'center' }); x.focus({ preventScroll: true }); } }); return; }
+    if (d.leva) { ev.preventDefault(); irPara(d.leva === 'email' ? 'perfil' : 'negocio').then(() => { const x = el(LEVA[d.leva]); if (x) { x.scrollIntoView({ block: 'center' }); x.focus({ preventScroll: true }); } }); return; }
     if (d.ano) { anoDoRelatorio = Number(d.ano); aberto(); return; }
     if (d.relatorio) { ocupar(a, () => trazer(a, (exemplo ? 'exemplo/relatorio' : 'relatorio/' + anoDoRelatorio) + '.' + d.relatorio, 'Income-Report-' + anoDoRelatorio + '.' + d.relatorio)); return; }
     if (d.tipo !== undefined) { lista.tipo = d.tipo; for (const b of a.parentElement.children) b.setAttribute('aria-pressed', String(b === a)); procurar(); return; }
@@ -863,7 +890,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     ev.preventDefault();
     const botao = ev.submitter || ev.target.querySelector('[type=submit]');
     if (botao && botao.disabled) return;
-    if (ev.target.id === 'negocio') guardarNegocio(botao); else ocupar(botao, FAZ[ev.target.dataset.faz]);
+    if (['negocio', 'perfil'].includes(ev.target.id)) guardarNegocio(botao); else ocupar(botao, FAZ[ev.target.dataset.faz]);
   });
   const relogio = {};
   const daqui = (nome, ms, f) => { clearTimeout(relogio[nome]); relogio[nome] = setTimeout(f, ms); };
@@ -883,7 +910,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
   folha.addEventListener('close', () => { document.body.appendChild(el('recado')); if (!folha.open) folha.replaceChildren(); if (location.hash.includes('/')) history.replaceState(null, '', endereco + (tela === 'documentos' ? '#documentos' : '')); });
   addEventListener('popstate', () => abrirTela());
   // sair do site com o formulario pela metade
-  addEventListener('beforeunload', (ev) => { if (!exemplo && (subindo || Object.keys(pendente).length || (tela === 'negocio' && el('negocio') && Object.keys(mudancas()).length))) ev.preventDefault(); });
+  addEventListener('beforeunload', (ev) => { if (!exemplo && (subindo || Object.keys(pendente).length || (tela && temFormulario() && Object.keys(mudancas()).length))) ev.preventDefault(); });
 
   async function carregarExemplo() {
     const r = await (await fetch(API + '/central/exemplo?idioma=' + lingua)).json();
