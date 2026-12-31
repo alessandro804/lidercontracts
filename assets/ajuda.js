@@ -5,14 +5,20 @@
   var plano = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
   var h = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
 
-  // dentro do aplicativo nao se vende plano: saem o assinar e o link dos planos
-  if (/LiderContractsApp/.test(navigator.userAgent)) d.documentElement.classList.add('no-app');
+  // dentro do aplicativo nao aparece plano nem preco (regra das lojas): saem o assinar, o guia dos
+  // planos e os links para ele, tambem na busca
+  var noApp = /LiderContractsApp/.test(navigator.userAgent), PLANOS = /\/(conta-e-plano\/planos|account-and-plan\/plans|cuenta-y-plan\/planes)\//;
+  if (noApp) {
+    if (PLANOS.test(location.pathname)) { location.replace(location.pathname.replace(/[^/]+\/[^/]+\/$/, '')); return; }
+    d.documentElement.classList.add('no-app');
+    [].forEach.call(d.querySelectorAll('a[href]'), function (a) { if (!PLANOS.test(a.getAttribute('href'))) return; if (a.closest('p') && !a.closest('nav')) a.replaceWith(a.textContent); else (a.closest('li') || a).remove(); });
+  }
 
   // ── a busca ──
   var campo = el('procura'), lista = el('achados'), indice = null, pedindo = null, marcado = -1, pulso = 0;
   function carregar() {
     return pedindo || (pedindo = fetch(corpo.getAttribute('data-busca')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (l) {
-      indice = l.map(function (x) { return { x: x, t: plano(x.t), d: plano(x.d + ' ' + x.a), k: plano(x.k), h: plano(x.h), c: plano(x.c) }; });
+      indice = l.filter(function (x) { return !noApp || !PLANOS.test(x.u); }).map(function (x) { return { x: x, t: plano(x.t), d: plano(x.d + ' ' + x.a), k: plano(x.k), h: plano(x.h), c: plano(x.c) }; });
     }).catch(function () { pedindo = null; }));
   }
   // "pagar", "pagou" e "pagamento" comecam igual: a palavra comprida perde o fim. Artigo e preposicao nao contam
