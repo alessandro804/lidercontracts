@@ -64,7 +64,7 @@ WhatsApp se abre con un mensaje ya escrito. **Envíalo sin cambiar nada**, porqu
 ## Entrar con código
 1. Abre [lidercontracts.com/app](/app/).
 2. Escribe el número de WhatsApp de la cuenta.
-3. Toca {entrar.pedir}, y escribe los 6 números que lleguen.
+3. Toca {entrar.pedir}, y escribe los 6 números que lleguen por WhatsApp y al correo de la cuenta.
 
 [img entrar] La pantalla para entrar
 
@@ -549,14 +549,14 @@ Después, cancelar evita el próximo cobro, y el período en curso no se devuelv
 
 ! Cancelar el plan no borra la cuenta. Para borrar todo, mira [cómo cerrar la cuenta](encerrar).
 `, ['planos', 'encerrar', 'suporte']],
-    senha: ['conta', 'contrasena', 'Cómo crear o cambiar la contraseña', 'Contraseña', 'Con contraseña entras directo, sin esperar el código. Si la olvidas, el código de WhatsApp sigue funcionando.', `
+    senha: ['conta', 'contrasena', 'Cómo crear o cambiar la contraseña', 'Contraseña', 'Con contraseña entras directo, sin esperar el código. Si la olvidas, el código que llega por WhatsApp y por correo sigue funcionando.', `
 ## Crear la contraseña
 En la primera entrada, la central ofrece crear una. Si lo dejaste para después, toca el botón con el dibujo de una persona, que abre {perfil.titulo}, y baja hasta {negocio.parte.acesso}. Usa al menos 6 letras o números.
 
 [img acesso] La salida, el correo de los avisos y la contraseña, en Mi perfil
 
 ## Olvidé la contraseña
-1. En la pantalla para entrar, pide el código por WhatsApp.
+1. En la pantalla para entrar, pide el código. Llega por WhatsApp y al correo de la cuenta.
 2. Entra con el código.
 3. Crea otra contraseña en {perfil.titulo}.
 
@@ -590,7 +590,8 @@ Después de ese plazo, los datos se borran, y desaparecen de las copias de segur
 2. **¿Es el mismo número?** Fíjate si es el WhatsApp donde recibes los documentos.
 3. **¿Falta el código del país?** Un número de fuera de Estados Unidos empieza con +, como +52 para México.
 4. **¿WhatsApp está abierto y con internet?** El código llega como mensaje de WhatsApp, y no por SMS.
-5. **Pide otro.** El botón {codigo.de_novo} aparece en la misma pantalla.
+5. **¿Revisaste el correo?** El mismo código va al correo de la cuenta. Revisa también el spam. Sin correo en {perfil.titulo}, vale el de la empresa. Si apagaste los avisos por correo, el código no llega ahí.
+6. **Pide otro.** El botón {codigo.de_novo} aparece en la misma pantalla.
 
 [img codigo] La pantalla del código
 

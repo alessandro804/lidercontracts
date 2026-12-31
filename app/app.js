@@ -171,7 +171,7 @@
     aberto = () => { guardarNumero(); telaDeEntrar(); };
     moldura(`<form data-faz="${c ? 'entrar' : 'pedir'}" novalidate><h1 tabindex="-1">${h(e.titulo)}</h1><p class="sub">${h(e.sub)}</p>${caixa(motivo)}
 <label class="campo" for="numero"><span>${h(c ? e.numero_ou_email : e.numero)}</span><input class="entrada" id="numero" ${c ? 'type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200"' : 'type="tel" inputmode="tel" autocomplete="tel" maxlength="30"'} placeholder="(407) 555-0101" value="${h(entrada.numero)}" required><span class="dica">${h(e.fora)}</span></label>
-${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo" type="submit">${c ? h(e.entrar) : icone('zap') + h(e.pedir)}</button>
+${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo" type="submit">${h(c ? e.entrar : e.pedir)}</button>
 <button type="button" class="elo" data-faz="${c ? 'esqueceu' : 'com-senha'}">${h(c ? e.esqueci : e.tenho)}</button>${primeiraVez(e.nova, e.criar)}${noApp ? `<p class="porta-pe">${h(t.entrar.procura)} <a class="elo" href="${SIGN}/pro/">${h(t.entrar.procurar)}</a></p>` : ''}</form>`, false);
     if (motivo !== 'entrar') focar(c && entrada.numero && motivo !== 'numero' ? 'senha' : 'numero', !!motivo);
   }
@@ -179,7 +179,7 @@ ${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo
   function telaDoCodigo(motivo) {
     const c = t.codigo;
     aberto = () => telaDoCodigo();
-    moldura(`<form data-faz="conferir" novalidate><h1 tabindex="-1">${h(c.titulo)}</h1><p class="sub">${por(c.sub, { numero: entrada.numero })}</p>${caixa(motivo)}
+    moldura(`<form data-faz="conferir" novalidate><h1 tabindex="-1">${h(c.titulo)}</h1><p class="sub">${por(c['sub_' + entrada.por] || c.sub, { numero: entrada.numero })}</p>${caixa(motivo)}
 <label class="campo" for="codigo"><span>${h(c.campo)}</span><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" required></label>
 <button class="botao largo" type="submit">${h(t.entrar.entrar)}</button><button type="button" class="elo" id="de-novo" data-faz="pedir">${h(c.de_novo)}</button><button type="button" class="elo" data-faz="trocar">${h(c.trocar)}</button>${primeiraVez(c.sem_conta, c.criar)}${daAjuda('elo', t.ajuda.codigo_nome, t.ajuda.codigo)}</form>`, false);
     contar(); focar('codigo', true);
@@ -310,16 +310,17 @@ ${cria.por_email ? `<label class="campo${motivo === 'email' ? ' ruim' : ''}" for
     await abrirTela(); return falhou(p);
   }
 
+  // o sistema pode mandar para outro lugar: quem decide e ele, e nao esta pagina
+  const seguirPara = (onde) => { memoria.por('numero', entrada.numero); memoria.por('senha', '1'); location.replace(onde); };
   const FAZ = {
     'enter-no-criar': () => { const b = el('confirmar'); if (b) b.click(); }, 'mudar-dados': () => telaDeCriar(), 'trocar-plano': () => { guardarCriar(); cria.escolhendo = true; telaDeCriar(); const x = app.querySelector('[name=plano]:checked'); if (x) x.focus(); },
     'conferir-do-site': async () => { const r = await pedir('criar/' + cria.codigo + '/conferir', { codigo: el('codigo').value }); return r.ok ? seguir() : telaDoCodigoDoSite(r.motivo); },
     tentar: () => (casa ? aberto() : comecar()),
     pedir: async () => {
       guardarNumero();
-      if (entrada.numero.includes('@')) return telaDeEntrar('so_numero');
       const r = await pedir('codigo', { telefone: entrada.numero });
       if (!r.ok) return el('codigo') ? telaDoCodigo(r.motivo) : telaDeEntrar(r.motivo);
-      entrada.pode_mandar_em = Date.now() + 60000;
+      entrada.pode_mandar_em = Date.now() + 60000; entrada.por = r.por;
       return telaDoCodigo();
     },
     esqueceu: () => { entrada.esqueceu = true; return FAZ.pedir(); },
@@ -329,12 +330,10 @@ ${cria.por_email ? `<label class="campo${motivo === 'email' ? ' ruim' : ''}" for
       guardarNumero();
       const r = await pedir('entrar', { telefone: entrada.numero, senha: el('senha').value });
       if (!r.ok) return telaDeEntrar(r.motivo);
-      // o sistema pode mandar para outro lugar: quem decide e ele, e nao esta pagina
-      if (r.ir) { memoria.por('numero', entrada.numero); memoria.por('senha', '1'); return location.replace(r.ir); }
-      return entrou();
+      return r.ir ? seguirPara(r.ir) : entrou();
     },
     // quem chegou pelo "esqueceu a senha" passa pela senha nova, mesmo ja tendo uma
-    conferir: async () => { const r = await pedir('conferir', { telefone: entrada.numero, codigo: el('codigo').value }); return !r.ok ? telaDoCodigo(r.motivo) : r.criar_senha || entrada.esqueceu ? telaDaSenha() : entrou(); },
+    conferir: async () => { const r = await pedir('conferir', { telefone: entrada.numero, codigo: el('codigo').value }); return !r.ok ? telaDoCodigo(r.motivo) : r.ir ? seguirPara(r.ir) : r.criar_senha || entrada.esqueceu ? telaDaSenha() : entrou(); },
     'criar-senha': async () => { const r = await pedir('senha', { senha: el('nova').value }); if (!r.ok) return telaDaSenha(r.motivo); await entrou(); return recado(t.senha.guardada); },
     depois: () => entrou(),
     sair: async () => { if (!exemplo) { const r = await pedir('sair', {}); if (!r.ok) return falhou(r); } tela = null; pendente = {}; return location.replace(location.pathname); },

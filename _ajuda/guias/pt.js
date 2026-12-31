@@ -64,7 +64,7 @@ O WhatsApp abre com uma mensagem já escrita. **Envie sem mudar nada**, porque �
 ## Entrar com código
 1. Abra [lidercontracts.com/app](/app/).
 2. Digite o número do WhatsApp da conta.
-3. Toque em {entrar.pedir}, e digite os 6 números que chegarem.
+3. Toque em {entrar.pedir}, e digite os 6 números que chegarem no WhatsApp e no e-mail da conta.
 
 [img entrar] A tela de entrar
 
@@ -549,14 +549,14 @@ Depois disso, cancelar impede a próxima cobrança, e o período em andamento n�
 
 ! Cancelar o plano não apaga a conta. Para apagar tudo, veja [como encerrar a conta](encerrar).
 `, ['planos', 'encerrar', 'suporte']],
-    senha: ['conta', 'senha', 'Como criar ou trocar a senha', 'Senha', 'Com senha você entra direto, sem esperar o código. Se esquecer, o código do WhatsApp continua valendo.', `
+    senha: ['conta', 'senha', 'Como criar ou trocar a senha', 'Senha', 'Com senha você entra direto, sem esperar o código. Se esquecer, o código que chega no WhatsApp e no e-mail continua valendo.', `
 ## Criar a senha
 Na primeira entrada, a central oferece criar uma. Se você deixou para depois, toque no botão com o desenho de uma pessoa, que abre {perfil.titulo}, e desça até {negocio.parte.acesso}. Use pelo menos 6 letras ou números.
 
 [img acesso] A saída, o e-mail dos avisos e a senha, em Meu perfil
 
 ## Esqueci a senha
-1. Na tela de entrar, peça o código no WhatsApp.
+1. Na tela de entrar, peça o código. Ele chega no WhatsApp e no e-mail da conta.
 2. Entre com o código.
 3. Crie outra senha em {perfil.titulo}.
 
@@ -590,7 +590,8 @@ Depois desse prazo, os dados são apagados, e somem das cópias de segurança em
 2. **É o mesmo número?** Veja se é o WhatsApp em que você recebe os documentos.
 3. **Falta o código do país?** Número de fora dos Estados Unidos começa com +, como +55 para o Brasil.
 4. **O WhatsApp está aberto e com internet?** O código chega como mensagem no WhatsApp, e não por SMS.
-5. **Peça outro.** O botão {codigo.de_novo} aparece na mesma tela.
+5. **Olhou o e-mail?** O mesmo código vai para o e-mail da conta. Confira também o spam. Sem e-mail em {perfil.titulo}, vale o da empresa. Quem desligou os avisos por e-mail não recebe o código por lá.
+6. **Peça outro.** O botão {codigo.de_novo} aparece na mesma tela.
 
 [img codigo] A tela do código
 

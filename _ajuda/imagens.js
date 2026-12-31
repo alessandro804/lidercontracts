@@ -10,8 +10,8 @@ const SIGN = 'https://sign.lidercontracts.com/', APP = 'https://lidercontracts.c
 const ex = (onde) => APP + '?exemplo&lang={l}' + onde, campo = (c) => `.campo:has(#c-${c})`;
 const CENTRAL = {
   criar: { url: APP + '?criar&lang={l}', corte: ['form.criar'], marcas: [['.opcoes .chave', 'd'], ['#cria-nome', 'd'], ['#cria-empresa', 'd'], ['#cria-email', 'd'], ['#confirmar', 'd']] },
-  entrar: { url: APP + '?lang={l}', corte: ['.porta-lado h1', '.porta-lado .botao.leve'], marcas: [['.porta-lado input', 'd'], ['.porta-lado .botao', 'd'], ['.porta-lado .elo', 'c'], ['.porta-lado .botao.leve, .porta-pe .botao, .porta-lado a.botao', 'd']] },
-  codigo: { url: APP + '?lang={l}', faz: async (p) => { await p.route('**/central/codigo*', (r) => r.fulfill({ json: { ok: true }, headers: { 'access-control-allow-origin': 'https://lidercontracts.com', 'access-control-allow-credentials': 'true' } })); await p.fill('.porta-lado input', '(407) 555-0101'); await p.click('.porta-lado .botao'); await p.waitForTimeout(900); }, corte: ['.porta-lado h1', '.porta-lado form'] },
+  entrar: { url: APP + '?lang={l}', corte: ['.porta-lado h1', '.porta-lado .botao.leve'], marcas: [['.porta-lado input', 'd'], ['.porta-lado .botao', 'd'], ['.porta-lado form .elo', 'c'], ['.porta-lado .botao.leve, .porta-pe .botao, .porta-lado a.botao', 'd']] },
+  codigo: { url: APP + '?lang={l}', faz: async (p) => { await p.route('**/central/codigo*', (r) => r.fulfill({ json: { ok: true, por: 'ambos' }, headers: { 'access-control-allow-origin': 'https://lidercontracts.com', 'access-control-allow-credentials': 'true' } })); await p.fill('.porta-lado input', '(407) 555-0101'); await p.click('.porta-lado .botao'); await p.waitForTimeout(900); }, corte: ['.porta-lado h1', '.porta-lado form'] },
   inicio: { url: ex(''), corte: ['.titulo', '.uso'], marcas: [['.ultimo img', 'd'], ['.uso > :nth-child(1)', 'd'], ['.uso > :nth-child(2)', 'd'], ['.uso > :nth-child(4)', 'd']] },
   numeros: { url: ex(''), folga: 6, corte: ['.numeros'], marcas: [['.numeros > :nth-child(1) h3', 'c'], ['.numeros > :nth-child(2) h3', 'c'], ['.do-ano b', 'c']] },
   relatorio: { url: ex(''), corte: ['.do-ano'] },
