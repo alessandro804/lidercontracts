@@ -543,6 +543,18 @@ ${osNumeros(n)}${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a
     for (const k of ['nome', 'cor']) if (k in m) q.set(k, m[k]);
     return API + '/central/amostra.jpg?' + q;
   }
+  // ★★★ as folhas pequenas sao fixas, e so a escolhida se desenha com a marca dela: doze desenhos a cada
+  //   vez que alguem abre a tela seriam trabalho a toa para o servidor
+  const osModelos = (r, n) => `<p class="dica">${h(n.modelo.dica)}</p><input type="hidden" id="c-modelo" data-campo="modelo" value="${h(r.campos.modelo)}"><div class="modelos" role="radiogroup" aria-label="${h(n.parte.modelo)}">${r.modelos.map((m) => `<label class="modelo"><input type="radio" name="modelo" value="${m}"${m === r.campos.modelo ? ' checked' : ''}><img src="modelos/${m}.jpg?v=1" alt="" width="300" height="388" loading="lazy"><b>${h(n.modelo.nomes[m][0])}</b><small>${h(n.modelo.nomes[m][1])}</small></label>`).join('')}</div><figure class="folha-modelo"><a id="modelo-grande" target="_blank" rel="noopener"><img id="folha-modelo" alt="" width="935" height="1210"></a><figcaption id="modelo-nome"></figcaption></figure>`;
+  function trocarFolha() {
+    const m = el('c-modelo').value, d = mudancas(), q = new URLSearchParams({ modelo: m }), a = el('folha-modelo');
+    if (!exemplo) { q.set('v', String(meu.vez)); for (const k of ['nome', 'cor']) if (k in d) q.set(k, d[k]); }
+    const u = API + '/central/' + (exemplo ? 'exemplo/' : '') + 'modelo.jpg?' + q;
+    el('modelo-nome').textContent = t.negocio.modelo.folha.replace('{nome}', t.negocio.modelo.nomes[m][0]); a.alt = el('modelo-nome').textContent; el('modelo-grande').setAttribute('aria-label', t.negocio.modelo.abrir);
+    if (a.src === u) return;
+    if (a.src) a.classList.add('trocando');
+    a.onload = a.onerror = () => a.classList.remove('trocando'); a.src = u; el('modelo-grande').href = u;
+  }
   const campoDe = (c, p) => (k, o = {}) => `<label class="campo${o.classe ? ' ' + o.classe : ''}" for="c-${k}"><span>${h(t.negocio.campo[k])}</span><input class="entrada" id="c-${k}" data-campo="${k}" value="${h(c[k])}" placeholder="${h(o.dentro || p[k] || '')}" type="${o.tipo || 'text'}"${o.modo ? ` inputmode="${o.modo}"` : ''} autocomplete="${o.auto || 'off'}" maxlength="${o.teto || 160}">${t.negocio.dica[k] ? `<span class="dica">${h(t.negocio.dica[k])}</span>` : ''}</label>`;
   const barraDeGuardar = () => `<div class="guardar" hidden><span></span><button type="button" class="botao leve baixo" data-desfazer>${h(t.negocio.desfazer)}</button><button type="submit" class="botao baixo">${h(t.negocio.guardar)}</button></div>`;
   // o que estava escrito e ainda nao foi guardado volta para o lugar, na tela que tem o campo
@@ -562,6 +574,7 @@ ${osNumeros(n)}${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a
     casca(`<h1 tabindex="-1">${h(n.titulo)}</h1><p class="sub">${h(n.sub)}</p><figure class="amostra"><img id="amostra" alt="" width="1200" height="630"><figcaption>${h(n.amostra)}</figcaption></figure><form id="pagina" class="parte" data-faz="guardar-pagina" novalidate></form><form id="videos" class="parte" data-faz="mandar-video" novalidate></form>
 <form id="negocio" novalidate>${parte('topo', campo('nome', { auto: 'organization' }) + `<div><span class="rotulo">${h(n.campo.logo)}</span><div class="logo-campo">${logo}<button type="button" class="botao leve baixo" data-logo>${h(r.logo ? n.trocar_logo : n.escolher_logo)}</button>${r.logo ? `<button type="button" class="elo" data-tirar-logo>${h(n.tirar_logo)}</button>` : ''}<input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp" hidden></div></div>
 <div class="campo"><label class="rotulo" for="c-cor">${h(n.campo.cor)}</label><div class="cor-campo"><input type="color" id="c-cor" data-campo="cor" value="${h(c.cor || r.cor_da_logo || EMPRESA)}" data-escolhida="${c.cor ? '1' : ''}"><button type="button" class="elo" data-sem-cor${c.cor ? '' : ' hidden'}>${h(r.cor_da_logo ? n.cor_da_logo : n.tirar_cor)}</button></div><span class="dica">${h(n.dica.cor)}</span></div>`)}
+${r.modelos ? parte('modelo', osModelos(r, n)) : ''}
 ${parte('contato', campo('telefone', { tipo: 'tel', auto: 'tel', classe: 'meio', teto: 40 }) + campo('email', { tipo: 'email', auto: 'email', classe: 'meio', teto: 120 }) + campo('endereco', { auto: 'street-address' }) + campo('cidade', { classe: 'terco', auto: 'address-level2', teto: 60 }) + escolher('estado', [['', '']].concat(r.estados.map((x) => [x, x])), 'terco curto') + campo('cep', { classe: 'terco curto', modo: 'numeric', auto: 'postal-code', teto: 12 }))}
 ${parte('contrato', campo('responsavel', { teto: 80 }) + campo('sinal_padrao', { modo: 'decimal', classe: 'meio', teto: 8 }) + escolher('garantia', garantias, 'meio') + escolher('seguro', [['', n.nao_dito], ['sim', n.seguro.sim], ['nao', n.seguro.nao]], 'meio') + campo('licenca', { classe: 'meio', teto: 60 }))}
 ${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto: 120 }) + campo('cheque', { classe: 'meio', dentro: c.nome, teto: 80 }) + campo('venmo', { classe: 'meio', dentro: '@', teto: 40 }) + campo('cashapp', { classe: 'meio', dentro: '$', teto: 40 }) + campo('link_cartao', { classe: 'meio', dentro: 'https://', teto: 200 }) + `<label class="marcar" for="c-dinheiro"><input type="checkbox" id="c-dinheiro" data-campo="dinheiro"${c.dinheiro ? ' checked' : ''}>${h(n.campo.dinheiro)}</label>`)}
@@ -571,10 +584,10 @@ ${barraDeGuardar()}</form>`);
     pagina(); videos();
     devolverPendente();
     raiz.style.setProperty('--deles', r.cor_usada);
-    conferirMudancas(); trocarAmostra();
+    conferirMudancas(); trocarAmostra(); if (r.modelos) trocarFolha();
   }
   const deTela = (x) => (x.type === 'checkbox' ? (x.checked ? 'sim' : '') : x.type === 'color' ? (x.dataset.escolhida ? x.value : '') : x.value.trim());
-  function escrever(k, v) { const x = el('c-' + k); if (x.type === 'checkbox') x.checked = !!v; else if (x.type === 'color') { x.dataset.escolhida = v ? '1' : ''; x.value = v || meu.cor_da_logo || EMPRESA; } else x.value = v; }
+  function escrever(k, v) { const x = el('c-' + k); if (x.type === 'checkbox') x.checked = !!v; else if (x.type === 'color') { x.dataset.escolhida = v ? '1' : ''; x.value = v || meu.cor_da_logo || EMPRESA; } else x.value = v; if (k === 'modelo') { for (const o of app.querySelectorAll('.modelo input')) o.checked = o.value === v; trocarFolha(); } }
   function mudancas() { const m = {}; for (const x of app.querySelectorAll('[data-campo]')) { const v = deTela(x); if (v !== meu.campos[x.dataset.campo]) m[x.dataset.campo] = v; } return m; }
   const temFormulario = () => !!(meu && (el('negocio') || el('perfil')));
   function guardarOQueFalta() { if (temFormulario()) Object.assign(pendente, mudancas()); }
@@ -884,7 +897,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     else if ('copiar' in d) copiar(papelAberto.link, t.papel.copiado);
     else if ('mandar' in d) { const texto = d.mandar ? papelAberto.pagamento.lembrete : papelAberto.texto; if (noApp && window.Capacitor) nativo('Share', 'share', { text: texto }).catch((x) => { if (!desistiu(x)) copiar(texto, t.papel.texto_copiado); }); else if (navigator.share) navigator.share({ text: texto }).catch(() => {}); else copiar(texto, t.papel.texto_copiado); } else if ('logo' in d) el('arquivo').click();
     else if ('tirarLogo' in d) ocupar(a, async () => depoisDaLogo(await pedir('logo/tirar', {}), t.negocio.guardado));
-    else if ('semCor' in d) { escrever('cor', ''); conferirMudancas(); trocarAmostra(); } else if ('desfazer' in d) { for (const x of app.querySelectorAll('[data-campo]')) escrever(x.dataset.campo, meu.campos[x.dataset.campo]); erros = {}; marcarErros(); conferirMudancas(); trocarAmostra(); } else if (d.faz && a.type !== 'submit') ocupar(a, () => FAZ[d.faz](d.id && a));
+    else if ('semCor' in d) { escrever('cor', ''); conferirMudancas(); trocarAmostra(); if (el('c-modelo')) trocarFolha(); } else if ('desfazer' in d) { for (const x of app.querySelectorAll('[data-campo]')) escrever(x.dataset.campo, meu.campos[x.dataset.campo]); erros = {}; marcarErros(); conferirMudancas(); trocarAmostra(); } else if (d.faz && a.type !== 'submit') ocupar(a, () => FAZ[d.faz](d.id && a));
   });
   document.addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -903,9 +916,9 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     if (erros[k]) { delete erros[k]; marcarErros(); }
     conferirMudancas();
     // a cor e o nome novos aparecem no papel antes de guardar
-    if (k === 'cor' || k === 'nome') daqui('amostra', 350, () => { if (el('amostra')) trocarAmostra(); });
+    if (k === 'cor' || k === 'nome') daqui('amostra', 350, () => { if (el('amostra')) { trocarAmostra(); if (el('c-modelo')) trocarFolha(); } });
   });
-  document.addEventListener('change', (ev) => { if (ev.target.name === 'plano') { cria.plano = ev.target.value; el('renova').innerHTML = aRenovar(); } if (ev.target.id === 'vd-arquivo' && ev.target.files[0]) escolheuVideo(ev.target.files[0]); if (ev.target.id === 'arquivo' && ev.target.files[0]) { mandarLogo(ev.target.files[0]); ev.target.value = ''; } });
+  document.addEventListener('change', (ev) => { if (ev.target.name === 'modelo') { el('c-modelo').value = ev.target.value; conferirMudancas(); trocarFolha(); } if (ev.target.name === 'plano') { cria.plano = ev.target.value; el('renova').innerHTML = aRenovar(); } if (ev.target.id === 'vd-arquivo' && ev.target.files[0]) escolheuVideo(ev.target.files[0]); if (ev.target.id === 'arquivo' && ev.target.files[0]) { mandarLogo(ev.target.files[0]); ev.target.value = ''; } });
   // o que estava na folha sai da pagina junto, inclusive a senha digitada
   folha.addEventListener('close', () => { document.body.appendChild(el('recado')); if (!folha.open) folha.replaceChildren(); if (location.hash.includes('/')) history.replaceState(null, '', endereco + (tela === 'documentos' ? '#documentos' : '')); });
   addEventListener('popstate', () => abrirTela());
