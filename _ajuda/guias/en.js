@@ -64,7 +64,7 @@ WhatsApp opens with a message already written. **Send it without changing anythi
 ## Sign in with a code
 1. Open [lidercontracts.com/app](/app/).
 2. Enter the WhatsApp number of your account.
-3. Tap {entrar.pedir}, and type the 6 digits you receive.
+3. Tap {entrar.pedir}, and type the 6 digits that arrive on WhatsApp and at the account email.
 
 [img entrar] The sign-in screen
 
@@ -549,14 +549,14 @@ After that, canceling stops the next charge, and the current period is not refun
 
 ! Canceling the plan does not delete the account. To delete everything, see [how to close your account](encerrar).
 `, ['planos', 'encerrar', 'suporte']],
-    senha: ['conta', 'password', 'How to create or change your password', 'Password', 'With a password you sign in right away, with no code to wait for. If you forget it, the WhatsApp code still works.', `
+    senha: ['conta', 'password', 'How to create or change your password', 'Password', 'With a password you sign in right away, with no code to wait for. If you forget it, the code sent to your WhatsApp and email still works.', `
 ## Create a password
 The first time you sign in, the dashboard offers to create one. If you left it for later, tap the button with a person on it, which opens {perfil.titulo}, and scroll down to {negocio.parte.acesso}. Use at least 6 letters or numbers.
 
 [img acesso] Sign out, the email for notices and your password, in My profile
 
 ## I forgot my password
-1. On the sign-in screen, ask for a code on WhatsApp.
+1. On the sign-in screen, ask for a code. It arrives on WhatsApp and at the account email.
 2. Sign in with the code.
 3. Create another password in {perfil.titulo}.
 
@@ -590,7 +590,8 @@ After that, the data is deleted, and it leaves the backups within 7 months. Only
 2. **Is it the same number?** Make sure it is the WhatsApp where you get your documents.
 3. **Is the country code missing?** A number from outside the United States starts with +, like +55 for Brazil.
 4. **Is WhatsApp open and online?** The code comes as a WhatsApp message, not as a text message.
-5. **Ask for another one.** The button {codigo.de_novo} shows on the same screen.
+5. **Did you check your email?** The same code goes to the account email. Check the spam folder too. With no email in {perfil.titulo}, the company email is used. If you turned email notices off, the code does not go there.
+6. **Ask for another one.** The button {codigo.de_novo} shows on the same screen.
 
 [img codigo] The code screen
 

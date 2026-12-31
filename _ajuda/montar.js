@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const RAIZ = path.join(__dirname, '..'), SITE = 'https://lidercontracts.com', DIA = '2026-12-30';
 // o guia que mudou depois leva o dia dele: pagina, dados para o Google e sitemap
-const MUDOU = { criar: '2026-12-31', negocio: '2026-12-31', senha: '2026-12-31' };
+const MUDOU = { criar: '2026-12-31', negocio: '2026-12-31', senha: '2026-12-31', entrar: '2026-12-31', codigo: '2026-12-31' };
 const G = { pt: require('./guias/pt'), en: require('./guias/en'), es: require('./guias/es') }, LINGUAS = ['pt', 'en', 'es'];
 const conversas = require('./conversas.json');
 const janela = {}; new Function('window', fs.readFileSync(path.join(RAIZ, 'app', 'textos.js'), 'utf8'))(janela);

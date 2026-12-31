@@ -15,7 +15,7 @@ window.LC_TEXTOS = {
     por: { hora: 'por hora', dia: 'por dia', semana: 'por semana', mes: 'por mês', visita: 'por visita', pe_quadrado: 'por pé quadrado', pe_linear: 'por pé linear', comodo: 'por cômodo', unidade: 'cada' },
     entrar: {
       titulo: 'Entrar na sua central', sub: 'Todos os seus documentos, com o número que você usa no WhatsApp.',
-      numero: 'Número do WhatsApp', numero_ou_email: 'Número do WhatsApp ou e-mail', fora: 'Se o número não é dos Estados Unidos, comece com + e o código do país.', senha: 'Senha', entrar: 'Entrar', pedir: 'Receber código no WhatsApp', tenho: 'Entrar com a senha', esqueci: 'Esqueceu a senha, ou ainda não criou uma? Receba um código',
+      numero: 'Número do WhatsApp', numero_ou_email: 'Número do WhatsApp ou e-mail', fora: 'Se o número não é dos Estados Unidos, comece com + e o código do país.', senha: 'Senha', entrar: 'Entrar', pedir: 'Receber um código', tenho: 'Entrar com a senha', esqueci: 'Esqueceu a senha, ou ainda não criou uma? Receba um código',
       nova: 'É a sua primeira vez aqui?', criar: 'Crie a sua conta', procura: 'Precisa de um serviço?', procurar: 'Procure uma empresa',
     },
     criar: {
@@ -30,7 +30,7 @@ window.LC_TEXTOS = {
       chegou: 'A mensagem chegou', chegou_sub: 'A resposta foi para o WhatsApp com final {final}. Toque no link dela, ou digite aqui o código de 6 números.', seguir: 'Continuar', de_novo: 'O código venceu? Envie a mensagem de novo',
       pagina: 'Abrindo a página de pagamento', entrando: 'Entrando na sua central',
     },
-    codigo: { titulo: 'Digite o código', sub: 'Se o número {numero} já tem conta, o código chega no WhatsApp dele em instantes.', campo: 'Código de 6 números', trocar: 'Trocar o número', de_novo: 'Mandar outro código', espera: 'Mandar outro código em {s} segundos', sem_conta: 'O código não chegou? Número que ainda não tem conta não recebe código. Crie a conta primeiro, leva um minuto.', criar: 'Criar a conta' },
+    codigo: { titulo: 'Digite o código', sub: 'Se o número {numero} já tem conta, o código chega no WhatsApp dele em instantes.', sub_ambos: 'Se o número {numero} já tem conta, o código chega em instantes no WhatsApp dele e no e-mail da conta. Confira também o spam.', sub_email: 'O WhatsApp do sistema está fora do ar agora. Se o número {numero} já tem conta com e-mail cadastrado, o código chega nesse e-mail em instantes. Confira também o spam.', sub_endereco: 'Se {numero} é o e-mail de um acesso, o código chega nele em instantes. Confira também o spam. Se você faz orçamentos pelo WhatsApp, volte e digite o número dele.', campo: 'Código de 6 números', trocar: 'Voltar e corrigir', de_novo: 'Mandar outro código', espera: 'Mandar outro código em {s} segundos', sem_conta: 'O código não chegou? Número que ainda não tem conta não recebe código. Crie a conta primeiro, leva um minuto.', criar: 'Criar a conta' },
     senha: {
       criar: 'Crie uma senha', criar_sub: 'Nas próximas vezes você entra direto com ela, sem esperar o código.', nova: 'Senha nova', atual: 'Senha atual', ver: 'Mostrar', esconder: 'Esconder', minimo: 'Pelo menos 6 letras ou números.', guardar: 'Guardar senha', depois: 'Agora não', trocar: 'Trocar a senha', guardada: 'Senha guardada',
     },
@@ -109,7 +109,7 @@ window.LC_TEXTOS = {
     por: { hora: 'por hora', dia: 'por día', semana: 'por semana', mes: 'por mes', visita: 'por visita', pe_quadrado: 'por pie cuadrado', pe_linear: 'por pie lineal', comodo: 'por cuarto', unidade: 'cada uno' },
     entrar: {
       titulo: 'Entrar a tu central', sub: 'Todos tus documentos, con el número que usas en WhatsApp.',
-      numero: 'Número de WhatsApp', numero_ou_email: 'Número de WhatsApp o correo', fora: 'Si el número no es de Estados Unidos, empieza con + y el código del país.', senha: 'Contraseña', entrar: 'Entrar', pedir: 'Recibir código por WhatsApp', tenho: 'Entrar con la contraseña', esqueci: '¿Olvidaste la contraseña, o todavía no creaste una? Recibe un código',
+      numero: 'Número de WhatsApp', numero_ou_email: 'Número de WhatsApp o correo', fora: 'Si el número no es de Estados Unidos, empieza con + y el código del país.', senha: 'Contraseña', entrar: 'Entrar', pedir: 'Recibir un código', tenho: 'Entrar con la contraseña', esqueci: '¿Olvidaste la contraseña, o todavía no creaste una? Recibe un código',
       nova: '¿Es tu primera vez aquí?', criar: 'Crea tu cuenta', procura: '¿Necesitas un trabajo?', procurar: 'Busca una empresa',
     },
     criar: {
@@ -124,7 +124,7 @@ window.LC_TEXTOS = {
       chegou: 'El mensaje llegó', chegou_sub: 'La respuesta fue al WhatsApp terminado en {final}. Toca el enlace, o escribe aquí el código de 6 números.', seguir: 'Continuar', de_novo: '¿El código venció? Envía el mensaje otra vez',
       pagina: 'Abriendo la página de pago', entrando: 'Entrando a tu central',
     },
-    codigo: { titulo: 'Escribe el código', sub: 'Si el número {numero} ya tiene cuenta, el código llega a su WhatsApp en instantes.', campo: 'Código de 6 números', trocar: 'Cambiar el número', de_novo: 'Mandar otro código', espera: 'Mandar otro código en {s} segundos', sem_conta: '¿El código no llegó? Un número que todavía no tiene cuenta no recibe código. Crea la cuenta primero, toma un minuto.', criar: 'Crear la cuenta' },
+    codigo: { titulo: 'Escribe el código', sub: 'Si el número {numero} ya tiene cuenta, el código llega a su WhatsApp en instantes.', sub_ambos: 'Si el número {numero} ya tiene cuenta, el código llega en instantes a su WhatsApp y al correo de la cuenta. Revisa también el spam.', sub_email: 'El WhatsApp del sistema no está funcionando ahora. Si el número {numero} ya tiene cuenta con un correo registrado, el código llega a ese correo en instantes. Revisa también el spam.', sub_endereco: 'Si {numero} es el correo de un acceso, el código llega ahí en instantes. Revisa también el spam. Si haces presupuestos por WhatsApp, vuelve y escribe ese número.', campo: 'Código de 6 números', trocar: 'Volver y corregir', de_novo: 'Mandar otro código', espera: 'Mandar otro código en {s} segundos', sem_conta: '¿El código no llegó? Un número que todavía no tiene cuenta no recibe código. Crea la cuenta primero, toma un minuto.', criar: 'Crear la cuenta' },
     senha: {
       criar: 'Crea una contraseña', criar_sub: 'Las próximas veces entras directo con ella, sin esperar el código.', nova: 'Contraseña nueva', atual: 'Contraseña actual', ver: 'Mostrar', esconder: 'Ocultar', minimo: 'Al menos 6 letras o números.', guardar: 'Guardar contraseña', depois: 'Ahora no', trocar: 'Cambiar la contraseña', guardada: 'Contraseña guardada',
     },
@@ -203,7 +203,7 @@ window.LC_TEXTOS = {
     por: { hora: 'per hour', dia: 'per day', semana: 'per week', mes: 'per month', visita: 'per visit', pe_quadrado: 'per sq ft', pe_linear: 'per linear ft', comodo: 'per room', unidade: 'each' },
     entrar: {
       titulo: 'Sign in to your dashboard', sub: 'Every document you have sent, with the number you use on WhatsApp.',
-      numero: 'WhatsApp number', numero_ou_email: 'WhatsApp number or email', fora: 'For a number outside the United States, start with + and the country code.', senha: 'Password', entrar: 'Sign in', pedir: 'Get a code on WhatsApp', tenho: 'Sign in with a password', esqueci: 'Forgot your password, or never set one? Get a code',
+      numero: 'WhatsApp number', numero_ou_email: 'WhatsApp number or email', fora: 'For a number outside the United States, start with + and the country code.', senha: 'Password', entrar: 'Sign in', pedir: 'Get a code', tenho: 'Sign in with a password', esqueci: 'Forgot your password, or never set one? Get a code',
       nova: 'First time here?', criar: 'Create your account', procura: 'Need work done?', procurar: 'Find a company',
     },
     criar: {
@@ -218,7 +218,7 @@ window.LC_TEXTOS = {
       chegou: 'The message arrived', chegou_sub: 'The reply went to the WhatsApp ending in {final}. Tap the link in it, or type the 6-digit code here.', seguir: 'Continue', de_novo: 'Code expired? Send the message again',
       pagina: 'Opening the payment page', entrando: 'Signing you in',
     },
-    codigo: { titulo: 'Enter the code', sub: 'If the number {numero} already has an account, the code reaches its WhatsApp in a moment.', campo: '6-digit code', trocar: 'Change the number', de_novo: 'Send another code', espera: 'Send another code in {s} seconds', sem_conta: 'No code yet? A number with no account does not get one. Create the account first, it takes a minute.', criar: 'Create the account' },
+    codigo: { titulo: 'Enter the code', sub: 'If the number {numero} already has an account, the code reaches its WhatsApp in a moment.', sub_ambos: 'If the number {numero} already has an account, the code arrives in a moment on its WhatsApp and at the account email. Check the spam folder too.', sub_email: 'Our WhatsApp is down right now. If the number {numero} already has an account with an email on file, the code arrives at that email in a moment. Check the spam folder too.', sub_endereco: 'If {numero} is the email of a login, the code arrives there in a moment. Check the spam folder too. If you make estimates on WhatsApp, go back and enter that number.', campo: '6-digit code', trocar: 'Go back and fix it', de_novo: 'Send another code', espera: 'Send another code in {s} seconds', sem_conta: 'No code yet? A number with no account does not get one. Create the account first, it takes a minute.', criar: 'Create the account' },
     senha: {
       criar: 'Create a password', criar_sub: 'Next time you sign in with it, with no code to wait for.', nova: 'New password', atual: 'Current password', ver: 'Show', esconder: 'Hide', minimo: 'At least 6 letters or numbers.', guardar: 'Save password', depois: 'Not now', trocar: 'Change password', guardada: 'Password saved',
     },
