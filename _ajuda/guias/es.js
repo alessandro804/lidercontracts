@@ -47,7 +47,8 @@ El texto se arma con ayuda de inteligencia artificial, que puede equivocarse. Po
 - ((1)) El plan. En el **Gratis** sale un documento de cada tipo, con marca de agua.
 - ((2)) Tu nombre completo, que firma los contratos.
 - ((3)) El nombre de la empresa. Si todavía no tienes una, déjalo en blanco: los documentos salen a tu nombre.
-- ((4)) El botón que abre WhatsApp.
+- ((4)) Tu correo, si quieres recibir los avisos del plan y de la seguridad de la cuenta.
+- ((5)) El botón que abre WhatsApp.
 
 ## Confirmar en WhatsApp
 WhatsApp se abre con un mensaje ya escrito. **Envíalo sin cambiar nada**, porque así el sistema reconoce tu registro. La respuesta trae un enlace que entra directo a la central, y un código de 6 números para quien tiene la página abierta en la computadora. Los dos valen por 15 minutos.
@@ -124,6 +125,11 @@ Completa también la dirección de la empresa. La ley la pide en el aviso de can
 Completa solo las que aceptas. El cliente ve cada una en el invoice, con un botón para copiar.
 
 ! Nunca escribas el número de tu cuenta de banco. Zelle, con teléfono o correo, resuelve sin exponer la cuenta.
+
+## Los avisos por correo
+[img acesso] El correo de los avisos, en Mi negocio
+
+En {negocio.parte.acesso}, escribe el correo donde quieres enterarte del vencimiento del plan, del pago, del límite de documentos y de la seguridad de la cuenta. Tu cliente nunca ve ese correo. Para dejar de recibirlos, desmarca {negocio.campo.avisos}.
 `, ['orcamento', 'invoice', 'publica']],
     suporte: ['comecar', 'hablar-con-soporte', 'Cómo hablar con soporte', 'Hablar con soporte', 'Una persona responde por WhatsApp o por correo.', `
 ## Por dónde escribir
@@ -547,7 +553,7 @@ Después, cancelar evita el próximo cobro, y el período en curso no se devuelv
 ## Crear la contraseña
 En la primera entrada, la central ofrece crear una. Si lo dejaste para después, abre {abas.negocio} y baja hasta {negocio.parte.acesso}. Usa al menos 6 letras o números.
 
-[img acesso] La contraseña y la salida, en Mi negocio
+[img acesso] La contraseña, la salida y el correo de los avisos, en Mi negocio
 
 ## Olvidé la contraseña
 1. En la pantalla para entrar, pide el código por WhatsApp.

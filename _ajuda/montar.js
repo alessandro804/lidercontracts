@@ -6,13 +6,15 @@
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const RAIZ = path.join(__dirname, '..'), SITE = 'https://lidercontracts.com', DIA = '2026-12-30';
+// o guia que mudou depois leva o dia dele: pagina, dados para o Google e sitemap
+const MUDOU = { criar: '2026-12-31', negocio: '2026-12-31', senha: '2026-12-31' };
 const G = { pt: require('./guias/pt'), en: require('./guias/en'), es: require('./guias/es') }, LINGUAS = ['pt', 'en', 'es'];
 const conversas = require('./conversas.json');
 const janela = {}; new Function('window', fs.readFileSync(path.join(RAIZ, 'app', 'textos.js'), 'utf8'))(janela);
 const h = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const erros = [], digital = (f) => crypto.createHash('sha256').update(fs.readFileSync(path.join(RAIZ, f))).digest('hex').slice(0, 10);
 const slug = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const dia = (l) => new Intl.DateTimeFormat({ pt: 'pt-BR', en: 'en-US', es: 'es-US' }[l], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(DIA + 'T00:00:00Z'));
+const dia = (l, id) => new Intl.DateTimeFormat({ pt: 'pt-BR', en: 'en-US', es: 'es-US' }[l], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date((MUDOU[id] || DIA) + 'T00:00:00Z'));
 
 const TRACOS = {
   comecar: 'M5 21V4M5 4h13l-3 4 3 4H5', documentos: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8ZM14 3v5h5M9 13h6M9 17h4', cliente: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0', receber: 'M3 7h18v11H3ZM3 11h18M7 15h3',
@@ -97,7 +99,7 @@ function pagina(l, { id, tipo, titulo, desc, miolo, dados, dentro }) {
   const alt = LINGUAS.map((x) => `<link rel="alternate" hreflang="${G[x].lang}" href="${u(x)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${u('en')}">`;
   const s = `<!DOCTYPE html><html lang="${g.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(titulo)} | Lider Contracts</title><meta name="description" content="${h(desc)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="${url}">${alt}<meta property="og:type" content="article"><meta property="og:url" content="${url}"><meta property="og:title" content="${h(titulo)}"><meta property="og:description" content="${h(desc)}"><meta property="og:site_name" content="Lider Contracts"><meta property="og:image" content="${SITE}/assets/compartilhar-${l}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/favicon.png"><meta name="theme-color" content="${dentro ? '#fafaf9' : '#0a0809'}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">${P.css}<link rel="stylesheet" href="/assets/ajuda.css?v=${digital('assets/ajuda.css')}"><script type="application/ld+json">${JSON.stringify(dados).replace(/</g, '\\u003c')}</script></head><body class="aj${dentro ? '' : ' aj-entrada'}" data-busca="/assets/ajuda/busca-${l}.json?v=${indices[l]}" data-nada="${h(g.tela.nada)}" data-copiado="${h(g.tela.copiado)}" data-fechar="${h(g.tela.fechar)}">${trocarLinguas(P.topo, id, tipo)}${miolo}${trocarLinguas(P.pe, id, tipo)}${P.casa}<script src="/assets/ajuda.js?v=${digital('assets/ajuda.js')}" defer="defer"></script>${P.medir}</body></html>\n`;
   const pasta = path.join(RAIZ, url.slice(SITE.length)); fs.mkdirSync(pasta, { recursive: true }); fs.writeFileSync(path.join(pasta, 'index.html'), s);
-  paginas.push({ l, chave: tipo + ':' + (id || ''), url, u });
+  paginas.push({ l, id, chave: tipo + ':' + (id || ''), url, u });
 }
 const trilha = (l, itens) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: itens.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + item })) });
 const cardDe = (l, id) => `<a class="aj-carta" href="${urlDe(l, id)}"><b>${h(G[l].guias[id][2])}</b><span>${h(G[l].guias[id][4])}</span>${icone('seta')}</a>`;
@@ -124,16 +126,16 @@ for (const l of LINGUAS) {
   for (const id of Object.keys(g.guias)) {
     const [a, , titulo, , desc, , veja] = g.guias[id], c = feitos[l][id], ind = c.indice.map(([s, t]) => `<a href="#${s}">${linha(t, l, id)}</a>`).join(''), url = SITE + urlDe(l, id);
     if (c.indice.length < 2 || !desc || desc.length > 175) erros.push(l + '/' + id + ': indice ou descricao ' + desc.length);
-    const dados = [trilha(l, [[T.ajuda, urlDe(l)], [g.assuntos[a][1], assuntoUrl(l, a)], [titulo, urlDe(l, id)]]), { '@context': 'https://schema.org', '@type': 'TechArticle', headline: titulo, description: desc, inLanguage: g.lang, dateModified: DIA, mainEntityOfPage: url, publisher: { '@id': SITE + '/#organizacao' } }];
+    const dados = [trilha(l, [[T.ajuda, urlDe(l)], [g.assuntos[a][1], assuntoUrl(l, a)], [titulo, urlDe(l, id)]]), { '@context': 'https://schema.org', '@type': 'TechArticle', headline: titulo, description: desc, inLanguage: g.lang, dateModified: MUDOU[id] || DIA, mainEntityOfPage: url, publisher: { '@id': SITE + '/#organizacao' } }];
     if (c.faq.length) dados.push({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: g.lang, mainEntity: c.faq.map(([p, r]) => ({ '@type': 'Question', name: p.replace(/&quot;/g, '"'), acceptedAnswer: { '@type': 'Answer', text: r.replace(/&quot;/g, '"') } })) });
-    pagina(l, { id, tipo: 'guia', dentro: true, titulo, desc, dados, miolo: `<main class="wrap grade">${menu(l, a, id)}<article>${busca(l)}<nav class="trilha"><a href="${urlDe(l)}">${h(T.ajuda)}</a><a href="${assuntoUrl(l, a)}">${h(g.assuntos[a][1])}</a></nav><h1>${h(titulo)}</h1><p class="aj-desc">${h(desc)}</p><div class="aj-meta"><span>${h(T.atualizado.replace('{data}', dia(l)))}</span><button type="button" id="copiar">${icone('elo')}<span>${h(T.copiar)}</span></button></div><details class="indice-cel"><summary>${h(T.nesta)}${icone('abre')}</summary><nav>${ind}</nav></details><div class="texto">${c.html}</div><section class="veja"><h2>${h(T.veja)}</h2><div class="cartas">${veja.map((x) => cardDe(l, x)).join('')}</div></section>${socorro(l)}</article><aside class="indice"><nav aria-label="${h(T.nesta)}"><b>${h(T.nesta)}</b>${ind}</nav><a class="testar" href="/app/?criar=gratis&amp;lang=${g.app}" rel="nofollow"><b>${h(T.testar)}</b><span>${h(T.testar_sub)}</span></a></aside></main>` });
+    pagina(l, { id, tipo: 'guia', dentro: true, titulo, desc, dados, miolo: `<main class="wrap grade">${menu(l, a, id)}<article>${busca(l)}<nav class="trilha"><a href="${urlDe(l)}">${h(T.ajuda)}</a><a href="${assuntoUrl(l, a)}">${h(g.assuntos[a][1])}</a></nav><h1>${h(titulo)}</h1><p class="aj-desc">${h(desc)}</p><div class="aj-meta"><span>${h(T.atualizado.replace('{data}', dia(l, id)))}</span><button type="button" id="copiar">${icone('elo')}<span>${h(T.copiar)}</span></button></div><details class="indice-cel"><summary>${h(T.nesta)}${icone('abre')}</summary><nav>${ind}</nav></details><div class="texto">${c.html}</div><section class="veja"><h2>${h(T.veja)}</h2><div class="cartas">${veja.map((x) => cardDe(l, x)).join('')}</div></section>${socorro(l)}</article><aside class="indice"><nav aria-label="${h(T.nesta)}"><b>${h(T.nesta)}</b>${ind}</nav><a class="testar" href="/app/?criar=gratis&amp;lang=${g.app}" rel="nofollow"><b>${h(T.testar)}</b><span>${h(T.testar_sub)}</span></a></aside></main>` });
   }
 }
 
 // ── o sitemap e o link nas outras paginas ──────────────────────────────────
 const mapa = path.join(RAIZ, 'sitemap.xml'), M = '  <!-- ajuda -->\n';
 let xml = fs.readFileSync(mapa, 'utf8').split(M)[0].replace('</urlset>', '').trimEnd() + '\n';
-fs.writeFileSync(mapa, xml + M + paginas.map((p) => `  <url>\n    <loc>${p.url}</loc>\n    <lastmod>${DIA}</lastmod>\n${LINGUAS.map((x) => `    <xhtml:link rel="alternate" hreflang="${G[x].lang}" href="${p.u(x)}"/>`).join('\n')}\n  </url>\n`).join('') + '</urlset>\n');
+fs.writeFileSync(mapa, xml + M + paginas.map((p) => `  <url>\n    <loc>${p.url}</loc>\n    <lastmod>${MUDOU[p.id] || DIA}</lastmod>\n${LINGUAS.map((x) => `    <xhtml:link rel="alternate" hreflang="${G[x].lang}" href="${p.u(x)}"/>`).join('\n')}\n  </url>\n`).join('') + '</urlset>\n');
 let tocadas = 0;
 (function andar(d) {
   for (const f of fs.readdirSync(d, { withFileTypes: true })) {

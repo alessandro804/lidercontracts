@@ -9,7 +9,7 @@ const SAI = path.join(__dirname, '..', 'assets', 'ajuda'), TMP = fs.mkdtempSync(
 const SIGN = 'https://sign.lidercontracts.com/', APP = 'https://lidercontracts.com/app/';
 const ex = (onde) => APP + '?exemplo&lang={l}' + onde, campo = (c) => `.campo:has(#c-${c})`;
 const CENTRAL = {
-  criar: { url: APP + '?criar&lang={l}', corte: ['form.criar'], marcas: [['.opcoes .chave', 'd'], ['#cria-nome', 'd'], ['#cria-empresa', 'd'], ['#confirmar', 'd']] },
+  criar: { url: APP + '?criar&lang={l}', corte: ['form.criar'], marcas: [['.opcoes .chave', 'd'], ['#cria-nome', 'd'], ['#cria-empresa', 'd'], ['#cria-email', 'd'], ['#confirmar', 'd']] },
   entrar: { url: APP + '?lang={l}', corte: ['.porta-lado h1', '.porta-lado .botao.leve'], marcas: [['.porta-lado input', 'd'], ['.porta-lado .botao', 'd'], ['.porta-lado .elo', 'c'], ['.porta-lado .botao.leve, .porta-pe .botao, .porta-lado a.botao', 'd']] },
   codigo: { url: APP + '?lang={l}', faz: async (p) => { await p.route('**/central/codigo*', (r) => r.fulfill({ json: { ok: true }, headers: { 'access-control-allow-origin': 'https://lidercontracts.com', 'access-control-allow-credentials': 'true' } })); await p.fill('.porta-lado input', '(407) 555-0101'); await p.click('.porta-lado .botao'); await p.waitForTimeout(900); }, corte: ['.porta-lado h1', '.porta-lado form'] },
   inicio: { url: ex(''), corte: ['.titulo', '.uso'], marcas: [['.ultimo img', 'd'], ['.uso > :nth-child(1)', 'd'], ['.uso > :nth-child(2)', 'd'], ['.uso > :nth-child(4)', 'd']] },
@@ -42,7 +42,11 @@ const CLIENTE = {
 };
 const so = process.argv.slice(2), quero = (n) => !so.length || so.includes(n);
 async function tirar(c, nome, x, l) {
-  const p = await c.newPage();
+  const p = await c.newPage(), CORS = { 'access-control-allow-origin': 'https://lidercontracts.com', 'access-control-allow-credentials': 'true' };
+  // ★★★ a tela e a de verdade; so a resposta e de mentira. O cadastro nao pode gastar codigo a cada foto nem
+  //   depender de o WhatsApp estar conectado, e a conta de exemplo nao tem o e-mail dos avisos
+  await p.route('**/central/criar', (r) => r.fulfill({ headers: CORS, json: { ok: true, codigo: 'EXEMPLO', whatsapp: '10000000000', mensagens: { pt: '', es: '', en: '' }, a_mostra: { pt: '', es: '', en: '' }, curtos: { pt: '#', es: '#', en: '#' }, ligado: true, por_email: true, precos: [['plus', 'mensal', 900], ['plus', 'anual', 4800], ['pro', 'mensal', 2300], ['pro', 'anual', 21600]].map(([plano, ciclo, centavos]) => ({ plano, ciclo, centavos })) } }));
+  await p.route('**/central/exemplo*', async (r) => { const y = await (await r.fetch()).json(); Object.assign(y.negocio, { por_email: true }); Object.assign(y.negocio.campos, { aviso_email: '', avisos: 'sim' }); y.negocio.padrao.aviso_email = y.negocio.campos.email; await r.fulfill({ headers: CORS, json: y }); });
   await p.setViewportSize({ width: 400, height: x.tela ? 780 : /negocio/.test(x.url) ? 6600 : 2600 });
   await p.goto(x.url.replace('{l}', l), { waitUntil: 'load' });
   await p.waitForTimeout(x.espera || 2200);
