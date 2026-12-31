@@ -181,7 +181,7 @@ ${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo
     aberto = () => telaDoCodigo();
     moldura(`<form data-faz="conferir" novalidate><h1 tabindex="-1">${h(c.titulo)}</h1><p class="sub">${por(c['sub_' + entrada.por] || c.sub, { numero: entrada.numero })}</p>${caixa(motivo)}
 <label class="campo" for="codigo"><span>${h(c.campo)}</span><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" required></label>
-<button class="botao largo" type="submit">${h(t.entrar.entrar)}</button><button type="button" class="elo" id="de-novo" data-faz="pedir">${h(c.de_novo)}</button><button type="button" class="elo" data-faz="trocar">${h(c.trocar)}</button>${primeiraVez(c.sem_conta, c.criar)}${daAjuda('elo', t.ajuda.codigo_nome, t.ajuda.codigo)}</form>`, false);
+<button class="botao largo" type="submit">${h(t.entrar.entrar)}</button><button type="button" class="elo" id="de-novo" data-faz="pedir">${h(c.de_novo)}</button><button type="button" class="elo" data-faz="trocar">${h(c.trocar)}</button>${entrada.por === 'endereco' ? `<p class="porta-pe">${h(c.sem_endereco)}</p>` : primeiraVez(c.sem_conta, c.criar)}${daAjuda('elo', t.ajuda.codigo_nome, t.ajuda.codigo)}</form>`, false);
     contar(); focar('codigo', true);
   }
   function contar() {
