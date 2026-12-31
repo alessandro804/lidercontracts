@@ -47,7 +47,8 @@ O texto é montado com a ajuda de inteligência artificial, que pode errar. Por 
 - ((1)) O plano. No **Grátis** sai um documento de cada tipo, com marca d’água.
 - ((2)) O seu nome completo, que assina os contratos.
 - ((3)) O nome da empresa. Se ainda não tem uma, deixe em branco: os documentos saem no seu nome.
-- ((4)) O botão que abre o WhatsApp.
+- ((4)) O seu e-mail, se quiser receber os avisos do plano e da segurança da conta.
+- ((5)) O botão que abre o WhatsApp.
 
 ## Confirmar no WhatsApp
 O WhatsApp abre com uma mensagem já escrita. **Envie sem mudar nada**, porque é por ela que o sistema reconhece o seu cadastro. A resposta traz um link que entra direto na central, e um código de 6 números para quem está com a página aberta no computador. Os dois valem por 15 minutos.
@@ -124,6 +125,11 @@ Preencha também o endereço da empresa. A lei pede ele no aviso de cancelamento
 Preencha só as que você aceita. O cliente vê cada uma na invoice, com um botão de copiar.
 
 ! Nunca escreva o número da sua conta bancária. O Zelle, com telefone ou e-mail, resolve sem expor a conta.
+
+## Os avisos por e-mail
+[img acesso] O e-mail dos avisos, em Meu negócio
+
+Em {negocio.parte.acesso}, escreva o e-mail em que você quer saber do vencimento do plano, do pagamento, do limite de documentos e da segurança da conta. O seu cliente nunca vê esse e-mail. Para parar de receber, desmarque {negocio.campo.avisos}.
 `, ['orcamento', 'invoice', 'publica']],
     suporte: ['comecar', 'falar-com-o-suporte', 'Como falar com o suporte', 'Falar com o suporte', 'Uma pessoa responde pelo WhatsApp ou por e-mail.', `
 ## Por onde falar
@@ -547,7 +553,7 @@ Depois disso, cancelar impede a próxima cobrança, e o período em andamento n�
 ## Criar a senha
 Na primeira entrada, a central oferece criar uma. Se você deixou para depois, abra {abas.negocio} e desça até {negocio.parte.acesso}. Use pelo menos 6 letras ou números.
 
-[img acesso] A senha e a saída, em Meu negócio
+[img acesso] A senha, a saída e o e-mail dos avisos, em Meu negócio
 
 ## Esqueci a senha
 1. Na tela de entrar, peça o código no WhatsApp.

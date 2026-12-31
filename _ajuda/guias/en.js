@@ -47,7 +47,8 @@ The text is put together with artificial intelligence, which can make mistakes. 
 - ((1)) The plan. On **Free** you get one document of each type, with a watermark.
 - ((2)) Your full name, which signs the contracts.
 - ((3)) The company name. If you do not have one yet, leave it blank: documents go out under your name.
-- ((4)) The button that opens WhatsApp.
+- ((4)) Your email, if you want the notices about your plan and account security.
+- ((5)) The button that opens WhatsApp.
 
 ## Confirm on WhatsApp
 WhatsApp opens with a message already written. **Send it without changing anything**, because that is how the system recognizes your sign-up. The reply brings a link that takes you straight to your dashboard, and a 6-digit code if you have the page open on a computer. Both are good for 15 minutes.
@@ -124,6 +125,11 @@ Fill in the company address too. The law asks for it on the cancellation notice 
 Fill in only the ones you take. The client sees each one on the invoice, with a copy button.
 
 ! Never write your bank account number. Zelle, with a phone or email, does the job without exposing the account.
+
+## Notices by email
+[img acesso] The email for notices, in My business
+
+Under {negocio.parte.acesso}, write the email where you want to hear about plan renewal, payments, document limits and account security. Your client never sees this email. To stop getting them, uncheck {negocio.campo.avisos}.
 `, ['orcamento', 'invoice', 'publica']],
     suporte: ['comecar', 'contact-support', 'How to contact support', 'Contact support', 'A person answers on WhatsApp or by email.', `
 ## Where to write
@@ -547,7 +553,7 @@ After that, canceling stops the next charge, and the current period is not refun
 ## Create a password
 The first time you sign in, the dashboard offers to create one. If you left it for later, open {abas.negocio} and scroll down to {negocio.parte.acesso}. Use at least 6 letters or numbers.
 
-[img acesso] Password and sign out, in My business
+[img acesso] Password, sign out and the email for notices, in My business
 
 ## I forgot my password
 1. On the sign-in screen, ask for a code on WhatsApp.
