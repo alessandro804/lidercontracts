@@ -173,7 +173,7 @@
 <label class="campo" for="numero"><span>${h(c ? e.numero_ou_email : e.numero)}</span><input class="entrada" id="numero" ${c ? 'type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="200"' : 'type="tel" inputmode="tel" autocomplete="tel" maxlength="30"'} placeholder="(407) 555-0101" value="${h(entrada.numero)}" required><span class="dica">${h(e.fora)}</span></label>
 ${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo" type="submit">${h(c ? e.entrar : e.pedir)}</button>
 <button type="button" class="elo" data-faz="${c ? 'esqueceu' : 'com-senha'}">${h(c ? e.esqueci : e.tenho)}</button>${primeiraVez(e.nova, e.criar)}${noApp ? `<p class="porta-pe">${h(t.entrar.procura)} <a class="elo" href="${SIGN}/pro/">${h(t.entrar.procurar)}</a></p>` : ''}</form>`, false);
-    if (motivo !== 'entrar') focar(c && entrada.numero && motivo !== 'numero' ? 'senha' : 'numero', !!motivo);
+    if (motivo !== 'entrar') focar(c && entrada.numero && !['numero', 'email', 'sem_conta', 'entra_pelo_numero'].includes(motivo) ? 'senha' : 'numero', !!motivo);
   }
   const guardarNumero = () => { const n = el('numero'); if (n) entrada.numero = n.value.trim(); };
   function telaDoCodigo(motivo) {
@@ -181,7 +181,7 @@ ${c ? olho('senha', e.senha, 'current-password') : ''}<button class="botao largo
     aberto = () => telaDoCodigo();
     moldura(`<form data-faz="conferir" novalidate><h1 tabindex="-1">${h(c.titulo)}</h1><p class="sub">${por(c['sub_' + entrada.por] || c.sub, { numero: entrada.numero })}</p>${caixa(motivo)}
 <label class="campo" for="codigo"><span>${h(c.campo)}</span><input class="entrada codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" required></label>
-<button class="botao largo" type="submit">${h(t.entrar.entrar)}</button><button type="button" class="elo" id="de-novo" data-faz="pedir">${h(c.de_novo)}</button><button type="button" class="elo" data-faz="trocar">${h(c.trocar)}</button>${entrada.por === 'endereco' ? `<p class="porta-pe">${h(c.sem_endereco)}</p>` : primeiraVez(c.sem_conta, c.criar)}${daAjuda('elo', t.ajuda.codigo_nome, t.ajuda.codigo)}</form>`, false);
+<button class="botao largo" type="submit">${h(t.entrar.entrar)}</button><button type="button" class="elo" id="de-novo" data-faz="pedir">${h(c.de_novo)}</button><button type="button" class="elo" data-faz="trocar">${h(c.trocar)}</button>${entrada.por === 'endereco' ? '' : primeiraVez(c.sem_conta, c.criar)}${daAjuda('elo', t.ajuda.codigo_nome, t.ajuda.codigo)}</form>`, false);
     contar(); focar('codigo', true);
   }
   function contar() {
@@ -319,7 +319,7 @@ ${cria.por_email ? `<label class="campo${motivo === 'email' ? ' ruim' : ''}" for
     pedir: async () => {
       guardarNumero();
       const r = await pedir('codigo', { telefone: entrada.numero });
-      if (!r.ok) return el('codigo') ? telaDoCodigo(r.motivo) : telaDeEntrar(r.motivo);
+      if (!r.ok) return el('codigo') && r.motivo !== 'sem_conta' ? telaDoCodigo(r.motivo) : telaDeEntrar(r.motivo);
       entrada.pode_mandar_em = Date.now() + 60000; entrada.por = r.por;
       return telaDoCodigo();
     },
