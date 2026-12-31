@@ -127,9 +127,9 @@ Preencha só as que você aceita. O cliente vê cada uma na invoice, com um bot�
 ! Nunca escreva o número da sua conta bancária. O Zelle, com telefone ou e-mail, resolve sem expor a conta.
 
 ## Os avisos por e-mail
-[img acesso] O e-mail dos avisos, em Meu negócio
+[img acesso] O e-mail dos avisos, em Meu perfil
 
-Em {negocio.parte.acesso}, escreva o e-mail em que você quer saber do vencimento do plano, do pagamento, do limite de documentos e da segurança da conta. O seu cliente nunca vê esse e-mail. Para parar de receber, desmarque {negocio.campo.avisos}.
+Toque no botão com o desenho de uma pessoa, que abre {perfil.titulo}. Em {perfil.dados}, escreva o e-mail em que você quer saber do vencimento do plano, do pagamento, do limite de documentos e da segurança da conta. O seu cliente nunca vê esse e-mail. Para parar de receber, desmarque {negocio.campo.avisos}.
 `, ['orcamento', 'invoice', 'publica']],
     suporte: ['comecar', 'falar-com-o-suporte', 'Como falar com o suporte', 'Falar com o suporte', 'Uma pessoa responde pelo WhatsApp ou por e-mail.', `
 ## Por onde falar
@@ -551,31 +551,31 @@ Depois disso, cancelar impede a próxima cobrança, e o período em andamento n�
 `, ['planos', 'encerrar', 'suporte']],
     senha: ['conta', 'senha', 'Como criar ou trocar a senha', 'Senha', 'Com senha você entra direto, sem esperar o código. Se esquecer, o código do WhatsApp continua valendo.', `
 ## Criar a senha
-Na primeira entrada, a central oferece criar uma. Se você deixou para depois, abra {abas.negocio} e desça até {negocio.parte.acesso}. Use pelo menos 6 letras ou números.
+Na primeira entrada, a central oferece criar uma. Se você deixou para depois, toque no botão com o desenho de uma pessoa, que abre {perfil.titulo}, e desça até {negocio.parte.acesso}. Use pelo menos 6 letras ou números.
 
-[img acesso] A senha, a saída e o e-mail dos avisos, em Meu negócio
+[img acesso] A saída, o e-mail dos avisos e a senha, em Meu perfil
 
 ## Esqueci a senha
 1. Na tela de entrar, peça o código no WhatsApp.
 2. Entre com o código.
-3. Crie outra senha em {abas.negocio}.
+3. Crie outra senha em {perfil.titulo}.
 
 ! Não use o seu telefone nem 123456. A central recusa senha fácil de adivinhar.
 
 ## Dúvidas comuns
 ? A senha ficou trancada | Depois de muitas tentativas erradas, espere 15 minutos ou entre com um código.
-? Usei um computador que não é meu | Toque em {negocio.sair} antes de ir embora.
+? Usei um computador que não é meu | Abra {perfil.titulo} e toque em {perfil.sair} antes de ir embora.
 `, ['entrar', 'codigo', 'negocio']],
     encerrar: ['conta', 'encerrar-a-conta', 'Como encerrar a conta e apagar os dados', 'Encerrar a conta', 'Você tem 30 dias para voltar atrás. Depois disso, tudo é apagado.', `
 ## Antes de encerrar
 Baixe os documentos que quiser guardar. Quando os dados são apagados, os links que estão com os seus clientes deixam de abrir.
 
 ## Encerrar
-Pela **central**: abra {abas.negocio}, desça até o fim e toque em {negocio.fim.titulo}.
+Pela **central**: abra {perfil.titulo}, desça até o fim e toque em {negocio.fim.titulo}.
 
 Pelo **WhatsApp**: escreva **encerrar conta** e responda **1**.
 
-[img encerrar] O encerramento, no fim de Meu negócio
+[img encerrar] O encerramento, no fim de Meu perfil
 
 A central e os lembretes param na hora. Se houver um plano pago, ele para junto, e o que falta dele não é devolvido.
 

@@ -127,9 +127,9 @@ Fill in only the ones you take. The client sees each one on the invoice, with a 
 ! Never write your bank account number. Zelle, with a phone or email, does the job without exposing the account.
 
 ## Notices by email
-[img acesso] The email for notices, in My business
+[img acesso] The email for notices, in My profile
 
-Under {negocio.parte.acesso}, write the email where you want to hear about plan renewal, payments, document limits and account security. Your client never sees this email. To stop getting them, uncheck {negocio.campo.avisos}.
+Tap the button with a person on it, which opens {perfil.titulo}. Under {perfil.dados}, write the email where you want to hear about plan renewal, payments, document limits and account security. Your client never sees this email. To stop getting them, uncheck {negocio.campo.avisos}.
 `, ['orcamento', 'invoice', 'publica']],
     suporte: ['comecar', 'contact-support', 'How to contact support', 'Contact support', 'A person answers on WhatsApp or by email.', `
 ## Where to write
@@ -551,31 +551,31 @@ After that, canceling stops the next charge, and the current period is not refun
 `, ['planos', 'encerrar', 'suporte']],
     senha: ['conta', 'password', 'How to create or change your password', 'Password', 'With a password you sign in right away, with no code to wait for. If you forget it, the WhatsApp code still works.', `
 ## Create a password
-The first time you sign in, the dashboard offers to create one. If you left it for later, open {abas.negocio} and scroll down to {negocio.parte.acesso}. Use at least 6 letters or numbers.
+The first time you sign in, the dashboard offers to create one. If you left it for later, tap the button with a person on it, which opens {perfil.titulo}, and scroll down to {negocio.parte.acesso}. Use at least 6 letters or numbers.
 
-[img acesso] Password, sign out and the email for notices, in My business
+[img acesso] Sign out, the email for notices and your password, in My profile
 
 ## I forgot my password
 1. On the sign-in screen, ask for a code on WhatsApp.
 2. Sign in with the code.
-3. Create another password in {abas.negocio}.
+3. Create another password in {perfil.titulo}.
 
 ! Do not use your phone number or 123456. The dashboard refuses a password that is easy to guess.
 
 ## Common questions
 ? The password got locked | After many wrong tries, wait 15 minutes or sign in with a code.
-? I used a computer that is not mine | Tap {negocio.sair} before you leave.
+? I used a computer that is not mine | Open {perfil.titulo} and tap {perfil.sair} before you leave.
 `, ['entrar', 'codigo', 'negocio']],
     encerrar: ['conta', 'close-account', 'How to close your account and delete your data', 'Close your account', 'You have 30 days to change your mind. After that, everything is deleted.', `
 ## Before you close it
 Download any documents you want to keep. When the data is deleted, the links your clients have stop opening.
 
 ## Close it
-In the **dashboard**: open {abas.negocio}, scroll to the end and tap {negocio.fim.titulo}.
+In the **dashboard**: open {perfil.titulo}, scroll to the end and tap {negocio.fim.titulo}.
 
 On **WhatsApp**: write **close account** and reply **1**.
 
-[img encerrar] Closing the account, at the end of My business
+[img encerrar] Closing the account, at the end of My profile
 
 The dashboard and the reminders stop right away. If you have a paid plan, it stops too, and the time left on it is not refunded.
 

@@ -127,9 +127,9 @@ Completa solo las que aceptas. El cliente ve cada una en el invoice, con un bot�
 ! Nunca escribas el número de tu cuenta de banco. Zelle, con teléfono o correo, resuelve sin exponer la cuenta.
 
 ## Los avisos por correo
-[img acesso] El correo de los avisos, en Mi negocio
+[img acesso] El correo de los avisos, en Mi perfil
 
-En {negocio.parte.acesso}, escribe el correo donde quieres enterarte del vencimiento del plan, del pago, del límite de documentos y de la seguridad de la cuenta. Tu cliente nunca ve ese correo. Para dejar de recibirlos, desmarca {negocio.campo.avisos}.
+Toca el botón con el dibujo de una persona, que abre {perfil.titulo}. En {perfil.dados}, escribe el correo donde quieres enterarte del vencimiento del plan, del pago, del límite de documentos y de la seguridad de la cuenta. Tu cliente nunca ve ese correo. Para dejar de recibirlos, desmarca {negocio.campo.avisos}.
 `, ['orcamento', 'invoice', 'publica']],
     suporte: ['comecar', 'hablar-con-soporte', 'Cómo hablar con soporte', 'Hablar con soporte', 'Una persona responde por WhatsApp o por correo.', `
 ## Por dónde escribir
@@ -551,31 +551,31 @@ Después, cancelar evita el próximo cobro, y el período en curso no se devuelv
 `, ['planos', 'encerrar', 'suporte']],
     senha: ['conta', 'contrasena', 'Cómo crear o cambiar la contraseña', 'Contraseña', 'Con contraseña entras directo, sin esperar el código. Si la olvidas, el código de WhatsApp sigue funcionando.', `
 ## Crear la contraseña
-En la primera entrada, la central ofrece crear una. Si lo dejaste para después, abre {abas.negocio} y baja hasta {negocio.parte.acesso}. Usa al menos 6 letras o números.
+En la primera entrada, la central ofrece crear una. Si lo dejaste para después, toca el botón con el dibujo de una persona, que abre {perfil.titulo}, y baja hasta {negocio.parte.acesso}. Usa al menos 6 letras o números.
 
-[img acesso] La contraseña, la salida y el correo de los avisos, en Mi negocio
+[img acesso] La salida, el correo de los avisos y la contraseña, en Mi perfil
 
 ## Olvidé la contraseña
 1. En la pantalla para entrar, pide el código por WhatsApp.
 2. Entra con el código.
-3. Crea otra contraseña en {abas.negocio}.
+3. Crea otra contraseña en {perfil.titulo}.
 
 ! No uses tu teléfono ni 123456. La central rechaza una contraseña fácil de adivinar.
 
 ## Preguntas comunes
 ? La contraseña se bloqueó | Después de muchos intentos errados, espera 15 minutos o entra con un código.
-? Usé una computadora que no es mía | Toca {negocio.sair} antes de irte.
+? Usé una computadora que no es mía | Abre {perfil.titulo} y toca {perfil.sair} antes de irte.
 `, ['entrar', 'codigo', 'negocio']],
     encerrar: ['conta', 'cerrar-la-cuenta', 'Cómo cerrar la cuenta y borrar los datos', 'Cerrar la cuenta', 'Tienes 30 días para arrepentirte. Después, todo se borra.', `
 ## Antes de cerrar
 Descarga los documentos que quieras guardar. Cuando los datos se borran, los enlaces que tienen tus clientes dejan de abrir.
 
 ## Cerrar
-En la **central**: abre {abas.negocio}, baja hasta el final y toca {negocio.fim.titulo}.
+En la **central**: abre {perfil.titulo}, baja hasta el final y toca {negocio.fim.titulo}.
 
 Por **WhatsApp**: escribe **cerrar cuenta** y responde **1**.
 
-[img encerrar] El cierre, al final de Mi negocio
+[img encerrar] El cierre, al final de Mi perfil
 
 La central y los recordatorios paran en el momento. Si hay un plan de pago, también para, y lo que falta de él no se devuelve.
 
