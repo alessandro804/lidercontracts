@@ -213,7 +213,7 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
   // ★★★★ O BOTAO E UM LINK DE VERDADE, com o endereco do WhatsApp dentro. Aberto por codigo ele e
   //   barrado dentro do Instagram e do Facebook, que e de onde muita gente chega.
   const [planoPedido, cicloPedido] = String(pede.get('criar') || '').split('-');
-  const cria = { codigo: null, nome: '', empresa: '', final: '', plano: !noApp && ['plus', 'pro'].includes(planoPedido) ? planoPedido : 'gratis', ciclo: cicloPedido === 'mensal' ? 'mensal' : 'anual', escolhendo: !planoPedido };
+  const cria = { codigo: null, nome: '', empresa: '', email: '', final: '', plano: !noApp && ['plus', 'pro'].includes(planoPedido) ? planoPedido : 'gratis', ciclo: cicloPedido === 'mensal' ? 'mensal' : 'anual', escolhendo: !planoPedido };
   const noPc = () => matchMedia('(hover:hover) and (pointer:fine)').matches, comMensagem = () => (noPc() ? cria.curtos[lingua] : zap(cria.whatsapp, cria.mensagens[lingua]));
   const girando = (texto) => `<div class="vazio"><p class="girando" role="status">${h(texto)}</p></div>`;
   async function criarConta() {
@@ -237,24 +237,26 @@ ${olho('nova', s.nova, 'new-password')}<p class="dica">${h(s.minimo)}</p><button
   // ★★★★ quem cria a conta concorda com os Termos, entao eles ficam a um toque, junto do botao. Abrem
   //   em outra aba, para nao apagar o que ja foi escrito
   const aceita = () => { const c = t.criar, elo = (q) => `<a class="elo" href="/app/${c.aceita_paginas[q]}/" target="_blank" rel="noopener">${h(c.aceita_nomes[q])}</a>`; return h(c.aceita).replace(/\{(\w+)\}/g, (_, q) => elo(q)); };
-  const guardarCriar = () => { for (const k of ['nome', 'empresa']) { const x = el('cria-' + k); if (x) cria[k] = x.value.trim(); } };
+  const guardarCriar = () => { for (const k of ['nome', 'empresa', 'email']) { const x = el('cria-' + k); if (x) cria[k] = x.value.trim(); } };
   function telaDeCriar(motivo) {
-    const c = t.criar;
+    const c = t.criar, marcado = (k) => (motivo === k ? ' aria-invalid="true" aria-describedby="cria-errado"' : ''), errado = (k, fala) => (motivo === k ? `<span class="errado" id="cria-errado" role="alert">${h(fala)}</span>` : '');
     tela = 'criar'; aberto = () => { guardarCriar(); telaDeCriar(); };
     moldura(`<form class="criar" data-faz="enter-no-criar" novalidate><h1 tabindex="-1">${h(c.titulo)}</h1><p class="sub">${h(c.sub)}</p>
 ${!cria.ligado || noApp ? '' : cria.escolhendo ? escolher_() : `<div class="opcao escolhida">${linhaDe(cria.plano)}<button type="button" class="elo" data-faz="trocar-plano">${h(c.trocar)}</button></div>`}
-<label class="campo${motivo ? ' ruim' : ''}" for="cria-nome"><span>${h(c.nome)}</span><input class="entrada" id="cria-nome" autocomplete="name" maxlength="80" value="${h(cria.nome)}" required${motivo ? ' aria-invalid="true" aria-describedby="cria-errado"' : ''}><span class="dica">${h(c.nome_dica)}</span>${motivo ? `<span class="errado" id="cria-errado" role="alert">${h(erroDe(motivo))}</span>` : ''}</label>
+<label class="campo${motivo === 'nome' ? ' ruim' : ''}" for="cria-nome"><span>${h(c.nome)}</span><input class="entrada" id="cria-nome" autocomplete="name" maxlength="80" value="${h(cria.nome)}" required${marcado('nome')}><span class="dica">${h(c.nome_dica)}</span>${errado('nome', erroDe('nome'))}</label>
 <label class="campo" for="cria-empresa"><span>${h(c.empresa)}</span><input class="entrada" id="cria-empresa" autocomplete="organization" maxlength="120" value="${h(cria.empresa)}"><span class="dica">${h(c.empresa_dica)}</span></label>
-<div><a class="botao largo" id="confirmar" href="${h(comMensagem())}" target="_blank" rel="noopener" data-confirmar>${icone('zap')}${h(c.confirmar)}</a><p class="dica">${h(c.como)}</p></div>
+${cria.por_email ? `<label class="campo${motivo === 'email' ? ' ruim' : ''}" for="cria-email"><span>${h(c.email)}</span><input class="entrada" id="cria-email" type="email" autocomplete="email" maxlength="120" value="${h(cria.email)}"${marcado('email')}><span class="dica">${h(c.email_dica)}</span>${errado('email', t.erro.campo.aviso_email)}</label>
+` : ''}<div><a class="botao largo" id="confirmar" href="${h(comMensagem())}" target="_blank" rel="noopener" data-confirmar>${icone('zap')}${h(c.confirmar)}</a><p class="dica">${h(c.como)}</p></div>
 <p class="dica" id="renova">${aRenovar()}</p><p class="dica" id="aceita">${aceita()}</p></form>`, [c.ja_tem, location.pathname, t.entrar.entrar]);
-    if (motivo) focar('cria-nome', true);
+    if (motivo) focar('cria-' + motivo, true);
   }
   // devolve se o WhatsApp abre ja neste toque: no computador aparece antes o quadro para a camera
   function confirmar() {
     guardarCriar();
     if (!/\p{L}{2}/u.test(cria.nome)) { telaDeCriar('nome'); return false; }
+    if (cria.email && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(cria.email)) { telaDeCriar('email'); return false; }
     // sai junto com o toque, e nao segura o WhatsApp de abrir
-    fetch(API + '/central/criar/' + cria.codigo, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: cria.nome, empresa: cria.empresa, plano: cria.plano, ciclo: cria.ciclo, idioma: lingua }) }).catch(() => {});
+    fetch(API + '/central/criar/' + cria.codigo, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: cria.nome, empresa: cria.empresa, email: cria.email, plano: cria.plano, ciclo: cria.ciclo, idioma: lingua }) }).catch(() => {});
     setTimeout(telaDeEnviar, noPc() ? 0 : 600);
     return !noPc();
   }
@@ -556,7 +558,7 @@ ${parte('contato', campo('telefone', { tipo: 'tel', auto: 'tel', classe: 'meio',
 ${parte('contrato', campo('responsavel', { teto: 80 }) + campo('sinal_padrao', { modo: 'decimal', classe: 'meio', teto: 8 }) + escolher('garantia', garantias, 'meio') + escolher('seguro', [['', n.nao_dito], ['sim', n.seguro.sim], ['nao', n.seguro.nao]], 'meio') + campo('licenca', { classe: 'meio', teto: 60 }))}
 ${parte('paga', `<p class="dica">${h(n.dica.paga)}</p>` + campo('zelle', { teto: 120 }) + campo('cheque', { classe: 'meio', dentro: c.nome, teto: 80 }) + campo('venmo', { classe: 'meio', dentro: '@', teto: 40 }) + campo('cashapp', { classe: 'meio', dentro: '$', teto: 40 }) + campo('link_cartao', { classe: 'meio', dentro: 'https://', teto: 200 }) + `<label class="marcar" for="c-dinheiro"><input type="checkbox" id="c-dinheiro" data-campo="dinheiro"${c.dinheiro ? ' checked' : ''}>${h(n.campo.dinheiro)}</label>`)}
 ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.page/r/', teto: 480 }))}
-<div class="parte"><h2>${h(n.parte.acesso)}</h2><div class="acesso"><p>${h(n.numero)}<br><b>${h(casa.telefone)}</b></p><button type="button" class="botao leve baixo" data-faz="trocar-senha">${h(casa.tem_senha ? t.senha.trocar : t.senha.criar)}</button><button type="button" class="elo" data-faz="sair">${h(n.sair)}</button></div></div>
+<div class="parte"><h2>${h(n.parte.acesso)}</h2><div class="acesso"><p>${h(n.numero)}<br><b>${h(casa.telefone)}</b></p><button type="button" class="botao leve baixo" data-faz="trocar-senha">${h(casa.tem_senha ? t.senha.trocar : t.senha.criar)}</button><button type="button" class="elo" data-faz="sair">${h(n.sair)}</button></div>${r.por_email ? `<div class="campos">${campo('aviso_email', { tipo: 'email', auto: 'email', teto: 120 })}<label class="marcar" for="c-avisos"><input type="checkbox" id="c-avisos" data-campo="avisos"${c.avisos ? ' checked' : ''}>${h(n.campo.avisos)}</label></div>` : ''}</div>
 <div class="parte"><h2>${h(t.ajuda.nome)}</h2><div class="acesso"><p>${h(t.ajuda.dica)}</p>${daAjuda('botao leve baixo', t.ajuda.abrir)}</div></div>
 <div class="parte"><h2>${h(n.fim.titulo)}</h2><div class="acesso"><p>${h(n.fim.dica)}</p><button type="button" class="botao leve baixo" data-faz="encerrar">${h(n.fim.titulo)}</button></div></div>
 <div class="guardar" hidden><span></span><button type="button" class="botao leve baixo" data-desfazer>${h(n.desfazer)}</button><button type="submit" class="botao baixo">${h(n.guardar)}</button></div></form>`);
@@ -767,7 +769,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
   // ═══════════════════════════════════════════════════════════════════════════
   // O QUE A PESSOA FAZ
   // ═══════════════════════════════════════════════════════════════════════════
-  const LEVA = { nome: 'c-nome', endereco: 'c-endereco', pagamento: 'c-zelle' };
+  const LEVA = { nome: 'c-nome', endereco: 'c-endereco', pagamento: 'c-zelle', email: 'c-aviso_email' };
   document.addEventListener('click', (ev) => {
     const a = ev.target.closest('button,a');
     if (!a) { if (ev.target === folha) folha.close(); return; }
