@@ -44,7 +44,7 @@
     negocio: '<path d="M4.5 8h15A1.5 1.5 0 0 1 21 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-9A1.5 1.5 0 0 1 4.5 8z"/><path d="M8.5 8V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V8M8.5 8v12M15.5 8v12"/>',
     plano: '<path d="M4.5 5.5h15A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M3 10h18M7 15h3.5"/>', certo: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     zap: '<path d="M4 20l1.2-4A8 8 0 1 1 8.3 19z"/><path d="M9 9.2c0 3.2 2.6 5.8 5.8 5.8l1.2-1.7-2.2-1.1-1 .9a5 5 0 0 1-2-2l.9-1L10.7 8z"/>', lupa: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
-    fechar: '<path d="M6 6l12 12M18 6L6 18"/>', baixar: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>', mandar: '<path d="M20.5 3.5l-10 10M20.5 3.5l-6 17-4-7-7-4z"/>', copiar: '<path d="M9 9h10.5v11H9zM15 9V4H4.5v11H9"/>', alerta: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2v.1"/>',
+    video: '<rect x="3.5" y="6" width="12" height="12" rx="2.5"/><path d="M15.5 11l5-3v8l-5-3"/>', fechar: '<path d="M6 6l12 12M18 6L6 18"/>', baixar: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>', mandar: '<path d="M20.5 3.5l-10 10M20.5 3.5l-6 17-4-7-7-4z"/>', copiar: '<path d="M9 9h10.5v11H9zM15 9V4H4.5v11H9"/>', alerta: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.2v.1"/>',
   };
   const icone = (n) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE[n] + '</svg>';
   const marca = '<a class="marca" href="https://lidercontracts.com/" translate="no"><img src="marca.png" alt="" width="28" height="28"><span><b>Lider</b>Contracts</span></a>';
@@ -551,7 +551,7 @@ ${osNumeros(n)}${outros.length ? `<div class="secao"><h2>${h(i.recentes)}</h2><a
     const parte = (nome, dentro) => `<fieldset class="parte"><h2>${h(n.parte[nome])}</h2><div class="campos">${dentro}</div></fieldset>`;
     const garantias = [['', n.sem]].concat(r.garantias.map((g) => [g, n.garantias[g]]), c.garantia && !r.garantias.includes(c.garantia) ? [[c.garantia, c.garantia]] : []);
     const logo = `<div class="logo-caixa${r.logo ? (r.logo_clara ? ' clara' : '') : ' vazia'}">${r.logo ? `<img src="${exemplo ? SIGN + '/demo/logo' : API + '/central/logo?v=' + r.logo}" alt="">` : h(n.sem)}</div>`;
-    casca(`<h1 tabindex="-1">${h(n.titulo)}</h1><p class="sub">${h(n.sub)}</p><figure class="amostra"><img id="amostra" alt="" width="1200" height="630"><figcaption>${h(n.amostra)}</figcaption></figure><form id="pagina" class="parte" data-faz="guardar-pagina" novalidate></form>
+    casca(`<h1 tabindex="-1">${h(n.titulo)}</h1><p class="sub">${h(n.sub)}</p><figure class="amostra"><img id="amostra" alt="" width="1200" height="630"><figcaption>${h(n.amostra)}</figcaption></figure><form id="pagina" class="parte" data-faz="guardar-pagina" novalidate></form><form id="videos" class="parte" data-faz="mandar-video" novalidate></form>
 <form id="negocio" novalidate>${parte('topo', campo('nome', { auto: 'organization' }) + `<div><span class="rotulo">${h(n.campo.logo)}</span><div class="logo-campo">${logo}<button type="button" class="botao leve baixo" data-logo>${h(r.logo ? n.trocar_logo : n.escolher_logo)}</button>${r.logo ? `<button type="button" class="elo" data-tirar-logo>${h(n.tirar_logo)}</button>` : ''}<input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp" hidden></div></div>
 <div class="campo"><label class="rotulo" for="c-cor">${h(n.campo.cor)}</label><div class="cor-campo"><input type="color" id="c-cor" data-campo="cor" value="${h(c.cor || r.cor_da_logo || EMPRESA)}" data-escolhida="${c.cor ? '1' : ''}"><button type="button" class="elo" data-sem-cor${c.cor ? '' : ' hidden'}>${h(r.cor_da_logo ? n.cor_da_logo : n.tirar_cor)}</button></div><span class="dica">${h(n.dica.cor)}</span></div>`)}
 ${parte('contato', campo('telefone', { tipo: 'tel', auto: 'tel', classe: 'meio', teto: 40 }) + campo('email', { tipo: 'email', auto: 'email', classe: 'meio', teto: 120 }) + campo('endereco', { auto: 'street-address' }) + campo('cidade', { classe: 'terco', auto: 'address-level2', teto: 60 }) + escolher('estado', [['', '']].concat(r.estados.map((x) => [x, x])), 'terco curto') + campo('cep', { classe: 'terco curto', modo: 'numeric', auto: 'postal-code', teto: 12 }))}
@@ -562,7 +562,7 @@ ${parte('avaliar', campo('link_avaliacao', { modo: 'url', dentro: 'https://g.pag
 <div class="parte"><h2>${h(t.ajuda.nome)}</h2><div class="acesso"><p>${h(t.ajuda.dica)}</p>${daAjuda('botao leve baixo', t.ajuda.abrir)}</div></div>
 <div class="parte"><h2>${h(n.fim.titulo)}</h2><div class="acesso"><p>${h(n.fim.dica)}</p><button type="button" class="botao leve baixo" data-faz="encerrar">${h(n.fim.titulo)}</button></div></div>
 <div class="guardar" hidden><span></span><button type="button" class="botao leve baixo" data-desfazer>${h(n.desfazer)}</button><button type="submit" class="botao baixo">${h(n.guardar)}</button></div></form>`);
-    pagina();
+    pagina(); videos();
     // o que estava escrito e ainda nao foi guardado volta para o lugar
     for (const [k, v] of Object.entries(pendente)) escrever(k, v);
     pendente = {};
@@ -649,6 +649,70 @@ ${pedidos ? `<div class="pedidos"><h3>${h(x.pedidos)}</h3><ul>${pedidos}</ul></d
     await pagina(r); return recado(no_ar ? t.vitrine.guardada : t.vitrine.desligada);
   }
   Object.assign(FAZ, { 'guardar-pagina': () => guardarPagina(true), 'desligar-pagina': () => guardarPagina(false), 'copiar-pagina': () => copiar(vit.link, t.vitrine.copiado) });
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // OS VIDEOS · logo abaixo da pagina publica, porque so publica quem tem ela no ar
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ★★★ O ARQUIVO SOBE COM BARRA, por `XMLHttpRequest`: o `fetch` nao conta quanto ja foi, e um video no
+  //   plano de dados do celular pode levar minutos
+  let vid = null, subindo = null;
+  async function videos(novo) {
+    const r = novo || await pedir('videos'), x = t.videos, f = el('videos');
+    if (!f || tela !== 'negocio' || subindo) return;
+    if (!r.ok) { f.innerHTML = `<h2>${h(x.titulo)}</h2><div class="campos">${caixa(r.motivo)}</div>`; return; }
+    const escrito = el('vd-legenda') && el('vd-legenda').value; vid = r;
+    const lista = r.videos.map((v) => {
+      const e = v.estado, ruim = e === 'falhou' || e === 'recusado', capa = exemplo ? `${SIGN}/reels/sample/${v.id}.jpg` : v.tem_capa && `${API}/central/videos/${v.id}.jpg`;
+      return `<li><span class="vd-capa">${capa ? `<img src="${capa}" alt="" loading="lazy">` : icone('video')}</span><div><p><b class="vd-${e}">${h(x.estado[e])}</b> <small>${h(momento(v.criado_em))}</small></p>${v.legenda ? `<p class="vd-dita">${h(v.legenda)}</p>` : ''}${ruim || e === 'analise' ? `<p class="${ruim ? 'vd-porque' : 'dica'}">${h(x.motivo[v.motivo] || x.motivo.outro)}</p>` : e === 'fila' ? `<p class="dica">${h(x.fila)}</p>` : `<p class="dica">${por(v.vistas === 1 ? x.vista : x.vistas, { n: v.vistas })}, ${por(v.curtidas === 1 ? x.curtida : x.curtidas, { n: v.curtidas })}</p>`}
+<p class="vd-acoes">${v.link ? `<a class="elo" href="${h(v.link)}" target="_blank" rel="noopener">${h(x.ver)}</a><button type="button" class="elo" data-faz="copiar-video" data-id="${v.id}">${h(x.copiar)}</button>` : ''}<button type="button" class="elo" data-faz="apagar-video" data-id="${v.id}">${h(x.apagar)}</button></p></div></li>`;
+    }).join('');
+    const verExemplo = `<a class="elo" href="${SIGN}/reels${exemplo || !r.aberto ? '/sample' : ''}" target="_blank" rel="noopener">${h(exemplo || !r.aberto ? x.exemplo : x.ver_todos)}</a>`;
+    const mandar = !r.aberto ? `<p class="aviso">${h(x.fechado)}</p><div class="acoes">${verExemplo}</div>` : !r.pagina_no_ar ? `<p class="aviso">${h(x.sem_pagina)}</p><div class="acoes">${verExemplo}</div>` : `<div class="vd-novo"><input type="file" id="vd-arquivo" accept="video/*" hidden><button type="button" class="botao leve baixo" data-faz="escolher-video">${icone('video')}${h(x.escolher)}</button><p class="dica" id="vd-nome">${por(x.tamanho, { n: r.segundos })}</p></div>
+<label class="campo" for="vd-legenda"><span>${h(x.legenda)}</span><textarea class="entrada" id="vd-legenda" rows="2" maxlength="300" placeholder="${h(x.legenda_dentro)}"></textarea><span class="dica">${h(x.legenda_dica)}</span></label>
+<label class="campo" for="vd-oficio"><span>${h(x.oficio)}</span><select class="entrada" id="vd-oficio">${r.oficios.map((o) => `<option value="${o}">${h(t.vitrine.oficio[o])}</option>`).join('')}</select></label>
+<label class="marcar" for="vd-sim"><input type="checkbox" id="vd-sim">${h(x.sim)}</label><div id="vd-erro"></div><div id="vd-indo" role="status" hidden><p></p><progress max="100" value="0"></progress></div>
+<div class="acoes"><button type="submit" class="botao baixo">${h(x.publicar)}</button>${verExemplo}</div>`;
+    f.innerHTML = `<h2>${h(x.titulo)}</h2><div class="campos"><p class="dica">${h(x.sub)}</p>${mandar}${lista ? `<div class="pedidos vd-lista"><h3>${h(x.seus)}${r.seguidores ? ` <small>${por(r.seguidores === 1 ? x.seguidor : x.seguidores, { n: r.seguidores })}</small>` : ''}</h3><ul>${lista}</ul></div>` : ''}</div>`;
+    if (escrito && el('vd-legenda')) el('vd-legenda').value = escrito;
+    // o que esta sendo preparado muda sozinho na tela, enquanto ela estiver aberta
+    if (!exemplo && r.videos.some((v) => v.estado === 'fila')) daqui('videos', 6000, async () => { const f2 = el('videos'); if (!f2 || document.hidden || (el('vd-arquivo') && el('vd-arquivo').files.length)) return daqui('videos', 6000, () => videos()); return videos(); });
+  }
+  const erroDoVideo = (motivo) => { el('vd-erro').innerHTML = caixa(motivo); el('vd-erro').scrollIntoView({ block: 'center' }); };
+  // quem escolhe ja descobre se nao serve, antes de gastar o plano de dados
+  function escolheuVideo(a) {
+    const x = t.videos, f = el('vd-arquivo'), diz = (texto) => { el('vd-nome').textContent = texto; }; el('vd-erro').innerHTML = '';
+    if (a.size > 200 * 1048576) { f.value = ''; diz(x.nenhum); return erroDoVideo('video_grande'); }
+    diz(a.name + ', ' + Math.max(1, Math.round(a.size / 1048576)) + ' MB');
+  }
+  const subir = (id, a, andou) => new Promise((ok) => {
+    const p = new XMLHttpRequest(); subindo = p; p.open('POST', API + '/central/videos/' + id); p.withCredentials = true; p.setRequestHeader('Content-Type', 'application/octet-stream');
+    p.upload.onprogress = (e) => { if (e.lengthComputable) andou(Math.floor(100 * e.loaded / e.total)); };
+    p.onload = () => { let j = null; try { j = JSON.parse(p.responseText); } catch (e) { /* o proxy respondeu no lugar do sistema */ } ok(j && typeof j.ok === 'boolean' ? j : { ok: false, motivo: 'video' }); };
+    p.onerror = p.onabort = () => ok({ ok: false, motivo: 'rede' }); p.send(a);
+  });
+  async function mandarVideo() {
+    const x = t.videos, a = el('vd-arquivo') && el('vd-arquivo').files[0], f = el('videos');
+    if (!f || subindo || !el('vd-sim')) return;
+    if (exemplo) return falhou({ motivo: 'exemplo' });
+    if (!a) return erroDoVideo('video_falta'); if (!el('vd-sim').checked) return erroDoVideo('video_sim');
+    el('vd-erro').innerHTML = '';
+    const r = await pedir('videos', { legenda: el('vd-legenda').value, oficio: el('vd-oficio').value, autorizado: true });
+    if (!r.ok) return erroDoVideo(r.motivo);
+    const indo = el('vd-indo'), diz = (n) => { indo.querySelector('p').textContent = n < 100 ? x.indo.replace('{n}', n) : x.quase; indo.querySelector('progress').value = n; };
+    indo.hidden = false; diz(0); f.querySelectorAll('.acoes button,.vd-novo button,.campo .entrada,#vd-sim').forEach((b) => { b.disabled = true; });
+    const s = await subir(r.id, a, diz); subindo = null;
+    if (!s.ok) { if (el('videos') !== f) return falhou(s); indo.hidden = true; f.querySelectorAll(':disabled').forEach((b) => { b.disabled = false; }); return erroDoVideo(s.motivo); }
+    if (el('vd-legenda')) el('vd-legenda').value = ''; await videos(); return recado(x.mandado);
+  }
+  Object.assign(FAZ, {
+    'escolher-video': () => (exemplo ? falhou({ motivo: 'exemplo' }) : el('vd-arquivo').click()), 'mandar-video': mandarVideo,
+    'copiar-video': (b) => copiar(vid.videos.find((v) => v.id === Number(b.dataset.id)).link, t.vitrine.copiado),
+    'apagar-video': async (b) => {
+      // o segundo toque confirma: apagado nao volta
+      if (!b.dataset.certeza) { b.dataset.certeza = '1'; b.textContent = t.videos.apagar_certeza; b.classList.add('vd-porque'); return; }
+      const r = await pedir('videos/' + b.dataset.id + '/apagar', {}); if (!r.ok) return falhou(r);
+      await videos(r); return recado(t.videos.apagado);
+    } });
 
   // ═══════════════════════════════════════════════════════════════════════════
   // PLANO E COBRANCA
@@ -793,7 +857,7 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     else if ('copiar' in d) copiar(papelAberto.link, t.papel.copiado);
     else if ('mandar' in d) { const texto = d.mandar ? papelAberto.pagamento.lembrete : papelAberto.texto; if (noApp && window.Capacitor) nativo('Share', 'share', { text: texto }).catch((x) => { if (!desistiu(x)) copiar(texto, t.papel.texto_copiado); }); else if (navigator.share) navigator.share({ text: texto }).catch(() => {}); else copiar(texto, t.papel.texto_copiado); } else if ('logo' in d) el('arquivo').click();
     else if ('tirarLogo' in d) ocupar(a, async () => depoisDaLogo(await pedir('logo/tirar', {}), t.negocio.guardado));
-    else if ('semCor' in d) { escrever('cor', ''); conferirMudancas(); trocarAmostra(); } else if ('desfazer' in d) { for (const x of app.querySelectorAll('[data-campo]')) escrever(x.dataset.campo, meu.campos[x.dataset.campo]); erros = {}; marcarErros(); conferirMudancas(); trocarAmostra(); } else if (d.faz && a.type !== 'submit') ocupar(a, FAZ[d.faz]);
+    else if ('semCor' in d) { escrever('cor', ''); conferirMudancas(); trocarAmostra(); } else if ('desfazer' in d) { for (const x of app.querySelectorAll('[data-campo]')) escrever(x.dataset.campo, meu.campos[x.dataset.campo]); erros = {}; marcarErros(); conferirMudancas(); trocarAmostra(); } else if (d.faz && a.type !== 'submit') ocupar(a, () => FAZ[d.faz](d.id && a));
   });
   document.addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -814,12 +878,12 @@ ${lista_(k === 'plus' ? [x.documentos[ciclo]].concat(x.tem.plus) : x.tem.pro)}${
     // a cor e o nome novos aparecem no papel antes de guardar
     if (k === 'cor' || k === 'nome') daqui('amostra', 350, () => { if (el('amostra')) trocarAmostra(); });
   });
-  document.addEventListener('change', (ev) => { if (ev.target.name === 'plano') { cria.plano = ev.target.value; el('renova').innerHTML = aRenovar(); } if (ev.target.id === 'arquivo' && ev.target.files[0]) { mandarLogo(ev.target.files[0]); ev.target.value = ''; } });
+  document.addEventListener('change', (ev) => { if (ev.target.name === 'plano') { cria.plano = ev.target.value; el('renova').innerHTML = aRenovar(); } if (ev.target.id === 'vd-arquivo' && ev.target.files[0]) escolheuVideo(ev.target.files[0]); if (ev.target.id === 'arquivo' && ev.target.files[0]) { mandarLogo(ev.target.files[0]); ev.target.value = ''; } });
   // o que estava na folha sai da pagina junto, inclusive a senha digitada
   folha.addEventListener('close', () => { document.body.appendChild(el('recado')); if (!folha.open) folha.replaceChildren(); if (location.hash.includes('/')) history.replaceState(null, '', endereco + (tela === 'documentos' ? '#documentos' : '')); });
   addEventListener('popstate', () => abrirTela());
   // sair do site com o formulario pela metade
-  addEventListener('beforeunload', (ev) => { if (!exemplo && (Object.keys(pendente).length || (tela === 'negocio' && el('negocio') && Object.keys(mudancas()).length))) ev.preventDefault(); });
+  addEventListener('beforeunload', (ev) => { if (!exemplo && (subindo || Object.keys(pendente).length || (tela === 'negocio' && el('negocio') && Object.keys(mudancas()).length))) ev.preventDefault(); });
 
   async function carregarExemplo() {
     const r = await (await fetch(API + '/central/exemplo?idioma=' + lingua)).json();
