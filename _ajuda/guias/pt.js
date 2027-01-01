@@ -76,7 +76,7 @@ O WhatsApp abre com uma mensagem já escrita. **Envie sem mudar nada**, porque �
 ## Entrar com senha
 Depois da primeira entrada, dá para [criar uma senha](senha) e não esperar mais o código.
 
-! O código só chega a número que já tem conta. Se for a sua primeira vez, [crie a conta](criar) antes.
+! O código só chega a número que já tem conta, e a tela avisa quando o número não tem. Se for a sua primeira vez, [crie a conta](criar) antes.
 `, ['codigo', 'senha', 'inicio']],
     inicio: ['comecar', 'tela-de-inicio', 'Conheça a tela de Início', 'A tela de Início', 'O último documento, o que falta receber, os números do ano e o que ainda falta preencher.', `
 ## O resumo do dia
@@ -584,9 +584,9 @@ Em até 30 dias, escreva para o WhatsApp do sistema e responda **1**. A conta vo
 
 Depois desse prazo, os dados são apagados, e somem das cópias de segurança em até 7 meses. Fica só o que a lei manda guardar. Veja a [Política de Privacidade](/app/privacidade/).
 `, ['cancelar', 'documentos', 'suporte']],
-    codigo: ['conta', 'codigo-nao-chega', 'O código não chega: o que fazer', 'O código não chega', 'Quase sempre é um número que ainda não tem conta, ou um número diferente do cadastro.', `
+    codigo: ['conta', 'codigo-nao-chega', 'O código não chega: o que fazer', 'O código não chega', 'Quando o número não tem conta, a tela avisa. Se ela pediu o código e ele não veio, confira estes pontos.', `
 ## Confira nesta ordem
-1. **O número tem conta?** Número sem cadastro não recebe código. Se for a sua primeira vez, [crie a conta](criar).
+1. **O número tem conta?** Número sem cadastro não recebe código, e a tela diz que a conta não existe. Se for a sua primeira vez, [crie a conta](criar).
 2. **É o mesmo número?** Veja se é o WhatsApp em que você recebe os documentos.
 3. **Falta o código do país?** Número de fora dos Estados Unidos começa com +, como +55 para o Brasil.
 4. **O WhatsApp está aberto e com internet?** O código chega como mensagem no WhatsApp, e não por SMS.

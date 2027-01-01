@@ -76,7 +76,7 @@ WhatsApp opens with a message already written. **Send it without changing anythi
 ## Sign in with a password
 After your first sign-in, you can [create a password](senha) and stop waiting for the code.
 
-! The code only reaches a number that already has an account. If this is your first time, [create the account](criar) first.
+! The code only reaches a number that already has an account, and the screen tells you when it has none. If this is your first time, [create the account](criar) first.
 `, ['codigo', 'senha', 'inicio']],
     inicio: ['comecar', 'home-screen', 'Get to know the Home screen', 'The Home screen', 'The latest document, what you have to collect, the numbers of your year and what is still missing.', `
 ## The day at a glance
@@ -584,9 +584,9 @@ Within 30 days, write to the system on WhatsApp and reply **1**. The account com
 
 After that, the data is deleted, and it leaves the backups within 7 months. Only what the law requires is kept. See the [Privacy Policy](/app/privacy/).
 `, ['cancelar', 'documentos', 'suporte']],
-    codigo: ['conta', 'code-not-arriving', 'The code does not arrive: what to do', 'The code does not arrive', 'Almost always it is a number with no account yet, or a different number from the one you signed up with.', `
+    codigo: ['conta', 'code-not-arriving', 'The code does not arrive: what to do', 'The code does not arrive', 'When the number has no account, the screen tells you. If it asked for the code and nothing came, check these points.', `
 ## Check in this order
-1. **Does the number have an account?** A number that never signed up does not get a code. If this is your first time, [create the account](criar).
+1. **Does the number have an account?** A number that never signed up does not get a code, and the screen says there is no account. If this is your first time, [create the account](criar).
 2. **Is it the same number?** Make sure it is the WhatsApp where you get your documents.
 3. **Is the country code missing?** A number from outside the United States starts with +, like +55 for Brazil.
 4. **Is WhatsApp open and online?** The code comes as a WhatsApp message, not as a text message.
