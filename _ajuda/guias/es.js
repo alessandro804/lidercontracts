@@ -76,7 +76,7 @@ WhatsApp se abre con un mensaje ya escrito. **Envíalo sin cambiar nada**, porqu
 ## Entrar con contraseña
 Después de la primera entrada, puedes [crear una contraseña](senha) y no esperar más el código.
 
-! El código solo llega a un número que ya tiene cuenta. Si es tu primera vez, [crea la cuenta](criar) antes.
+! El código solo llega a un número que ya tiene cuenta, y la pantalla avisa cuando no la tiene. Si es tu primera vez, [crea la cuenta](criar) antes.
 `, ['codigo', 'senha', 'inicio']],
     inicio: ['comecar', 'pantalla-de-inicio', 'Conoce la pantalla de Inicio', 'La pantalla de Inicio', 'El último documento, lo que falta cobrar, los números del año y lo que falta completar.', `
 ## El resumen del día
@@ -584,9 +584,9 @@ Dentro de los 30 días, escribe al WhatsApp del sistema y responde **1**. La cue
 
 Después de ese plazo, los datos se borran, y desaparecen de las copias de seguridad en hasta 7 meses. Queda solo lo que la ley obliga a guardar. Mira la [Política de Privacidad](/app/privacidad/).
 `, ['cancelar', 'documentos', 'suporte']],
-    codigo: ['conta', 'el-codigo-no-llega', 'El código no llega: qué hacer', 'El código no llega', 'Casi siempre es un número que todavía no tiene cuenta, o un número distinto al del registro.', `
+    codigo: ['conta', 'el-codigo-no-llega', 'El código no llega: qué hacer', 'El código no llega', 'Cuando el número no tiene cuenta, la pantalla avisa. Si pidió el código y no llegó, revisa estos puntos.', `
 ## Revisa en este orden
-1. **¿El número tiene cuenta?** Un número sin registro no recibe código. Si es tu primera vez, [crea la cuenta](criar).
+1. **¿El número tiene cuenta?** Un número sin registro no recibe código, y la pantalla dice que la cuenta no existe. Si es tu primera vez, [crea la cuenta](criar).
 2. **¿Es el mismo número?** Fíjate si es el WhatsApp donde recibes los documentos.
 3. **¿Falta el código del país?** Un número de fuera de Estados Unidos empieza con +, como +52 para México.
 4. **¿WhatsApp está abierto y con internet?** El código llega como mensaje de WhatsApp, y no por SMS.
